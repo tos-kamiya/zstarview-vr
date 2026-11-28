@@ -43,6 +43,8 @@ Look below the horizon to see the far side of Earth. Daylit land and oceans are 
 
 Thin lines near the horizon show the main terrain skyline and ridges at different distances around Tokyo. The bundled 360° profiles are derived from Copernicus DEM GLO-90.
 
+Blue lines show local coastlines and inland water boundaries, with arcs across the sea surface. The water lines use the same 3D distance scale as the ridges. Water data is © OpenStreetMap contributors and is available under the [ODbL](https://www.openstreetmap.org/copyright).
+
 ## Feature: Asterism Overlay (Imported from zstarview)
 
 - Asterisms are always shown as dim ambient lines, and pointing at a famous star brightens the matching pattern.

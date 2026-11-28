@@ -36,6 +36,7 @@ const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json?v=${APP_VERSION}`;
+const WATER_LINES_URL = `${import.meta.env.BASE_URL}data/water-lines-tokyo.json?v=${APP_VERSION}`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -1198,14 +1199,14 @@ function terrainRidgePoints(profile, distances, azimuthStepDeg, mainProfile = []
   return points;
 }
 
-function addTerrainRidge(points, opacity, widthPx) {
+function addLandscapeLines(points, color, opacity, widthPx) {
   if (points.length === 0) return;
   const positions = new Float32Array(points.length * 3);
   points.forEach((point, index) => point.toArray(positions, index * 3));
   terrainGroup.add(new LineSegments2(
     new LineSegmentsGeometry().setPositions(positions),
     new LineMaterial({
-      color: 0xd8cec0,
+      color,
       transparent: true,
       opacity,
       linewidth: widthPx,
@@ -1238,11 +1239,42 @@ async function loadTerrainRidge() {
             ? terrainRidgePoints(profile, secondaryDistancesM?.[index], azimuthStepDeg, altitudesDeg)
             : []
         ));
-      addTerrainRidge(secondaryPoints, 0.76, 1.6);
+      addLandscapeLines(secondaryPoints, 0xd8cec0, 0.55, 1.6);
     }
-    addTerrainRidge(mainPoints, 0.88, 2.1);
+    addLandscapeLines(mainPoints, 0xd8cec0, 0.88, 2.1);
   } catch (error) {
     console.warn('Terrain ridge unavailable:', error);
+  }
+}
+
+function waterLinePoints(lines) {
+  const points = [];
+  for (const line of lines) {
+    const vertices = line.map(([alt, az, distanceM]) => (
+      altAzToVector(alt, az, terrainRadius(distanceM))
+    ));
+    for (let i = 1; i < vertices.length; i += 1) {
+      points.push(vertices[i - 1], vertices[i]);
+    }
+  }
+  return points;
+}
+
+async function loadWaterLines() {
+  try {
+    const response = await fetch(WATER_LINES_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { observer: site, coastlines, inland, seaRings } = await response.json();
+    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+      || site?.eyeHeightM !== EYE_HEIGHT_M) {
+      throw new Error('Water lines do not match the observer');
+    }
+    const shores = waterLinePoints([...coastlines, ...inland]);
+    const rings = waterLinePoints(seaRings);
+    addLandscapeLines(rings, 0x7adaf0, 0.32, 1.0);
+    addLandscapeLines(shores, 0x7adaf0, 0.6, 1.4);
+  } catch (error) {
+    console.warn('Water lines unavailable:', error);
   }
 }
 
@@ -2438,6 +2470,7 @@ async function bootstrap() {
   void loadGaiaBackground();
   void loadEarthGuideTextures(skyMaterial.uniforms);
   void loadTerrainRidge();
+  void loadWaterLines();
   try {
     await loadBaseStars();
     await ensureDsoLoaded();

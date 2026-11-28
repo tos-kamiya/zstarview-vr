@@ -123,6 +123,11 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 - Each ridge vertex keeps its apparent direction and is placed at a scene distance derived from its real distance. The terrain stays fixed at the initial viewer position in VR, so head movement gives nearby and distant ridges different parallax.
 - The geometric horizon remains available if the terrain profile cannot be loaded.
 
+### 7.10 Water Lines
+
+- The Tokyo view shows nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 1.7 m above the local DEM.
+- Water vertices share the terrain scene origin and distance mapping in desktop and XR. Sea arcs follow the cached sea-mask samples and leave gaps over land.
+
 ## 8. VR Interaction
 
 ### 8.1 Entering and Exiting VR
