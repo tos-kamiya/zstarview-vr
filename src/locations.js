@@ -92,4 +92,17 @@ export const locationRoutes = {
     roofs: 'building-roofs-manarola.json',
     roofSource: 'Overture',
   },
+  atlanta: {
+    name: 'Atlanta, Georgia',
+    labelJa: 'アトランタ（ジョージア州）',
+    lat: 33.660109,
+    lon: -84.4102046,
+    elevationM: 305.94387106716495,
+    azimuthDeg: 225,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-atlanta.json',
+    water: 'water-lines-atlanta.json',
+    roofs: 'building-roofs-atlanta.json',
+    roofSource: 'Overture',
+  },
 };

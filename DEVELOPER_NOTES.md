@@ -221,6 +221,15 @@ and use the desktop cache scope `earth_+44.1076_+009.7255_r16.00`. Its roofs
 use the prepared Overture Maps building and building-part tile directories;
 339 buildings fall within the 2.5 km scan.
 
+Atlanta, Georgia uses the coordinates and desktop heading embedded in
+`../zstarview/docs/images/screenshot-atlanta.png`. The elevation is the DEM
+ground (304.24 m) plus the 1.7 m eye height. The terrain is nearly flat, so the
+ridge scan keeps the default 1,000 m cutoff; a 60 m cutoff adds only up to
+1.5° of nearby DEM relief. No coastline lies within the 10 km water scan, so the
+water lines use `--inland-only` with the desktop cache scope
+`earth_+33.6601_-084.4102_r64.00`. Its roofs use the prepared 2.5 km Overture
+Maps building and building-part tile directories.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
@@ -246,7 +255,8 @@ that Mt. Fuji is centred. The Sagrada Família thumbnail uses the box at
 thumbnail uses the box at (540, 200) to show the roofs below the deck. The Manarola
 thumbnail uses the box at (240, 120) to include the hillside east of the village. The
 Jungfraujoch, Sagrada Família and Manarola thumbnails were captured with the
-clock fixed at 2026-11-28 18:00 UTC; the others at their local night.
+clock fixed at 2026-11-28 18:00 UTC, and the Atlanta thumbnail at 2026-11-29
+04:00 UTC; the others at their local night.
 
 ## Deployment
 
