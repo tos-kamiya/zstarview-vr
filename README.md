@@ -27,6 +27,8 @@ https://github.com/tos-kamiya/zstarview (Python/Qt version)
 
 Open a location above in the Quest Browser, select **Enter VR**, and look around. The viewer shows the current sky from the selected location with stars through Vmag 6.0.
 
+The eye height is 3.0 m above the ground (385 m at the Taipei 101 Observatory, the 382 m deck plus 3.0 m). The desktop zstarview uses 1.7 m; the higher viewpoint keeps nearby terrain, water and roof lines from crowding the horizon in VR.
+
 ## Feature: VR Center Label Ring Panel
 
 In VR, `zstarview-vr` now includes a center label ring panel that reduces label clutter near the current target area.
