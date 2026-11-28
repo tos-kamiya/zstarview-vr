@@ -30,7 +30,8 @@ document.getElementById('osm-credit').hidden = !activeLocation.water;
 document.getElementById('plateau-credit').hidden = activeLocation.roofSource !== 'PLATEAU';
 document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
 
-const EYE_HEIGHT_M = 1.7;
+// Higher than the desktop 1.7 m so that nearby lines spread out above the horizon in VR.
+const EYE_HEIGHT_M = 3;
 // Observer height above the ground that the site's landscape assets were exported for.
 const SITE_EYE_HEIGHT_M = activeLocation.eyeHeightM ?? EYE_HEIGHT_M;
 const SKY_RADIUS = 450;

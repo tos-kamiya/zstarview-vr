@@ -55,8 +55,9 @@ Observatory, Manarola, Atlanta, Georgia and Salar de Uyuni viewpoints. Every
 site uses the current time and its own bundled terrain data. Water and roof
 data are bundled where the scans find any; the Salar de Uyuni site has neither
 and shows no water lines, roofs, or their credits. Ground-level sites observe
-from 1.7 m above the local DEM; the Taipei 101 Observatory observes from 383.7
-m, the 382 m deck plus 1.7 m.
+from 3 m above the local DEM; the Taipei 101 Observatory observes from 385 m,
+the 382 m deck plus 3 m. The desktop zstarview uses 1.7 m; the higher eye
+spreads out the nearby lines that would crowd the horizon in VR.
 
 ## 6. Magnitude Limit
 
@@ -136,7 +137,7 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 ### 7.10 Water Lines
 
-- Sites with water data show nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 1.7 m above the local DEM.
+- Sites with water data show nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 3 m above the local DEM.
 - Water vertices share the terrain scene origin and distance mapping in desktop and XR. Sea arcs follow the cached sea-mask samples and leave gaps over land.
 
 ### 7.11 Building Roofs

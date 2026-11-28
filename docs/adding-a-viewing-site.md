@@ -124,11 +124,13 @@ Record these values at full precision:
 - **Ground elevation:** `place.resolved.ground_elevation_m`, if present.
   Captures made from coordinates or a tower name omit it. Then sample the DEM
   as shown in step 3.
-- **Observation height:** the eye is 1.7 m above the ground. For a tower or
+- **Observation height:** the eye is 3 m above the ground, higher than the
+  desktop's 1.7 m so that nearby lines do not crowd the horizon in VR. Set
+  the registry `elevationM` to the ground plus 3 m. For a tower or
   platform, add its height. The desktop tower data stores it as
   `viewpoint_height_m` in
   `zstarview/src/zstarview/data/viewpoints/tower_viewpoints.json`. For
-  example, Taipei 101's deck is 382 m, so the eye height is 383.7 m.
+  example, Taipei 101's deck is 382 m, so the eye height is 385 m.
 
 Print the cache directory. On Linux it is usually `~/.cache/zstarview`:
 
@@ -156,7 +158,7 @@ Sydney:
 site=sydney
 lat=-33.8613593
 lon=151.2107193
-eye=1.7
+eye=3
 cache="$HOME/.cache/zstarview"
 py=python   # the zstarview environment, first on PATH
 export NUMBA_CACHE_DIR="${TMPDIR:-/tmp}/zstarview-vr-numba"
@@ -182,7 +184,7 @@ Choose the options for the site:
 | City, or flat ground | Default ridge cutoff of 1,000 m. Nearby buildings in the DEM would otherwise dominate the ridge. | Sydney, Atlanta |
 | Steep ground near the observer | `--min-distance-m 60` on the terrain exporter. Compare the ridge with the capture to decide. | Jungfraujoch, Manarola |
 | No coastline within 10 km | `--inland-only` on the water exporter | Lake Yamanaka, Taipei 101 |
-| Tower or platform | `--eye-height` with the platform height plus 1.7 m on all three exporters | Taipei 101 (`383.7`) |
+| Tower or platform | `--eye-height` with the platform height plus 3 m on all three exporters | Taipei 101 (`385`) |
 | Tower parts beside the observer | `--exclude-within-m 50` on the roof exporter. The observer's own building is skipped only if its footprint contains the observer. | Taipei 101 |
 | PLATEAU coverage in Japan | Omit `--overture-dir`. The exporter selects the prepared PLATEAU tiles. | Tokyo Station |
 

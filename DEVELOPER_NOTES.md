@@ -97,7 +97,7 @@ the result to a logarithmically scaled, quantized PNG for display.
 
 `public/data/terrain-ridge-tokyo.json` contains the highest apparent terrain
 angle every 0.5° of azimuth, globally for the main ridge and within each
-desktop distance band for the secondary ridges. The scan uses a 1.7 m observer height above the
+desktop distance band for the secondary ridges. The scan uses a 3 m observer height above the
 local DEM and terrain roughly 1–128 km away. The first kilometer is omitted
 because nearby structures in the elevation model can dominate the skyline.
 The generated profile contains modified Copernicus DEM GLO-90 data produced
@@ -148,7 +148,7 @@ sea-mask, inland-water, and Copernicus DEM caches available:
 `public/data/building-roofs-tokyo.json` contains roof rings in local east,
 north and height-above-observer coordinates, in meters. It was generated
 from the desktop project's prepared Tokyo PLATEAU CityGML cache and
-Copernicus DEM GLO-90, using a 1.7 m eye height. The renderer triangulates
+Copernicus DEM GLO-90, using a 3 m eye height. The renderer triangulates
 the rings and batches the fills and outlines. The data is a processed
 derivative of the 3D City Model from Project PLATEAU, Ministry of Land,
 Infrastructure, Transport and Tourism, Japan. See the
@@ -168,6 +168,9 @@ workflow.
 paths. Vite copies the built entry page to each registered path so GitHub Pages
 can serve direct links and reloads.
 
+Tokyo Station's elevation is the bilinear Copernicus DEM ground at the point
+(11.06 m) plus the 3 m eye height.
+
 Jungfraujoch uses the position, height and desktop heading embedded in
 `../zstarview/docs/images/screenshot-jungfraujoch-nc.png`. Its ridge scan
 starts at 60 m to include the nearby mountain slopes. Its inland-water lines
@@ -178,7 +181,7 @@ data is derived from [Overture Maps Buildings](https://docs.overturemaps.org/gui
 under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
 Circular Quay, Sydney uses the position, height and desktop heading embedded in
-`../zstarview/docs/images/screenshot-sydney.png` (ground 5.88 m plus the 1.7 m
+`../zstarview/docs/images/screenshot-sydney.png` (ground 5.88 m plus the 3 m
 eye height). Its ridge scan uses the default 1,000 m cutoff. The DEM tiles
 missing from the 128 km scan (S34–S36 E152 and S36 E151) cover open sea, so
 their sea-level fill is correct. Its water lines include OSM coastlines and use
@@ -189,7 +192,7 @@ for the 2.5 km scan, under the same Overture Maps and ODbL terms as above.
 Lake Yamanaka (Mt. Fuji view) uses the coordinates and desktop heading embedded
 in `../zstarview/docs/images/screenshot-mtfuji-nc.png`. That capture was made
 from bare coordinates and records no ground height, so the elevation is the
-bilinear Copernicus DEM ground at the point (983.42 m) plus the 1.7 m eye
+bilinear Copernicus DEM ground at the point (983.42 m) plus the 3 m eye
 height. The ridge scan uses the default 1,000 m cutoff; a 60 m cutoff changes
 the profile by less than 0.03°. Copernicus publishes no N34 E140 tile, an
 open-sea cell, so its sea-level fill is correct. Its inland-water lines use the
@@ -199,7 +202,7 @@ directories; only 8 buildings fall within the 2.5 km scan.
 
 Sagrada Família, Barcelona uses the coordinates and desktop heading embedded in
 `../zstarview/docs/images/screenshot-sagradafamilia.png`. As with Lake
-Yamanaka, the elevation is the bilinear DEM ground (40.81 m) plus the 1.7 m eye
+Yamanaka, the elevation is the bilinear DEM ground (40.81 m) plus the 3 m eye
 height. The ridge scan uses the default 1,000 m cutoff; to the southeast the
 main ridge is the sea horizon. Copernicus publishes no N40 E001 or N40 E002
 tile, both open-sea cells, so their sea-level fill is correct. Its water lines
@@ -210,8 +213,8 @@ building and building-part tile directories for the 2.5 km scan.
 Taipei 101 Observatory uses the coordinates and desktop heading embedded in
 `../zstarview/docs/images/screenshot-taipei.png`. The desktop resolved that
 capture from the tower name, so the coordinates are the tower dataset's and
-the observation height is its 382 m `viewpoint_height_m` plus 1.7 m. All three
-exporters ran with `--eye-height 383.7`, and the registry entry sets the same
+the observation height is its 382 m `viewpoint_height_m` plus 3 m. All three
+exporters ran with `--eye-height 385`, and the registry entry sets the same
 `eyeHeightM`. The DEM ground is 10.53 m. Copernicus publishes no N23 E122,
 N25 E120, N26 E121 or N26 E122 tile, all open sea. No coastline lies within the
 10 km water scan, so the water lines use `--inland-only` with the desktop cache
@@ -224,7 +227,7 @@ building-part tile directories for the 2.5 km scan.
 
 Manarola uses the coordinates and desktop heading embedded in
 `../zstarview/docs/images/screenshot-manarola.png`. The elevation is the DEM
-ground (12.06 m) plus the 1.7 m eye height. Its ridge scan starts at 60 m, as
+ground (12.06 m) plus the 3 m eye height. Its ridge scan starts at 60 m, as
 at Jungfraujoch: with the default 1,000 m cutoff, the hillsides 180–700 m
 north-east to south-east of the village drop out and the ridge there is up to
 8° lower than in the desktop capture. Its water lines include OSM coastlines
@@ -234,7 +237,7 @@ use the prepared Overture Maps building and building-part tile directories;
 
 Atlanta, Georgia uses the coordinates and desktop heading embedded in
 `../zstarview/docs/images/screenshot-atlanta.png`. The elevation is the DEM
-ground (304.24 m) plus the 1.7 m eye height. The terrain is nearly flat, so the
+ground (304.24 m) plus the 3 m eye height. The terrain is nearly flat, so the
 ridge scan keeps the default 1,000 m cutoff; a 60 m cutoff adds only up to
 1.5° of nearby DEM relief. No coastline lies within the 10 km water scan, so the
 water lines use `--inland-only` with the desktop cache scope
@@ -245,7 +248,7 @@ Matsue Station corresponds to `../zstarview/docs/images/screenshot1.png`, the
 main image of the desktop README. That capture has no embedded metadata. Its
 on-screen HUD gives the position, 松江駅 at 35.4641778, 133.0628539 with
 5.3 m ground, and the heading, north at 5°. The elevation is the DEM ground
-(5.31 m) plus the 1.7 m eye height. The ridge scan uses the default
+(5.31 m) plus the 3 m eye height. The ridge scan uses the default
 1,000 m cutoff. Copernicus publishes no N35 E131, N36 E131 or N36 E134 tile, all
 open sea. No coastline lies within the 10 km water scan, so the water lines use
 `--inland-only` with the desktop cache scope `earth_+35.4642_+133.0629_r16.00`.
@@ -253,7 +256,7 @@ The roofs use the prepared PLATEAU tiles for Matsue (municipality code 32201).
 
 Salar de Uyuni uses the position, height and desktop heading embedded in
 `../zstarview/docs/images/screenshot-uyuni.png` (ground 3,653.5 m, which the
-DEM matches, plus the 1.7 m eye height). The ridge scan uses the default
+DEM matches, plus the 3 m eye height). The ridge scan uses the default
 1,000 m cutoff. Over the salt flat the horizon is about 5 km away, and the
 highest ridge, about 2° at 43 km to the north-north-west, is Tunupa. The
 observer sits in the middle of the salt flat, so the water scan (desktop cache
