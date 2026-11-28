@@ -2,9 +2,10 @@
 
 Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
 
-Try `zstarview-vr` on GitHub Pages (for Quest 3 and other supported devices/browsers):
+## Viewing locations
 
-https://tos-kamiya.github.io/zstarview-vr/
+- [Tokyo Station, Japan (default)](https://tos-kamiya.github.io/zstarview-vr/) opens the viewpoint near Tokyo Station (35.681236° N, 139.767125° E). The URL needs no site name.
+- [Jungfraujoch, Switzerland](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) uses the desktop gallery viewpoint (46.5475788° N, 7.9789741° E), with Alpine ridges, inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon.
 
 This repository represents a milestone snapshot of an ongoing migration
 from a desktop Python/Qt application to a browser-based immersive prototype.
@@ -14,9 +15,7 @@ https://github.com/tos-kamiya/zstarview (Python/Qt version)
 
 ## Usage (VR Mode)
 
-Open the GitHub Pages link above in the Quest Browser, select **Enter VR**, and look around. The URL without a site name opens the default viewpoint near Tokyo Station (35.681236° N, 139.767125° E). The viewer shows the current sky from that point with stars through Vmag 6.0.
-
-[Jungfraujoch](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) uses the desktop gallery viewpoint (46.5475788° N, 7.9789741° E), with Alpine ridges, inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon.
+Open a location above in the Quest Browser, select **Enter VR**, and look around. The viewer shows the current sky from the selected location with stars through Vmag 6.0.
 
 ## Feature: VR Center Label Ring Panel
 

@@ -3,9 +3,10 @@
 AI支援により開発された Python 製星空ビューア「zstarview」を
 WebXR へ移植する実験的プロトタイプです。
 
-GitHub Pages 上で体験できます（Quest 3 などの対応デバイス／ブラウザ向け）：
+## 観測地点
 
-https://tos-kamiya.github.io/zstarview-vr/
+- [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) は北緯 35.681236°、東経 139.767125° の観測地点です。URL に地点名を付けない場合はここが開きます。
+- [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) は、本家ギャラリーと同じ観測地点（北緯 46.5475788°、東経 7.9789741°）です。アルプスの稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。
 
 本リポジトリは、デスクトップ版（Python/Qt）から
 ブラウザベースの没入型プロトタイプへの移行を進める
@@ -16,9 +17,7 @@ https://github.com/tos-kamiya/zstarview （Python/Qt 版）
 
 ## 使い方（VRモード）
 
-Quest Browser で上記の GitHub Pages を開き、**Enter VR** を選んで見回します。URL に地点名を付けない場合は、既定の観測地点である東京駅付近（北緯 35.681236°、東経 139.767125°）からの眺めを表示します。この地点の現在の空を描き、恒星は Vmag 6.0 まで表示します。
-
-[ユングフラウヨッホ](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) は、本家ギャラリーと同じ観測地点（北緯 46.5475788°、東経 7.9789741°）です。アルプスの稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。
+Quest Browser で上のリストから観測地点を開き、**Enter VR** を選んで見回します。選んだ地点の現在の空を描き、恒星は Vmag 6.0 まで表示します。
 
 ## 新機能: VR 中心ラベル用リングパネル
 
