@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import * as Astronomy from 'astronomy-engine';
 import { FAMOUS_STARS, ASTERISM_STARS } from './generated/famous-stars-data.js';
 import { ASTERISM_DEFS } from './asterisms/catalog.js';
@@ -32,7 +35,7 @@ const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
-const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json`;
+const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json?v=${APP_VERSION}`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -1185,14 +1188,17 @@ function terrainRidgePoints(profile, azimuthStepDeg, mainProfile = []) {
   return points;
 }
 
-function addTerrainRidge(points, opacity) {
+function addTerrainRidge(points, opacity, widthPx) {
   if (points.length === 0) return;
-  horizonGroup.add(new THREE.LineSegments(
-    new THREE.BufferGeometry().setFromPoints(points),
-    new THREE.LineBasicMaterial({
+  const positions = new Float32Array(points.length * 3);
+  points.forEach((point, index) => point.toArray(positions, index * 3));
+  horizonGroup.add(new LineSegments2(
+    new LineSegmentsGeometry().setPositions(positions),
+    new LineMaterial({
       color: 0xd8cec0,
       transparent: true,
       opacity,
+      linewidth: widthPx,
       depthTest: false,
       depthWrite: false,
     }),
@@ -1218,9 +1224,9 @@ async function loadTerrainRidge() {
       const secondaryPoints = secondaryAltitudesDeg
         .filter((profile) => Array.isArray(profile) && profile.length === altitudesDeg.length)
         .flatMap((profile) => terrainRidgePoints(profile, azimuthStepDeg, altitudesDeg));
-      addTerrainRidge(secondaryPoints, 0.55);
+      addTerrainRidge(secondaryPoints, 0.76, 1.6);
     }
-    addTerrainRidge(mainPoints, 0.78);
+    addTerrainRidge(mainPoints, 0.88, 2.1);
   } catch (error) {
     console.warn('Terrain ridge unavailable:', error);
   }
