@@ -1207,16 +1207,30 @@ function terrainRadius(distanceM) {
   return 12 * Math.sqrt(distanceM / 1000);
 }
 
-function terrainRidgePoints(profile, distances, azimuthStepDeg, mainProfile = []) {
+// Desktop zstarview distance band edges; each ridge layer holds one band.
+const TERRAIN_DISTANCE_BAND_EDGES_M = [0, 250, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 128000];
+
+// Returns the midpoint of the band holding a layer's peak distances.
+function terrainBandDistance(distances) {
+  const sample = distances?.find((distance) => Number.isFinite(distance) && distance > 0);
+  if (sample === undefined) return NaN;
+  const edges = TERRAIN_DISTANCE_BAND_EDGES_M;
+  for (let i = 1; i < edges.length; i += 1) {
+    if (sample < edges[i] || i === edges.length - 1) return (edges[i - 1] + edges[i]) / 2;
+  }
+  return NaN;
+}
+
+// Places every vertex at the band distance, so a layer forms a constant-depth arc.
+function terrainRidgePoints(profile, distances, azimuthStepDeg) {
+  const radius = terrainRadius(terrainBandDistance(distances));
   const points = [];
   for (let i = 0; i < profile.length; i += 1) {
     const next = (i + 1) % profile.length;
     if (!Number.isFinite(profile[i]) || !Number.isFinite(profile[next])) continue;
-    // A distance band can contribute the same segment as the main ridge.
-    if (profile[i] === mainProfile[i] && profile[next] === mainProfile[next]) continue;
     points.push(
-      altAzToVector(profile[i], i * azimuthStepDeg, terrainRadius(distances?.[i])),
-      altAzToVector(profile[next], next * azimuthStepDeg, terrainRadius(distances?.[next])),
+      altAzToVector(profile[i], i * azimuthStepDeg, radius),
+      altAzToVector(profile[next], next * azimuthStepDeg, radius),
     );
   }
   return points;
@@ -1243,8 +1257,9 @@ async function loadTerrainRidge() {
   try {
     const response = await fetch(TERRAIN_RIDGE_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // The global main ridge stays in the data for validation but is not drawn.
     const {
-      observer: site, azimuthStepDeg, altitudesDeg, distancesM,
+      observer: site, azimuthStepDeg, altitudesDeg,
       secondaryAltitudesDeg = [], secondaryDistancesM,
     } = await response.json();
     if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
@@ -1253,18 +1268,15 @@ async function loadTerrainRidge() {
       || !Number.isFinite(azimuthStepDeg)) {
       throw new Error('Terrain profile does not match the observer or sampling grid');
     }
-    const mainPoints = terrainRidgePoints(altitudesDeg, distancesM, azimuthStepDeg);
-    if (mainPoints.length === 0) throw new Error('Terrain profile is empty');
-    if (Array.isArray(secondaryAltitudesDeg)) {
-      const secondaryPoints = secondaryAltitudesDeg
-        .flatMap((profile, index) => (
-          Array.isArray(profile) && profile.length === altitudesDeg.length
-            ? terrainRidgePoints(profile, secondaryDistancesM?.[index], azimuthStepDeg, altitudesDeg)
-            : []
-        ));
-      addLandscapeLines(secondaryPoints, TERRAIN_RIDGE_COLOR, 0.55, 1.6);
-    }
-    addLandscapeLines(mainPoints, TERRAIN_RIDGE_COLOR, 0.88, 2.1);
+    const bandPoints = Array.isArray(secondaryAltitudesDeg)
+      ? secondaryAltitudesDeg.flatMap((profile, index) => (
+        Array.isArray(profile) && profile.length === altitudesDeg.length
+          ? terrainRidgePoints(profile, secondaryDistancesM?.[index], azimuthStepDeg)
+          : []
+      ))
+      : [];
+    if (bandPoints.length === 0) throw new Error('Terrain profile is empty');
+    addLandscapeLines(bandPoints, TERRAIN_RIDGE_COLOR, 0.55, 1.6);
   } catch (error) {
     console.warn('Terrain ridge unavailable:', error);
   }

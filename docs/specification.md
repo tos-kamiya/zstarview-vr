@@ -130,8 +130,8 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 ### 7.9 Terrain Ridge
 
-- Thin lines show the main terrain ridge and secondary ridges from distance bands around Tokyo in desktop and VR. The bundled 360° profiles use fixed opacity for each type of line regardless of terrain overlap.
-- Each ridge vertex keeps its apparent direction and is placed at a scene distance derived from its real distance. The terrain stays fixed at the initial viewer position in VR, so head movement gives nearby and distant ridges different parallax.
+- Thin lines show the terrain ridge of each distance band around the observer in desktop and VR. The bundled 360° profiles use a fixed opacity regardless of terrain overlap. The global main ridge, which joins the highest apparent angle at any distance, is not drawn.
+- Each ridge vertex keeps its apparent direction and is placed at the scene distance of its band's midpoint, not at the distance of its peak sample, so each band forms an arc of constant depth. The terrain stays fixed at the initial viewer position in VR, so head movement gives nearby and distant ridges different parallax.
 - The geometric horizon remains available if the terrain profile cannot be loaded.
 
 ### 7.10 Water Lines

@@ -106,8 +106,12 @@ Tokyo scan lie over the Pacific and use sea-level elevation.
 [Copernicus DEM source and licensing](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
 
 Each altitude sample has a matching ground distance in meters. The renderer
-maps distance to a scene radius of `12 × sqrt(distance in km)` meters, giving
-the scanned range of roughly 1–128 km a scene depth of roughly 12–136 m.
+draws only the distance-band layers, not the main ridge. It places each layer
+at the midpoint of its band, found from the layer's peak distances and the
+desktop band edges (0.25, 0.5, 1, 2, … 128 km), and maps that distance to a
+scene radius of `12 × sqrt(distance in km)` meters. The 1–128 km bands thus
+sit at scene depths of roughly 15–118 m. Water lines and roofs keep their real
+distances.
 The terrain is anchored at the viewer pose on entry to XR.
 
 Regenerate from the repository root using the desktop project's Python
