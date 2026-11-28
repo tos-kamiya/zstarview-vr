@@ -1142,6 +1142,10 @@ const horizonGroup = new THREE.Group();
 const skyGuideGroup = new THREE.Group();
 scene.add(skyGuideGroup);
 skyGuideGroup.add(horizonGroup);
+const terrainGroup = new THREE.Group();
+terrainGroup.position.copy(camera.position);
+scene.add(terrainGroup);
+let terrainAnchoredInXr = false;
 
 const horizonRadius = SYMBOL_RADIUS - 2;
 const horizonPoints = [];
@@ -1173,7 +1177,13 @@ const horizonTicks = new THREE.LineSegments(
 );
 horizonGroup.add(horizonTicks);
 
-function terrainRidgePoints(profile, azimuthStepDeg, mainProfile = []) {
+function terrainRadius(distanceM) {
+  if (!Number.isFinite(distanceM) || distanceM <= 0) return horizonRadius;
+  // Compress kilometer-scale distances while preserving their relative order.
+  return 12 * Math.sqrt(distanceM / 1000);
+}
+
+function terrainRidgePoints(profile, distances, azimuthStepDeg, mainProfile = []) {
   const points = [];
   for (let i = 0; i < profile.length; i += 1) {
     const next = (i + 1) % profile.length;
@@ -1181,8 +1191,8 @@ function terrainRidgePoints(profile, azimuthStepDeg, mainProfile = []) {
     // A distance band can contribute the same segment as the main ridge.
     if (profile[i] === mainProfile[i] && profile[next] === mainProfile[next]) continue;
     points.push(
-      altAzToVector(profile[i], i * azimuthStepDeg, horizonRadius),
-      altAzToVector(profile[next], next * azimuthStepDeg, horizonRadius),
+      altAzToVector(profile[i], i * azimuthStepDeg, terrainRadius(distances?.[i])),
+      altAzToVector(profile[next], next * azimuthStepDeg, terrainRadius(distances?.[next])),
     );
   }
   return points;
@@ -1192,7 +1202,7 @@ function addTerrainRidge(points, opacity, widthPx) {
   if (points.length === 0) return;
   const positions = new Float32Array(points.length * 3);
   points.forEach((point, index) => point.toArray(positions, index * 3));
-  horizonGroup.add(new LineSegments2(
+  terrainGroup.add(new LineSegments2(
     new LineSegmentsGeometry().setPositions(positions),
     new LineMaterial({
       color: 0xd8cec0,
@@ -1210,7 +1220,8 @@ async function loadTerrainRidge() {
     const response = await fetch(TERRAIN_RIDGE_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const {
-      observer: site, azimuthStepDeg, altitudesDeg, secondaryAltitudesDeg = [],
+      observer: site, azimuthStepDeg, altitudesDeg, distancesM,
+      secondaryAltitudesDeg = [], secondaryDistancesM,
     } = await response.json();
     if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
       || site?.eyeHeightM !== EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
@@ -1218,12 +1229,15 @@ async function loadTerrainRidge() {
       || !Number.isFinite(azimuthStepDeg)) {
       throw new Error('Terrain profile does not match the observer or sampling grid');
     }
-    const mainPoints = terrainRidgePoints(altitudesDeg, azimuthStepDeg);
+    const mainPoints = terrainRidgePoints(altitudesDeg, distancesM, azimuthStepDeg);
     if (mainPoints.length === 0) throw new Error('Terrain profile is empty');
     if (Array.isArray(secondaryAltitudesDeg)) {
       const secondaryPoints = secondaryAltitudesDeg
-        .filter((profile) => Array.isArray(profile) && profile.length === altitudesDeg.length)
-        .flatMap((profile) => terrainRidgePoints(profile, azimuthStepDeg, altitudesDeg));
+        .flatMap((profile, index) => (
+          Array.isArray(profile) && profile.length === altitudesDeg.length
+            ? terrainRidgePoints(profile, secondaryDistancesM?.[index], azimuthStepDeg, altitudesDeg)
+            : []
+        ));
       addTerrainRidge(secondaryPoints, 0.76, 1.6);
     }
     addTerrainRidge(mainPoints, 0.88, 2.1);
@@ -2352,6 +2366,10 @@ renderer.setAnimationLoop((_time, xrFrame) => {
 
     // Keep sky and stars centered around the observer.
     if (!renderer.xr.isPresenting) {
+      if (terrainAnchoredInXr) {
+        terrainGroup.position.copy(camera.position);
+        terrainAnchoredInXr = false;
+      }
       sky.position.copy(camera.position);
       for (const mesh of starMeshes) {
         mesh.position.copy(camera.position);
@@ -2363,6 +2381,15 @@ renderer.setAnimationLoop((_time, xrFrame) => {
     }
 
     if (renderer.xr.isPresenting) {
+      if (!terrainAnchoredInXr) {
+        const referenceSpace = renderer.xr.getReferenceSpace();
+        const pose = referenceSpace && xrFrame?.getViewerPose(referenceSpace);
+        if (pose) {
+          const { x, y, z } = pose.transform.position;
+          terrainGroup.position.set(x, y, z);
+          terrainAnchoredInXr = true;
+        }
+      }
       const xrCam = renderer.xr.getCamera();
       sky.position.setFromMatrixPosition(xrCam.matrixWorld);
       for (const mesh of starMeshes) {

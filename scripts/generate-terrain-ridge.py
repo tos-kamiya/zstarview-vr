@@ -22,12 +22,15 @@ MAX_DISTANCE_KM = 128.0
 AZIMUTH_STEP_DEG = 0.5
 
 
-def profile_altitudes(profile):
-    altitudes = [None] * round(360.0 / AZIMUTH_STEP_DEG)
+def profile_samples(profile):
+    count = round(360.0 / AZIMUTH_STEP_DEG)
+    altitudes = [None] * count
+    distances = [None] * count
     for point in profile:
         index = round(point.azimuth_deg / AZIMUTH_STEP_DEG)
         altitudes[index] = round(point.altitude_deg, 4)
-    return altitudes
+        distances[index] = round(point.distance_m)
+    return altitudes, distances
 
 
 def main():
@@ -68,14 +71,16 @@ def main():
     finally:
         dem.close()
 
+    main_altitudes, main_distances = profile_samples(layers.main_profile)
+    secondary = [profile_samples(profile) for profile in layers.secondary_layers]
     data = {
         "source": "Copernicus DEM GLO-90",
         "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": 1.7},
         "azimuthStepDeg": AZIMUTH_STEP_DEG,
-        "altitudesDeg": profile_altitudes(layers.main_profile),
-        "secondaryAltitudesDeg": [
-            profile_altitudes(profile) for profile in layers.secondary_layers
-        ],
+        "altitudesDeg": main_altitudes,
+        "distancesM": main_distances,
+        "secondaryAltitudesDeg": [altitudes for altitudes, _ in secondary],
+        "secondaryDistancesM": [distances for _, distances in secondary],
     }
     args.output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
 

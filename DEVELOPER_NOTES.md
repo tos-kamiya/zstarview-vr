@@ -98,6 +98,11 @@ using the desktop project's cached tiles. The four unavailable tiles in this
 Tokyo scan lie over the Pacific and use sea-level elevation.
 [Copernicus DEM source and licensing](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
 
+Each altitude sample has a matching ground distance in meters. The renderer
+maps distance to a scene radius of `12 × sqrt(distance in km)` meters, giving
+the scanned range of roughly 1–128 km a scene depth of roughly 12–136 m.
+The terrain is anchored at the viewer pose on entry to XR.
+
 Regenerate from the repository root using the desktop project's Python
 environment with Rasterio installed and the local Copernicus DEM cache:
 
