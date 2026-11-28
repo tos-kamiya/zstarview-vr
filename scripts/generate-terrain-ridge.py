@@ -39,6 +39,7 @@ def main():
     parser.add_argument("longitude", type=float)
     parser.add_argument("output", type=Path)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--min-distance-m", type=float, default=1000.0)
     args = parser.parse_args()
     bounds = build_download_bbox(
         lat_deg=args.latitude, lon_deg=args.longitude, radius_km=MAX_DISTANCE_KM + 10.0
@@ -62,8 +63,7 @@ def main():
             geod=WGS84_GEOD,
             observer=observer,
             azimuth_step_deg=AZIMUTH_STEP_DEG,
-            # Leave the nearby city silhouette for a dedicated building layer.
-            distance_samples_m=distances[distances >= 1000.0],
+            distance_samples_m=distances[distances >= args.min_distance_m],
             dem_resampling="bilinear",
             earth_radius_m=EARTH_MEAN_RADIUS_M,
             refraction_coefficient=0.13,

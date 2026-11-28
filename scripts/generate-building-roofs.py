@@ -1,4 +1,4 @@
-"""Export Tokyo roof polygons from locally prepared PLATEAU tiles."""
+"""Export roof polygons from locally prepared PLATEAU or Overture tiles."""
 
 import argparse
 import heapq
@@ -73,26 +73,39 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--latitude", type=float, default=LATITUDE)
+    parser.add_argument("--longitude", type=float, default=LONGITUDE)
+    parser.add_argument("--overture-dir", action="append", type=Path, default=[])
     args = parser.parse_args()
     scope = {
-        "observer_lat_deg": LATITUDE, "observer_lon_deg": LONGITUDE, "radius_km": RADIUS_KM,
+        "observer_lat_deg": args.latitude,
+        "observer_lon_deg": args.longitude,
+        "radius_km": RADIUS_KM,
     }
-    source = select_prepared_building_source(
-        **scope, plateau_root_dir=args.cache / "plateau_buildings"
-    )
+    source_name = "Overture Maps Buildings"
+    directories = args.overture_dir
+    if not directories:
+        source_name = "Project PLATEAU"
+        directories = select_prepared_building_source(
+            **scope, plateau_root_dir=args.cache / "plateau_buildings"
+        ).derived_dirs
     tiles = [
-        envelope.path for directory in source.derived_dirs
+        envelope.path for directory in directories
         for envelope in select_derived_tile_envelopes(directory, **scope)
     ]
     buildings = _merge_building_footprints(tuple(
         building for tile in tiles for building in parse_derived_tile_buildings(tile)
     ))
-    transformer = make_local_transformer(SimpleNamespace(latitude_deg=LATITUDE, longitude_deg=LONGITUDE))
+    transformer = make_local_transformer(SimpleNamespace(
+        latitude_deg=args.latitude, longitude_deg=args.longitude
+    ))
     ranked = heapq.nlargest(MAX_BUILDINGS, rank_buildings(buildings, transformer), key=lambda item: item[0])
     if not ranked:
-        parser.error("No prepared PLATEAU buildings near the Tokyo observer")
+        parser.error("No prepared buildings near the observer")
 
-    bbox = build_download_bbox(lat_deg=LATITUDE, lon_deg=LONGITUDE, radius_km=RADIUS_KM + 5)
+    bbox = build_download_bbox(
+        lat_deg=args.latitude, lon_deg=args.longitude, radius_km=RADIUS_KM + 5
+    )
     dem = GeoTiffDem(
         [args.cache / "copernicus-dem" / key for key in collect_copernicus_tile_keys(bbox)],
         default_elevation_m=0.0,
@@ -101,7 +114,9 @@ def main():
         grid = dem.build_grid(bbox)
     finally:
         dem.close()
-    locations = [(LONGITUDE, LATITUDE)] + [_representative_point_lonlat(b) for _, b, _ in ranked]
+    locations = [(args.longitude, args.latitude)] + [
+        _representative_point_lonlat(b) for _, b, _ in ranked
+    ]
     lon, lat = np.asarray(locations).T
     ground_heights = grid.sample_lonlat(lon, lat)
     observer_elevation = ground_heights[0] + EYE_HEIGHT_M
@@ -120,8 +135,8 @@ def main():
             roofs.append([roof_ring(ring, [height] * len(ring), observer_elevation) for ring in rings])
 
     data = {
-        "observer": {"lat": LATITUDE, "lon": LONGITUDE, "eyeHeightM": EYE_HEIGHT_M},
-        "source": "Project PLATEAU Tokyo building data, processed by zstarview",
+        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": EYE_HEIGHT_M},
+        "source": f"{source_name}, processed by zstarview",
         "buildingCount": len(ranked),
         "roofs": roofs,
     }

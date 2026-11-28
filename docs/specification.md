@@ -7,7 +7,7 @@
 - immersive WebXR VR sessions
 - desktop browser sessions
 
-The application is intended to let a user inspect the sky from Tokyo and view supporting layers such as the Gaia all-sky background, guides, asterisms, and deep-sky objects.
+The application lets users inspect the sky from registered viewpoints and view the Gaia background, guides, asterisms, and deep-sky objects.
 
 ## 2. Supported Modes
 
@@ -46,7 +46,10 @@ If any mandatory base asset fails to load, the application reports the failure i
 
 ## 5. Observing Location
 
-The observer is fixed at Tokyo. The scene uses the current time.
+The root path opens the default observer near Tokyo Station. The lower-case
+`/jungfraujoch/` path under the application base opens the Jungfraujoch
+viewpoint. Both sites use the current time and their own bundled terrain,
+water and roof data.
 
 ## 6. Magnitude Limit
 
@@ -107,7 +110,7 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 ### 7.7 Atmospheric Sky
 
 - The sky uses the desktop project's RGB spherical-atmosphere model, sampled into a 128×64 texture in a Web Worker.
-- AOD550 is fixed at 0.15 and observer height is 0 m. The atmosphere is clipped at the geometric horizon.
+- AOD550 is fixed at 0.15. The atmosphere uses the selected site's elevation and is clipped at the geometric horizon.
 - Completed textures are shared across desktop and XR eyes. Worker failure leaves the procedural sky available.
 - Texture resolution and update intervals are provisional until Quest profiling and desktop-reference comparison are complete.
 
@@ -147,7 +150,8 @@ When entering VR, the application shows a short splash in front of the user that
 
 ## 9. Desktop Interaction
 
-The desktop camera starts facing north. The left and right arrow keys change
+The desktop camera starts facing north at Tokyo Station and east at 5° altitude
+at Jungfraujoch. The left and right arrow keys change
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
 above and below the horizon.
 

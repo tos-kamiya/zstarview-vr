@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function createEarthGuideUniforms(latitudeDeg, longitudeDeg) {
+export function createEarthGuideUniforms(latitudeDeg, longitudeDeg, elevationM) {
   const latitude = THREE.MathUtils.degToRad(latitudeDeg);
   const longitude = THREE.MathUtils.degToRad(longitudeDeg);
   const sinLat = Math.sin(latitude);
@@ -16,6 +16,7 @@ export function createEarthGuideUniforms(latitudeDeg, longitudeDeg) {
       0, sinLat, -cosLat,
     ) },
     uEarthGuideMap: { value: null },
+    uEarthGuideObserverRadius: { value: 1 + elevationM / 6371008.8 },
     uEarthGuideLights: { value: null },
     uEarthGuideReady: { value: false },
     uEarthGuideLightsReady: { value: false },
@@ -46,6 +47,7 @@ export async function loadEarthGuideTextures(uniforms) {
 
 export const earthGuideFragment = `
   uniform mat3 uEarthGuideToEarthFixed;
+  uniform float uEarthGuideObserverRadius;
   uniform sampler2D uEarthGuideMap;
   uniform sampler2D uEarthGuideLights;
   uniform bool uEarthGuideReady;
@@ -60,13 +62,17 @@ export const earthGuideFragment = `
       return sRGBTransferEOTF(vec4(color, 1.0)).rgb;
     }
 
-    // The observer is at (0, 1, 0) on a unit sphere. The second intersection
-    // is at t = -2 * dir.y. Its surface distance is twice the sightline dip.
-    float surfaceDistanceKm = radians(-2.0 * altitude) * 6371.0088;
+    float radius = uEarthGuideObserverRadius;
+    float b = radius * dir.y;
+    float discriminant = b * b - (radius * radius - 1.0);
+    if (discriminant < 0.0) {
+      return sRGBTransferEOTF(vec4(color, 1.0)).rgb;
+    }
+    vec3 surface = normalize(vec3(0.0, radius, 0.0) + (-b + sqrt(discriminant)) * dir);
+    float surfaceDistanceKm = acos(clamp(surface.y, -1.0, 1.0)) * 6371.0088;
     if (surfaceDistanceKm < 500.0) {
       return sRGBTransferEOTF(vec4(color, 1.0)).rgb;
     }
-    vec3 surface = vec3(0.0, 1.0, 0.0) - 2.0 * dir.y * dir;
     vec3 earthFixed = uEarthGuideToEarthFixed * surface;
     float longitude = atan(earthFixed.y, earthFixed.x);
     float latitude = asin(clamp(earthFixed.z, -1.0, 1.0));

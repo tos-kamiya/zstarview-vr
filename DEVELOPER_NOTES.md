@@ -148,6 +148,21 @@ Infrastructure, Transport and Tourism, Japan. See the
   public/data/building-roofs-tokyo.json --cache ~/.cache/zstarview
 ```
 
+## Viewing Sites
+
+`src/locations.js` defines the default viewpoint and the registered lowercase
+paths. Vite copies the built entry page to each registered path so GitHub Pages
+can serve direct links and reloads.
+
+Jungfraujoch uses the position, height and desktop heading embedded in
+`../zstarview/docs/images/screenshot-jungfraujoch-nc.png`. Its ridge scan
+starts at 60 m to include the nearby mountain slopes. Its inland-water lines
+use the desktop cache scope `earth_+46.5476_+007.9790_r64.00` with
+`--inland-only`. Its building roofs use the two prepared Overture Maps
+building and building-part tile directories for the 2.5 km scan. The roof
+data is derived from [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/)
+under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.

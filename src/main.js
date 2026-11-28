@@ -11,11 +11,17 @@ import { createEarthGuideUniforms, earthGuideFragment, loadEarthGuideTextures } 
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
-const DEFAULT_LOCATION = {
-  name: 'Tokyo',
-  lat: 35.681236,
-  lon: 139.767125,
-};
+import { defaultLocation, locationRoutes } from './locations.js';
+
+const locationPath = window.location.pathname
+  .slice(import.meta.env.BASE_URL.length).replace(/\/$/, '');
+const activeLocation = Object.hasOwn(locationRoutes, locationPath)
+  ? locationRoutes[locationPath]
+  : defaultLocation;
+document.getElementById('viewing-location').textContent =
+  `${activeLocation.labelJa}の現在の空 · 恒星は6等級まで`;
+document.getElementById('plateau-credit').hidden = activeLocation.roofSource !== 'PLATEAU';
+document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
 
 const EYE_HEIGHT_M = 1.7;
 const SKY_RADIUS = 450;
@@ -35,10 +41,10 @@ const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
-const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json?v=${APP_VERSION}`;
+const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/${activeLocation.terrain}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_COLOR = 0xd8b88c;
-const WATER_LINES_URL = `${import.meta.env.BASE_URL}data/water-lines-tokyo.json?v=${APP_VERSION}`;
-const BUILDING_ROOFS_URL = `${import.meta.env.BASE_URL}data/building-roofs-tokyo.json?v=${APP_VERSION}`;
+const WATER_LINES_URL = `${import.meta.env.BASE_URL}data/${activeLocation.water}?v=${APP_VERSION}`;
+const BUILDING_ROOFS_URL = `${import.meta.env.BASE_URL}data/${activeLocation.roofs}?v=${APP_VERSION}`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -841,7 +847,7 @@ function createSkyMaterial() {
       uTurbidity: { value: 4.0 },
       uAtmosphereTex: { value: null },
       uAtmosphereReady: { value: 0.0 },
-      ...createEarthGuideUniforms(DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lon),
+      ...createEarthGuideUniforms(activeLocation.lat, activeLocation.lon, activeLocation.elevationM),
     },
     vertexShader: `
       varying vec3 vDir;
@@ -1040,7 +1046,7 @@ function requestAtmosphereTexture(sunAltDeg, sunAzDeg) {
     sunAzDeg,
     width: 128,
     height: 64,
-    quality: { viewSteps: 32, sunSteps: 12, aod550: 0.15 },
+    quality: { viewSteps: 32, sunSteps: 12, aod550: 0.15, elevationM: activeLocation.elevationM },
   });
 }
 
@@ -1226,7 +1232,7 @@ async function loadTerrainRidge() {
       observer: site, azimuthStepDeg, altitudesDeg, distancesM,
       secondaryAltitudesDeg = [], secondaryDistancesM,
     } = await response.json();
-    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+    if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
       || site?.eyeHeightM !== EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
       || altitudesDeg.length < 3 || Math.abs(altitudesDeg.length * azimuthStepDeg - 360) > 1e-6
       || !Number.isFinite(azimuthStepDeg)) {
@@ -1267,7 +1273,7 @@ async function loadWaterLines() {
     const response = await fetch(WATER_LINES_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { observer: site, coastlines, inland, seaRings } = await response.json();
-    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+    if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
       || site?.eyeHeightM !== EYE_HEIGHT_M) {
       throw new Error('Water lines do not match the observer');
     }
@@ -1285,7 +1291,7 @@ async function loadBuildingRoofs() {
     const response = await fetch(BUILDING_ROOFS_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { observer: site, roofs } = await response.json();
-    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+    if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
       || site?.eyeHeightM !== EYE_HEIGHT_M) {
       throw new Error('Roof polygons do not match the observer');
     }
@@ -1347,7 +1353,7 @@ function updateHorizonTicksByAngularSize(targetAngularDeg) {
   horizonTickGeometry.setFromPoints(points);
 }
 
-const observer = new Astronomy.Observer(DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lon, 0);
+const observer = new Astronomy.Observer(activeLocation.lat, activeLocation.lon, activeLocation.elevationM);
 const solarSystemGroup = new THREE.Group();
 scene.add(solarSystemGroup);
 labelBoundsGroup = new THREE.Group();
@@ -1809,7 +1815,7 @@ function updateStarfieldOrientation(when) {
     gaiaBackground.material.uniforms.uWorldToEquatorial.value.copy(worldToEquatorialMatrix3);
   }
 
-  const lat = DEFAULT_LOCATION.lat;
+  const lat = activeLocation.lat;
 
   for (const pole of celestialPoleMarkers) {
     const poleEq = raDecToUnitVector(0, pole.decDeg);
@@ -2341,7 +2347,7 @@ function safeCall(context, fn) {
 }
 
 function setViewingStatus(mode) {
-  setStatus(`${mode} / ${DEFAULT_LOCATION.name} / ${displayedStarCount} stars / Vmag ≤ ${DEFAULT_MAX_MAG.toFixed(1)}`);
+  setStatus(`${mode} / ${activeLocation.name} / ${displayedStarCount} stars / Vmag ≤ ${DEFAULT_MAX_MAG.toFixed(1)}`);
 }
 
 async function prepareVrButton() {
@@ -2373,7 +2379,7 @@ async function prepareVrButton() {
       session = nextSession;
       enterVrButton.textContent = 'Exit VR';
       setStatus('Immersive VR session started');
-      showVrSplash(DEFAULT_LOCATION.name, 3000);
+      showVrSplash(activeLocation.name, 3000);
 
       nextSession.addEventListener('end', () => {
         session = null;
@@ -2399,12 +2405,9 @@ function onResize() {
 
 window.addEventListener('resize', onResize);
 
-// Fixed initial heading: facing north.
-camera.lookAt(0, EYE_HEIGHT_M, -10);
-
 const desktopLook = {
-  yaw: 0.0,
-  pitch: 0.0,
+  yaw: -THREE.MathUtils.degToRad(activeLocation.azimuthDeg),
+  pitch: THREE.MathUtils.degToRad(activeLocation.altitudeDeg),
 };
 
 function applyDesktopLook() {
@@ -2413,6 +2416,8 @@ function applyDesktopLook() {
   camera.rotation.x = desktopLook.pitch;
   camera.rotation.z = 0.0;
 }
+
+applyDesktopLook();
 
 window.addEventListener('keydown', (event) => {
   if (renderer.xr.isPresenting) return;

@@ -72,7 +72,7 @@ export function atmosphereColor(altitudeDeg, azimuthDeg, sunAltDeg, sunAzDeg, qu
   const aod550 = Math.max(0, quality.aod550 ?? AOD550);
   const view = direction(altitudeDeg, azimuthDeg);
   const sun = direction(sunAltDeg, sunAzDeg);
-  const observer = [0, 0, EARTH];
+  const observer = [0, 0, EARTH + (quality.elevationM ?? 0) / 1000];
   const maxDistance = raySphere(observer, view, EARTH + TOP).far;
   const stepDistance = maxDistance / viewSteps;
   const aerosolScale = aod550 / 0.15;
