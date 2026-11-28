@@ -230,6 +230,16 @@ water lines use `--inland-only` with the desktop cache scope
 `earth_+33.6601_-084.4102_r64.00`. Its roofs use the prepared 2.5 km Overture
 Maps building and building-part tile directories.
 
+Matsue Station corresponds to `../zstarview/docs/images/screenshot1.png`, the
+main image of the desktop README. That capture has no embedded metadata. Its
+on-screen HUD gives the position, 松江駅 at 35.4641778, 133.0628539 with
+5.3 m ground, and the heading, north at 5°. The elevation is the DEM ground
+(5.31 m) plus the 1.7 m eye height. The ridge scan uses the default
+1,000 m cutoff. Copernicus publishes no N35 E131, N36 E131 or N36 E134 tile, all
+open sea. No coastline lies within the 10 km water scan, so the water lines use
+`--inland-only` with the desktop cache scope `earth_+35.4642_+133.0629_r16.00`.
+The roofs use the prepared PLATEAU tiles for Matsue (municipality code 32201).
+
 Salar de Uyuni uses the position, height and desktop heading embedded in
 `../zstarview/docs/images/screenshot-uyuni.png` (ground 3,653.5 m, which the
 DEM matches, plus the 1.7 m eye height). The ridge scan uses the default

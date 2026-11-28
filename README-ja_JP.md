@@ -8,6 +8,7 @@ WebXR へ移植する実験的プロトタイプです。
 | 眺め | 観測地点 | 緯度・経度 |
 | --- | --- | --- |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="120" height="120"></a> | [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) | 北緯 35.681236°、東経 139.767125° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/matsue/"><img src="docs/images/thumb-matsue.jpg" alt="松江駅からの眺め" width="120" height="120"></a> | [松江駅（日本）](https://tos-kamiya.github.io/zstarview-vr/matsue/) | 北緯 35.4641778°、東経 133.0628539° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="120" height="120"></a> | [シドニー・サーキュラーキー（オーストラリア）](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 南緯 33.8613593°、東経 151.2107193° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="120" height="120"></a> | [山中湖（富士山を望む、日本）](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 北緯 35.41968°、東経 138.90013° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="台北101展望台からの眺め" width="120" height="120"></a> | [台北101展望台（台湾）](https://tos-kamiya.github.io/zstarview-vr/taipei101/) | 北緯 25.033964°、東経 121.564468° |

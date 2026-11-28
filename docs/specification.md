@@ -47,16 +47,16 @@ If any mandatory base asset fails to load, the application reports the failure i
 ## 5. Observing Location
 
 The root path opens the default observer near Tokyo Station. The lower-case
-`/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/`, `/taipei101/`,
-`/manarola/`, `/atlanta/` and `/uyuni/` paths under the application base open
-the Jungfraujoch, Circular Quay, Sydney, Lake Yamanaka (Mt. Fuji view), Sagrada
-Família, Barcelona, Taipei 101 Observatory, Manarola, Atlanta, Georgia and Salar
-de Uyuni viewpoints. Every site uses the current time and its own bundled
-terrain data. Water and roof data are bundled where the scans find any; the
-Salar de Uyuni site has neither and shows no water lines, roofs, or their
-credits. Ground-level sites observe from 1.7 m above the
-local DEM; the Taipei 101 Observatory observes from 383.7 m, the 382 m deck
-plus 1.7 m.
+`/matsue/`, `/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/`,
+`/taipei101/`, `/manarola/`, `/atlanta/` and `/uyuni/` paths under the
+application base open the Matsue Station, Jungfraujoch, Circular Quay, Sydney,
+Lake Yamanaka (Mt. Fuji view), Sagrada Família, Barcelona, Taipei 101
+Observatory, Manarola, Atlanta, Georgia and Salar de Uyuni viewpoints. Every
+site uses the current time and its own bundled terrain data. Water and roof
+data are bundled where the scans find any; the Salar de Uyuni site has neither
+and shows no water lines, roofs, or their credits. Ground-level sites observe
+from 1.7 m above the local DEM; the Taipei 101 Observatory observes from 383.7
+m, the 382 m deck plus 1.7 m.
 
 ## 6. Magnitude Limit
 
@@ -157,7 +157,8 @@ When entering VR, the application shows a short splash in front of the user that
 
 ## 9. Desktop Interaction
 
-The desktop camera starts facing north at Tokyo Station and east at 5° altitude
+The desktop camera starts facing north at Tokyo Station, north at 5° altitude
+at Matsue Station, and east at 5° altitude
 at Jungfraujoch and Circular Quay, Sydney, southwest at 5° altitude at
 Lake Yamanaka, southeast at 5° altitude at the Sagrada Família, northeast at −5° altitude
 at the Taipei 101 Observatory, at 140° azimuth, 5° altitude at Manarola, and southwest at 5° altitude at

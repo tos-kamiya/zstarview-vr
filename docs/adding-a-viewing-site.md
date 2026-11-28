@@ -268,8 +268,9 @@ GitHub Pages.
 
 Add a row to the location tables at the top of `README.md` and
 `README-ja_JP.md`, with the thumbnail, the place name linked to the site URL,
-and the latitude and longitude. Keep Tokyo Station first and order the other
-rows as in zstarview's `docs/gallery.md`.
+and the latitude and longitude. Keep Tokyo Station first, then Matsue Station,
+the main image of zstarview's README. Order the other rows as in zstarview's
+`docs/gallery.md`.
 
 Thumbnails are 240×240 JPEG images in `docs/images/thumb-<slug>.jpg`. Capture
 the built page in headless Chrome and crop it. The page always shows the

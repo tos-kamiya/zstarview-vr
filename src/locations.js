@@ -12,6 +12,18 @@ export const defaultLocation = {
 };
 
 export const locationRoutes = {
+  matsue: {
+    name: 'Matsue Station',
+    lat: 35.4641778,
+    lon: 133.0628539,
+    elevationM: 7.013052038165138,
+    azimuthDeg: 0,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-matsue.json',
+    water: 'water-lines-matsue.json',
+    roofs: 'building-roofs-matsue.json',
+    roofSource: 'PLATEAU',
+  },
   jungfraujoch: {
     name: 'Jungfraujoch',
     lat: 46.5475788,
