@@ -33,6 +33,10 @@ Use the following rough guidance when adding or updating documents:
   - build, development, deployment, and maintenance notes
 - `docs/`
   - longer-form documentation such as specifications, design notes, or architecture documents
+- `release-notes.md`
+  - user-facing release history, newest first; keep it focused on shipped behavior changes
+
+When bumping the version in `package.json`, add the matching entry to `release-notes.md` in the same change.
 
 ## Consistency
 

@@ -101,6 +101,7 @@ For build/development/setup details, see:
 
 - [DEVELOPER_NOTES.md](./DEVELOPER_NOTES.md)
 - [Adding a Viewing Site](./docs/adding-a-viewing-site.md): how to prepare a new location's data with zstarview
+- [Release Notes](./release-notes.md)
 
 ## Acknowledgements
 

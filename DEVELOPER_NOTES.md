@@ -312,16 +312,18 @@ Behavior:
 Recommended release flow:
 
 1. Ensure your changes are committed on a branch.
-2. Run a local production build:
+2. Bump the version in `package.json` and `package-lock.json`, and add the
+   matching entry to `release-notes.md`.
+3. Run a local production build:
 
 ```bash
 npm run build
 ```
 
-3. Review the generated output if needed.
-4. Merge or push the change to `main`.
-5. Open the Actions tab on GitHub and confirm that `Deploy To GitHub Pages` succeeded.
-6. Open the published site:
+4. Review the generated output if needed.
+5. Merge or push the change to `main`.
+6. Open the Actions tab on GitHub and confirm that `Deploy To GitHub Pages` succeeded.
+7. Open the published site:
 
 ```text
 https://tos-kamiya.github.io/zstarview-vr/
@@ -350,6 +352,8 @@ When changing the star catalog or generators, regenerate and commit the
 affected star binary and named-star data with the source changes.
 
 ## Recent Updates
+
+For the release history by version, see [release-notes.md](./release-notes.md).
 
 ### 2026-10-03
 
