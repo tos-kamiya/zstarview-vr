@@ -89,7 +89,8 @@ the result to a logarithmically scaled, quantized PNG for display.
 ## Terrain Ridge Asset
 
 `public/data/terrain-ridge-tokyo.json` contains the highest apparent terrain
-angle every 0.5° of azimuth. The scan uses a 1.7 m observer height above the
+angle every 0.5° of azimuth, globally for the main ridge and within each
+desktop distance band for the secondary ridges. The scan uses a 1.7 m observer height above the
 local DEM and terrain roughly 1–128 km away. The first kilometer is omitted
 because nearby structures in the elevation model can dominate the skyline.
 The generated profile contains modified Copernicus DEM GLO-90 data produced

@@ -1170,38 +1170,57 @@ const horizonTicks = new THREE.LineSegments(
 );
 horizonGroup.add(horizonTicks);
 
+function terrainRidgePoints(profile, azimuthStepDeg, mainProfile = []) {
+  const points = [];
+  for (let i = 0; i < profile.length; i += 1) {
+    const next = (i + 1) % profile.length;
+    if (!Number.isFinite(profile[i]) || !Number.isFinite(profile[next])) continue;
+    // A distance band can contribute the same segment as the main ridge.
+    if (profile[i] === mainProfile[i] && profile[next] === mainProfile[next]) continue;
+    points.push(
+      altAzToVector(profile[i], i * azimuthStepDeg, horizonRadius),
+      altAzToVector(profile[next], next * azimuthStepDeg, horizonRadius),
+    );
+  }
+  return points;
+}
+
+function addTerrainRidge(points, opacity) {
+  if (points.length === 0) return;
+  horizonGroup.add(new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({
+      color: 0xd8cec0,
+      transparent: true,
+      opacity,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  ));
+}
+
 async function loadTerrainRidge() {
   try {
     const response = await fetch(TERRAIN_RIDGE_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { observer: site, azimuthStepDeg, altitudesDeg } = await response.json();
+    const {
+      observer: site, azimuthStepDeg, altitudesDeg, secondaryAltitudesDeg = [],
+    } = await response.json();
     if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
       || site?.eyeHeightM !== EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
       || altitudesDeg.length < 3 || Math.abs(altitudesDeg.length * azimuthStepDeg - 360) > 1e-6
       || !Number.isFinite(azimuthStepDeg)) {
       throw new Error('Terrain profile does not match the observer or sampling grid');
     }
-    const points = [];
-    for (let i = 0; i < altitudesDeg.length; i += 1) {
-      const next = (i + 1) % altitudesDeg.length;
-      if (!Number.isFinite(altitudesDeg[i]) || !Number.isFinite(altitudesDeg[next])) continue;
-      points.push(
-        altAzToVector(altitudesDeg[i], i * azimuthStepDeg, horizonRadius),
-        altAzToVector(altitudesDeg[next], next * azimuthStepDeg, horizonRadius),
-      );
+    const mainPoints = terrainRidgePoints(altitudesDeg, azimuthStepDeg);
+    if (mainPoints.length === 0) throw new Error('Terrain profile is empty');
+    if (Array.isArray(secondaryAltitudesDeg)) {
+      const secondaryPoints = secondaryAltitudesDeg
+        .filter((profile) => Array.isArray(profile) && profile.length === altitudesDeg.length)
+        .flatMap((profile) => terrainRidgePoints(profile, azimuthStepDeg, altitudesDeg));
+      addTerrainRidge(secondaryPoints, 0.55);
     }
-    if (points.length === 0) throw new Error('Terrain profile is empty');
-    const ridge = new THREE.LineSegments(
-      new THREE.BufferGeometry().setFromPoints(points),
-      new THREE.LineBasicMaterial({
-        color: 0xd8cec0,
-        transparent: true,
-        opacity: 0.78,
-        depthTest: false,
-        depthWrite: false,
-      }),
-    );
-    horizonGroup.add(ridge);
+    addTerrainRidge(mainPoints, 0.78);
   } catch (error) {
     console.warn('Terrain ridge unavailable:', error);
   }

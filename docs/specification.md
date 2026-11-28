@@ -119,7 +119,7 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 ### 7.9 Terrain Ridge
 
-- A thin line shows the main terrain ridge around the Tokyo observer in desktop and VR. It uses a bundled 360° azimuth/altitude profile and sits alongside the geometric horizon.
+- Thin lines show the main terrain ridge and secondary ridges from distance bands around Tokyo in desktop and VR. The bundled 360° profiles use fixed opacity for each type of line regardless of terrain overlap.
 - The geometric horizon remains available if the terrain profile cannot be loaded.
 
 ## 8. VR Interaction

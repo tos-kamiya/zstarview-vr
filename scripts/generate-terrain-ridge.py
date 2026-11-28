@@ -15,11 +15,19 @@ from zstarview.terrain.horizon import (
     EARTH_MEAN_RADIUS_M,
     ObserverLocation,
     build_distance_samples,
-    compute_horizon_profile,
+    compute_horizon_layers,
 )
 
 MAX_DISTANCE_KM = 128.0
 AZIMUTH_STEP_DEG = 0.5
+
+
+def profile_altitudes(profile):
+    altitudes = [None] * round(360.0 / AZIMUTH_STEP_DEG)
+    for point in profile:
+        index = round(point.azimuth_deg / AZIMUTH_STEP_DEG)
+        altitudes[index] = round(point.altitude_deg, 4)
+    return altitudes
 
 
 def main():
@@ -46,7 +54,7 @@ def main():
         ).item()
         observer = ObserverLocation(args.latitude, args.longitude, ground, 1.7)
         distances = build_distance_samples(MAX_DISTANCE_KM, 60.0)
-        profile = compute_horizon_profile(
+        layers = compute_horizon_layers(
             dem_grid=grid,
             geod=WGS84_GEOD,
             observer=observer,
@@ -60,14 +68,14 @@ def main():
     finally:
         dem.close()
 
-    altitudes = [None] * round(360.0 / AZIMUTH_STEP_DEG)
-    for point in profile:
-        altitudes[round(point.azimuth_deg / AZIMUTH_STEP_DEG)] = round(point.altitude_deg, 4)
     data = {
         "source": "Copernicus DEM GLO-90",
         "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": 1.7},
         "azimuthStepDeg": AZIMUTH_STEP_DEG,
-        "altitudesDeg": altitudes,
+        "altitudesDeg": profile_altitudes(layers.main_profile),
+        "secondaryAltitudesDeg": [
+            profile_altitudes(profile) for profile in layers.secondary_layers
+        ],
     }
     args.output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
 
