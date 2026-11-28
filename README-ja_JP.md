@@ -100,6 +100,7 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 ビルド・開発・セットアップの詳細は以下を参照してください。
 
 - [DEVELOPER_NOTES.md](./DEVELOPER_NOTES.md)
+- [Adding a Viewing Site](./docs/adding-a-viewing-site.md)：zstarview を使って新しい観測地点のデータを用意する手順（英語）
 
 ## 謝辞
 

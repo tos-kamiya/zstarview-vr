@@ -150,8 +150,8 @@ Infrastructure, Transport and Tourism, Japan. See the
 
 ## Viewing Sites
 
-See the [viewing-site porting handoff](docs/porting-handoff.md#adding-a-viewing-site)
-for the full workflow.
+See [Adding a Viewing Site](docs/adding-a-viewing-site.md) for the full
+workflow.
 
 `src/locations.js` defines the default viewpoint and the registered lowercase
 paths. Vite copies the built entry page to each registered path so GitHub Pages
