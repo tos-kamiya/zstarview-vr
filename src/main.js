@@ -2452,6 +2452,48 @@ function applyDesktopLook() {
 
 applyDesktopLook();
 
+// WebXR maps the headset's initial forward direction to -Z (north). Rotate the
+// reference space so that direction takes the desktop heading instead.
+let xrBaseReferenceSpace = null;
+let xrHeadingAligned = false;
+
+function requestXrHeadingAlignment() {
+  xrHeadingAligned = false;
+}
+
+renderer.xr.addEventListener('sessionstart', () => {
+  xrBaseReferenceSpace = renderer.xr.getReferenceSpace();
+  xrBaseReferenceSpace?.addEventListener('reset', requestXrHeadingAlignment);
+  xrHeadingAligned = false;
+});
+
+renderer.xr.addEventListener('sessionend', () => {
+  xrBaseReferenceSpace?.removeEventListener('reset', requestXrHeadingAlignment);
+  xrBaseReferenceSpace = null;
+  xrHeadingAligned = false;
+});
+
+// Returns true when the reference space changed in this frame.
+function alignXrHeading(xrFrame) {
+  if (xrHeadingAligned || !xrBaseReferenceSpace || !xrFrame) return false;
+  const pose = xrFrame.getViewerPose(xrBaseReferenceSpace);
+  if (!pose) return false;
+  // Mark first so a failure below is not retried every frame.
+  xrHeadingAligned = true;
+  const { x, y, z, w } = pose.transform.orientation;
+  const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(new THREE.Quaternion(x, y, z, w));
+  // A yaw of θ about +Y faces (-sin θ, -cos θ) in the XZ plane.
+  const viewerYaw = Math.atan2(-forward.x, -forward.z);
+  const offsetYaw = viewerYaw - desktopLook.yaw;
+  renderer.xr.setReferenceSpace(xrBaseReferenceSpace.getOffsetReferenceSpace(
+    new XRRigidTransform(
+      { x: 0, y: 0, z: 0 },
+      { x: 0, y: Math.sin(offsetYaw / 2), z: 0, w: Math.cos(offsetYaw / 2) },
+    ),
+  ));
+  return true;
+}
+
 window.addEventListener('keydown', (event) => {
   if (renderer.xr.isPresenting) return;
 
@@ -2507,6 +2549,7 @@ renderer.setAnimationLoop((_time, xrFrame) => {
     }
 
     if (renderer.xr.isPresenting) {
+      if (alignXrHeading(xrFrame)) terrainAnchoredInXr = false;
       if (!terrainAnchoredInXr) {
         const referenceSpace = renderer.xr.getReferenceSpace();
         const pose = referenceSpace && xrFrame?.getViewerPose(referenceSpace);

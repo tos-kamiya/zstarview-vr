@@ -167,6 +167,10 @@ Atlanta, and northeast at 5° altitude at Salar de Uyuni. The left and right arr
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
 above and below the horizon.
 
+On entering VR, the direction the headset faces takes the current desktop
+azimuth; pitch follows the headset. Recentering the headset applies the
+desktop azimuth again to the new forward direction.
+
 ## 10. Status and Feedback
 
 The application provides a HUD, in American English, with:
