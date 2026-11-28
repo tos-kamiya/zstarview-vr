@@ -10,6 +10,7 @@ WebXR へ移植する実験的プロトタイプです。
 | <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="120" height="120"></a> | [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) | 北緯 35.681236°、東経 139.767125° の観測地点です。URL に地点名を付けない場合はここが開きます。 |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="120" height="120"></a> | [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 本家ギャラリーと同じ観測地点（北緯 46.5475788°、東経 7.9789741°）です。アルプスの稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。 |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="120" height="120"></a> | [シドニー・サーキュラーキー（オーストラリア）](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 本家ギャラリーと同じ観測地点（南緯 33.8613593°、東経 151.2107193°）です。OpenStreetMap 由来のシドニー湾の海岸線と内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。 |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="120" height="120"></a> | [山中湖（富士山を望む、日本）](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 本家ギャラリーと同じ、山中湖東岸の観測地点（北緯 35.41968°、東経 138.90013°）です。富士山を含む稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は南西向きで、仰角は 5° です。 |
 
 本リポジトリは、デスクトップ版（Python/Qt）から
 ブラウザベースの没入型プロトタイプへの移行を進める

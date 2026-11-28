@@ -175,6 +175,17 @@ the desktop cache scope `earth_-33.8614_+151.2107_r16.00`. Its building roofs
 use the two prepared Overture Maps building and building-part tile directories
 for the 2.5 km scan, under the same Overture Maps and ODbL terms as above.
 
+Lake Yamanaka (Mt. Fuji view) uses the coordinates and desktop heading embedded
+in `../zstarview/docs/images/screenshot-mtfuji-nc.png`. That capture was made
+from bare coordinates and records no ground height, so the elevation is the
+bilinear Copernicus DEM ground at the point (983.42 m) plus the 1.7 m eye
+height. The ridge scan uses the default 1,000 m cutoff; a 60 m cutoff changes
+the profile by less than 0.03°. Copernicus publishes no N34 E140 tile, an
+open-sea cell, so its sea-level fill is correct. Its inland-water lines use the
+desktop cache scope `earth_+35.4197_+138.9001_r64.00` with `--inland-only`.
+Its roofs use the prepared Overture Maps building and building-part tile
+directories; only 8 buildings fall within the 2.5 km scan.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
@@ -190,7 +201,8 @@ google-chrome --headless=new --use-gl=angle --use-angle=swiftshader \
 ```
 
 The capture is cropped to the 840×840 box at (540, 120) and resized to
-240×240. Because the scene follows the current time, prefer capturing when it
+240×240. The Lake Yamanaka thumbnail uses the box at (860, 120) instead, so
+that Mt. Fuji is centred. Because the scene follows the current time, prefer capturing when it
 is night at the site. The current Jungfraujoch thumbnail was captured in
 daylight.
 

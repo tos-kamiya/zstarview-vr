@@ -47,8 +47,9 @@ If any mandatory base asset fails to load, the application reports the failure i
 ## 5. Observing Location
 
 The root path opens the default observer near Tokyo Station. The lower-case
-`/jungfraujoch/` and `/sydney/` paths under the application base open the
-Jungfraujoch and Circular Quay, Sydney viewpoints. Every site uses the current
+`/jungfraujoch/`, `/sydney/` and `/mtfuji/` paths under the application base
+open the Jungfraujoch, Circular Quay, Sydney and Lake Yamanaka (Mt. Fuji view)
+viewpoints. Every site uses the current
 time and its own bundled terrain, water and roof data.
 
 ## 6. Magnitude Limit
@@ -151,7 +152,8 @@ When entering VR, the application shows a short splash in front of the user that
 ## 9. Desktop Interaction
 
 The desktop camera starts facing north at Tokyo Station and east at 5° altitude
-at Jungfraujoch and Circular Quay, Sydney. The left and right arrow keys change
+at Jungfraujoch and Circular Quay, Sydney, and southwest at 5° altitude at
+Lake Yamanaka. The left and right arrow keys change
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
 above and below the horizon.
 

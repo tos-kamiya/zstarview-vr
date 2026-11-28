@@ -39,4 +39,17 @@ export const locationRoutes = {
     roofs: 'building-roofs-sydney.json',
     roofSource: 'Overture',
   },
+  mtfuji: {
+    name: 'Lake Yamanaka (Mt. Fuji view)',
+    labelJa: '山中湖（富士山を望む）',
+    lat: 35.41968,
+    lon: 138.90013,
+    elevationM: 985.1171797871006,
+    azimuthDeg: 225,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-mtfuji.json',
+    water: 'water-lines-mtfuji.json',
+    roofs: 'building-roofs-mtfuji.json',
+    roofSource: 'Overture',
+  },
 };
