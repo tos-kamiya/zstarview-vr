@@ -4,6 +4,7 @@ import { FAMOUS_STARS, ASTERISM_STARS } from './generated/famous-stars-data.js';
 import { ASTERISM_DEFS } from './asterisms/catalog.js';
 import { buildAsterismsFromStars } from './asterisms/runtime.js';
 import { createAsterismRenderer } from './asterisms/render.js';
+import { createEarthGuideUniforms, earthGuideFragment, loadEarthGuideTextures } from './sky/earth-guide.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
@@ -831,9 +832,9 @@ function createSkyMaterial() {
       uSunDir: { value: new THREE.Vector3(0, 1, 0) },
       uSunAltDeg: { value: -90.0 },
       uTurbidity: { value: 4.0 },
-      uGroundMaskStrength: { value: 0.30 },
       uAtmosphereTex: { value: null },
       uAtmosphereReady: { value: 0.0 },
+      ...createEarthGuideUniforms(DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lon),
     },
     vertexShader: `
       varying vec3 vDir;
@@ -847,9 +848,10 @@ function createSkyMaterial() {
       uniform vec3 uSunDir;
       uniform float uSunAltDeg;
       uniform float uTurbidity;
-      uniform float uGroundMaskStrength;
       uniform sampler2D uAtmosphereTex;
       uniform float uAtmosphereReady;
+
+      ${earthGuideFragment}
 
       float luma(vec3 c) {
         return dot(c, vec3(0.299, 0.587, 0.114));
@@ -861,12 +863,8 @@ function createSkyMaterial() {
         return color * (maxLuma / y);
       }
 
-      void main() {
-        vec3 dir = normalize(vDir);
-        vec3 sunDir = normalize(uSunDir);
-
+      vec3 proceduralSky(vec3 dir, vec3 sunDir, float viewAltDeg) {
         float tau = clamp((uTurbidity - 2.0) / 8.0, 0.0, 1.0);
-        float viewAltDeg = degrees(asin(clamp(dir.y, -1.0, 1.0)));
         float tAlt = clamp(viewAltDeg / 90.0, 0.0, 1.0);
         float sunUp = smoothstep(-8.0, 6.0, uSunAltDeg);
         float twilight = smoothstep(-10.0, 0.0, uSunAltDeg);
@@ -892,18 +890,22 @@ function createSkyMaterial() {
         color = mix(vec3(0.0), color, 0.1);
 
         float maxLuma = 0.28 + 0.20 * sunUp;
-        color = softClipLuma(color, maxLuma);
-        color = clamp(color, 0.0, 1.0);
+        return clamp(softClipLuma(color, maxLuma), 0.0, 1.0);
+      }
 
-        // Darken the lower hemisphere (alt < 0) without a physical ground disc.
-        float groundMask = step(dir.y, 0.0);
-        vec3 groundColor = vec3(0.12, 0.19, 0.27);
-        color = mix(color, groundColor, uGroundMaskStrength * groundMask);
-
-        if (uAtmosphereReady > 0.5 && dir.y >= 0.0) {
+      void main() {
+        vec3 dir = normalize(vDir);
+        vec3 sunDir = normalize(uSunDir);
+        float viewAltDeg = degrees(asin(clamp(dir.y, -1.0, 1.0)));
+        vec3 color;
+        if (dir.y < 0.0) {
+          color = drawEarthGuide(dir, sunDir, viewAltDeg);
+        } else if (uAtmosphereReady > 0.5) {
           float azimuth = atan(dir.x, -dir.z) / 6.28318530718;
           vec2 skyUv = vec2(fract(azimuth), clamp(dir.y, 0.0, 1.0));
           color = texture2D(uAtmosphereTex, skyUv).rgb;
+        } else {
+          color = proceduralSky(dir, sunDir, viewAltDeg);
         }
 
         gl_FragColor = vec4(color, 1.0);
@@ -1738,7 +1740,9 @@ function updateSolarSystemMarkers() {
   const sunPos = placeBodySprite({ body: 'Sun', sprite: sunSprite, when: now, alwaysVisible: true });
   const moonPos = placeBodySprite({ body: 'Moon', sprite: moonSprite, when: now, alwaysVisible: true });
 
-  if (sunSprite.visible && sunPos && Number.isFinite(sunPos.dist)) {
+  const sunPositionAvailable = Boolean(sunSprite.visible && sunPos && Number.isFinite(sunPos.dist));
+  skyMaterial.uniforms.uEarthGuideSunReady.value = sunPositionAvailable;
+  if (sunPositionAvailable) {
     sunLabel.visible = false;
     setLabelAnchor(sunLabel, altAzToVector(sunPos.altitude + LABEL_ALT_OFFSET_DEG, sunPos.azimuth, SYMBOL_RADIUS));
     const sunDir = altAzToVector(sunPos.altitude, sunPos.azimuth, 1.0).normalize();
@@ -2342,6 +2346,7 @@ renderer.setAnimationLoop((_time, xrFrame) => {
 async function bootstrap() {
   setStatus('Loading base star data...');
   void loadGaiaBackground();
+  void loadEarthGuideTextures(skyMaterial.uniforms);
   try {
     await loadBaseStars();
     await ensureDsoLoaded();

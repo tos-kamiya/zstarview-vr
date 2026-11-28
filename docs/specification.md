@@ -107,9 +107,15 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 ### 7.7 Atmospheric Sky
 
 - The sky uses the desktop project's RGB spherical-atmosphere model, sampled into a 128×64 texture in a Web Worker.
-- AOD550 is fixed at 0.15 and observer height is 0 m. The atmosphere is clipped at the geometric horizon; ground shading and sky guides remain separate.
+- AOD550 is fixed at 0.15 and observer height is 0 m. The atmosphere is clipped at the geometric horizon.
 - Completed textures are shared across desktop and XR eyes. Worker failure leaves the procedural sky available.
 - Texture resolution and update intervals are provisional until Quest profiling and desktop-reference comparison are complete.
+
+### 7.8 Earth Guide
+
+- The guide shows the far surface of Earth below the geometric horizon. It shades sunlit land and oceans and fades in coastlines and city lights on the night side.
+- The guide starts below a 1° horizon margin and excludes surface points within about 500 km of the observer. It uses the same observer and solar direction in desktop and XR.
+- The land and night-light textures are bundled. A missing land texture leaves the dark background visible. A missing night-light texture leaves the land, ocean, and coastline rendering available.
 
 ## 8. VR Interaction
 

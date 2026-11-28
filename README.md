@@ -39,6 +39,8 @@ The sky colour uses the desktop project's RGB spherical-atmosphere model. It is 
 `Sky Guides` also includes north and south celestial-pole markers. The never-rises boundary follows the observer's hemisphere and latitude; at the equator it collapses to a pole and is omitted.
 Named-star search and persistent selected-target guidance have been removed; named-star labels and asterism pointing highlights remain.
 
+Look below the horizon to see the far side of Earth. Daylit land and oceans are tinted, and coastlines and city lights appear on the night side. The guide updates with the Sun and is visible in desktop and VR views.
+
 ## Feature: Asterism Overlay (Imported from zstarview)
 
 - Asterisms are always shown as dim ambient lines, and pointing at a famous star brightens the matching pattern.
@@ -63,6 +65,8 @@ This project is licensed under the MIT License.
 - [LICENSE](./LICENSE)
 
 Data source licenses (inherited from zstarview dataset sources):
+
+- Earth guide land and coastlines use public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/about/terms-of-use/). For the VIIRS city lights credit, conversion and license, see the [Earth guide assets](./DEVELOPER_NOTES.md#earth-guide-assets).
 
 - Star catalog (source for generated star data): Hipparcos and Tycho Catalogues (ESA 1997), plus Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
   Source (Hipparcos/Tycho): https://cdsarc.cds.unistra.fr/ftp/I/239/  

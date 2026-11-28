@@ -62,6 +62,30 @@ The Gaia EDR3 all-sky texture is served from `public/data/gaia-edr3-colour-2048x
 
 Credit: ESA/Gaia/DPAC, with acknowledgement to A. Moitinho. The source metadata records CC BY-SA 3.0 IGO or ESA Standard Licence. The local map was copied from the desktop project's packaged 2048×1024 output without an additional display-mapping pass.
 
+## Earth Guide Assets
+
+`public/data/earth-guide-land.png` stores land coverage in red and coastline
+coverage in green. It was rasterized from the desktop project's LOD 3
+simplification of public-domain [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/about/terms-of-use/).
+With Pillow installed, regenerate it from the repository root:
+
+```bash
+python3 scripts/generate-earth-guide-map.py \
+  ../zstarview/src/zstarview/data/earth_guide_land_110m_lod3.json \
+  public/data/earth-guide-land.png
+```
+
+`public/data/earth-guide-night-lights-2025.png` is a byte-for-byte copy of
+the desktop project's `earth_guide_night_lights_2025.png`. This product was
+made utilizing VIIRS nighttime lights data produced by the Earth Observation
+Group, Payne Institute for Public Policy, Colorado School of Mines. The
+desktop project averaged the 2025 annual VNL v2.2 `average_masked` data to
+0.05°, combined 75% mean and 25% maximum radiance at 0.1°, and converted
+the result to a logarithmically scaled, quantized PNG for display.
+[EOG source data](https://eogdata.mines.edu/products/vnl/) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ·
+[EOG licensing notice](https://eogdata.mines.edu/files/EOG_products_CC_License.pdf)
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.
