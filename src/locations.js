@@ -52,4 +52,17 @@ export const locationRoutes = {
     roofs: 'building-roofs-mtfuji.json',
     roofSource: 'Overture',
   },
+  sagradafamilia: {
+    name: 'Sagrada Família, Barcelona',
+    labelJa: 'サグラダ・ファミリア（バルセロナ）',
+    lat: 41.4041,
+    lon: 2.17384,
+    elevationM: 42.5060833740493,
+    azimuthDeg: 135,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-sagradafamilia.json',
+    water: 'water-lines-sagradafamilia.json',
+    roofs: 'building-roofs-sagradafamilia.json',
+    roofSource: 'Overture',
+  },
 };

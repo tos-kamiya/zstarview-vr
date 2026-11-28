@@ -29,6 +29,7 @@ const SYMBOL_RADIUS = SKY_RADIUS - 8;
 const LABEL_SCALE_X = 72.0;
 const LABEL_SCALE_Y = 27.0;
 const FAMOUS_LABEL_SCALE_X = LABEL_SCALE_X * 1.2;
+const CARDINAL_LABEL_SCALE = 0.5;
 const LABEL_ALT_OFFSET_DEG = 1.2;
 const APP_VERSION = packageJson.version;
 const FAMOUS_STAR_HIT_ANGLE_DEG = 1.6;
@@ -1416,7 +1417,11 @@ const cardinalDefs = [
 ];
 for (const d of cardinalDefs) {
   const label = createTextSprite(d.label, 'rgba(156, 230, 182, 0.98)');
-  setLabelSpriteScale(label, LABEL_SCALE_X, LABEL_SCALE_Y);
+  setLabelSpriteScale(
+    label,
+    LABEL_SCALE_X * CARDINAL_LABEL_SCALE,
+    LABEL_SCALE_Y * CARDINAL_LABEL_SCALE,
+  );
   setLabelAnchor(label, altAzToVector(0.0, d.az, SYMBOL_RADIUS));
   skyGuideGroup.add(label);
 }

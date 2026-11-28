@@ -186,12 +186,26 @@ desktop cache scope `earth_+35.4197_+138.9001_r64.00` with `--inland-only`.
 Its roofs use the prepared Overture Maps building and building-part tile
 directories; only 8 buildings fall within the 2.5 km scan.
 
+Sagrada Família, Barcelona uses the coordinates and desktop heading embedded in
+`../zstarview/docs/images/screenshot-sagradafamilia.png`. As with Lake
+Yamanaka, the elevation is the bilinear DEM ground (40.81 m) plus the 1.7 m eye
+height. The ridge scan uses the default 1,000 m cutoff; to the southeast the
+main ridge is the sea horizon. Copernicus publishes no N40 E001 or N40 E002
+tile, both open-sea cells, so their sea-level fill is correct. Its water lines
+include OSM coastlines and use the desktop cache scope
+`earth_+41.4041_+002.1738_r32.00`. Its roofs use the prepared Overture Maps
+building and building-part tile directories for the 2.5 km scan.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
 `docs/images/thumb-<slug>.jpg`, shown at 120 px. Each is a headless Chrome
-capture of the built site at the current time, with `#hud` hidden by an
-injected style rule:
+capture of a scratch copy of the built site. The copy hides `#hud` with an
+injected style rule. To show the site at night regardless of when you capture
+it, it can also load a small script, before the application bundle, that
+replaces `Date` with a subclass offset to a fixed timestamp. The application
+reads the observation time only from `Date` on the main thread, so no
+application change is needed:
 
 ```bash
 google-chrome --headless=new --use-gl=angle --use-angle=swiftshader \
@@ -202,9 +216,10 @@ google-chrome --headless=new --use-gl=angle --use-angle=swiftshader \
 
 The capture is cropped to the 840×840 box at (540, 120) and resized to
 240×240. The Lake Yamanaka thumbnail uses the box at (860, 120) instead, so
-that Mt. Fuji is centred. Because the scene follows the current time, prefer capturing when it
-is night at the site. The current Jungfraujoch thumbnail was captured in
-daylight.
+that Mt. Fuji is centred. The Sagrada Família thumbnail uses the box at
+(540, 0) so that the basilica's roof outline stays in frame. The
+Jungfraujoch and Sagrada Família thumbnails were captured with the clock fixed
+at 2026-11-28 18:00 UTC; the others at their local night.
 
 ## Deployment
 
