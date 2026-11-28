@@ -5,7 +5,9 @@ const TOP = 100.0;
 const VIEW_STEPS = 32;
 const SUN_STEPS = 12;
 const AOD550 = 0.15;
-const SKY_DISPLAY_GAIN = 0.16;
+// Desktop sky-disc intensity (SKY_OPACITY_DEFAULT) and its luminance blend.
+const SKY_DISPLAY_GAIN = 0.3;
+const SKY_LUMINANCE_BLEND = 0.18 * SKY_DISPLAY_GAIN ** 1.5;
 const WAVELENGTHS = [650, 550, 450];
 const rayleighScatter = WAVELENGTHS.map((w) => (450 / w) ** 4);
 const aerosolScatter = WAVELENGTHS.map((w) => (550 / w) ** 0.7);
@@ -118,7 +120,7 @@ export function atmosphereColor(altitudeDeg, azimuthDeg, sunAltDeg, sunAzDeg, qu
   const ambientScale = 1 + smoothstep(-18, -9, sunAltDeg);
   for (let k = 0; k < 3; k += 1) {
     const ambient = [0.6, 1.1, 1.8][k] / 255 * ambientScale;
-    rgb[k] = Math.min(1, display[k] + 0.18 * (luminance - display[k]) + ambient);
+    rgb[k] = Math.min(1, display[k] + SKY_LUMINANCE_BLEND * (luminance - display[k]) + ambient);
   }
   return rgb;
 }
