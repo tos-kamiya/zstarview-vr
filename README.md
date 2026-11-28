@@ -41,6 +41,8 @@ Named-star search and persistent selected-target guidance have been removed; nam
 
 Look below the horizon to see the far side of Earth. Daylit land and oceans are tinted, and coastlines and city lights appear on the night side. The guide updates with the Sun and is visible in desktop and VR views.
 
+A thin line near the horizon shows the terrain skyline around Tokyo. It uses a bundled 360° profile derived from Copernicus DEM GLO-90.
+
 ## Feature: Asterism Overlay (Imported from zstarview)
 
 - Asterisms are always shown as dim ambient lines, and pointing at a famous star brightens the matching pattern.

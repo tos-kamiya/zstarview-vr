@@ -86,6 +86,26 @@ the result to a logarithmically scaled, quantized PNG for display.
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ·
 [EOG licensing notice](https://eogdata.mines.edu/files/EOG_products_CC_License.pdf)
 
+## Terrain Ridge Asset
+
+`public/data/terrain-ridge-tokyo.json` contains the highest apparent terrain
+angle every 0.5° of azimuth. The scan uses a 1.7 m observer height above the
+local DEM and terrain roughly 1–128 km away. The first kilometer is omitted
+because nearby structures in the elevation model can dominate the skyline.
+The generated profile contains modified Copernicus DEM GLO-90 data produced
+using the desktop project's cached tiles. The four unavailable tiles in this
+Tokyo scan lie over the Pacific and use sea-level elevation.
+[Copernicus DEM source and licensing](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
+
+Regenerate from the repository root using the desktop project's Python
+environment with Rasterio installed and the local Copernicus DEM cache:
+
+```bash
+../zstarview/.venv/bin/python scripts/generate-terrain-ridge.py \
+  35.681236 139.767125 public/data/terrain-ridge-tokyo.json \
+  --cache ~/.cache/zstarview/copernicus-dem
+```
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.

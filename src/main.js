@@ -32,6 +32,7 @@ const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
+const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -1168,6 +1169,43 @@ const horizonTicks = new THREE.LineSegments(
   })
 );
 horizonGroup.add(horizonTicks);
+
+async function loadTerrainRidge() {
+  try {
+    const response = await fetch(TERRAIN_RIDGE_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { observer: site, azimuthStepDeg, altitudesDeg } = await response.json();
+    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+      || site?.eyeHeightM !== EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
+      || altitudesDeg.length < 3 || Math.abs(altitudesDeg.length * azimuthStepDeg - 360) > 1e-6
+      || !Number.isFinite(azimuthStepDeg)) {
+      throw new Error('Terrain profile does not match the observer or sampling grid');
+    }
+    const points = [];
+    for (let i = 0; i < altitudesDeg.length; i += 1) {
+      const next = (i + 1) % altitudesDeg.length;
+      if (!Number.isFinite(altitudesDeg[i]) || !Number.isFinite(altitudesDeg[next])) continue;
+      points.push(
+        altAzToVector(altitudesDeg[i], i * azimuthStepDeg, horizonRadius),
+        altAzToVector(altitudesDeg[next], next * azimuthStepDeg, horizonRadius),
+      );
+    }
+    if (points.length === 0) throw new Error('Terrain profile is empty');
+    const ridge = new THREE.LineSegments(
+      new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({
+        color: 0xd8cec0,
+        transparent: true,
+        opacity: 0.78,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    );
+    horizonGroup.add(ridge);
+  } catch (error) {
+    console.warn('Terrain ridge unavailable:', error);
+  }
+}
 
 function updateHorizonTicksByAngularSize(targetAngularDeg) {
   const halfAltDeg = Math.max(0.025, targetAngularDeg * 0.5);
@@ -2347,6 +2385,7 @@ async function bootstrap() {
   setStatus('Loading base star data...');
   void loadGaiaBackground();
   void loadEarthGuideTextures(skyMaterial.uniforms);
+  void loadTerrainRidge();
   try {
     await loadBaseStars();
     await ensureDsoLoaded();

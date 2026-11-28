@@ -1,0 +1,76 @@
+"""Export a terrain horizon using the desktop zstarview DEM cache."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from zstarview.terrain.dem import (
+    WGS84_GEOD,
+    GeoTiffDem,
+    build_download_bbox,
+    collect_copernicus_tile_keys,
+)
+from zstarview.terrain.horizon import (
+    EARTH_MEAN_RADIUS_M,
+    ObserverLocation,
+    build_distance_samples,
+    compute_horizon_profile,
+)
+
+MAX_DISTANCE_KM = 128.0
+AZIMUTH_STEP_DEG = 0.5
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("latitude", type=float)
+    parser.add_argument("longitude", type=float)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--cache", type=Path, required=True)
+    args = parser.parse_args()
+    bounds = build_download_bbox(
+        lat_deg=args.latitude, lon_deg=args.longitude, radius_km=MAX_DISTANCE_KM + 10.0
+    )
+    tiles = [args.cache / key for key in collect_copernicus_tile_keys(bounds)]
+    cached_tiles = [tile for tile in tiles if tile.is_file()]
+    for tile in tiles:
+        if not tile.is_file():
+            print(f"No cached tile (treated as sea level): {tile.name}")
+
+    dem = GeoTiffDem(cached_tiles, default_elevation_m=0.0)
+    try:
+        grid = dem.build_grid(bounds)
+        ground = grid.sample_lonlat(
+            np.array([args.longitude]), np.array([args.latitude])
+        ).item()
+        observer = ObserverLocation(args.latitude, args.longitude, ground, 1.7)
+        distances = build_distance_samples(MAX_DISTANCE_KM, 60.0)
+        profile = compute_horizon_profile(
+            dem_grid=grid,
+            geod=WGS84_GEOD,
+            observer=observer,
+            azimuth_step_deg=AZIMUTH_STEP_DEG,
+            # Leave the nearby city silhouette for a dedicated building layer.
+            distance_samples_m=distances[distances >= 1000.0],
+            dem_resampling="bilinear",
+            earth_radius_m=EARTH_MEAN_RADIUS_M,
+            refraction_coefficient=0.13,
+        )
+    finally:
+        dem.close()
+
+    altitudes = [None] * round(360.0 / AZIMUTH_STEP_DEG)
+    for point in profile:
+        altitudes[round(point.azimuth_deg / AZIMUTH_STEP_DEG)] = round(point.altitude_deg, 4)
+    data = {
+        "source": "Copernicus DEM GLO-90",
+        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": 1.7},
+        "azimuthStepDeg": AZIMUTH_STEP_DEG,
+        "altitudesDeg": altitudes,
+    }
+    args.output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

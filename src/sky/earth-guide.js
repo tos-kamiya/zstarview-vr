@@ -55,7 +55,8 @@ export const earthGuideFragment = `
   vec3 drawEarthGuide(vec3 dir, vec3 sunDir, float altitude) {
     // Composite in display RGB to match the desktop guide's alpha blending.
     vec3 color = vec3(3.0, 7.0, 17.0) / 255.0;
-    if (!uEarthGuideReady || altitude >= -1.0) {
+    const float horizonMarginDeg = 5.0;
+    if (!uEarthGuideReady || altitude >= -horizonMarginDeg) {
       return sRGBTransferEOTF(vec4(color, 1.0)).rgb;
     }
 
@@ -78,7 +79,7 @@ export const earthGuideFragment = `
       ? 0.8 + 0.2 * sinSunAlt
       : 0.8 * smoothstep(-18.0, 0.0, sunAlt);
     float night = uEarthGuideSunReady ? 1.0 - smoothstep(-14.0, -8.0, sunAlt) : 0.0;
-    float alpha = 0.25 * smoothstep(0.0, 1.0, -altitude - 1.0);
+    float alpha = 0.25 * smoothstep(0.0, 1.0, -altitude - horizonMarginDeg);
     vec3 oceanColor = vec3(116.0, 152.0, 160.0) / 255.0;
     vec3 landColor = vec3(146.0, 129.0, 116.0) / 255.0;
     color = mix(color, mix(oceanColor, landColor, land.r),

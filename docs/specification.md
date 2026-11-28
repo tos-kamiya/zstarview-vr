@@ -114,8 +114,13 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 ### 7.8 Earth Guide
 
 - The guide shows the far surface of Earth below the geometric horizon. It shades sunlit land and oceans and fades in coastlines and city lights on the night side.
-- The guide starts below a 1° horizon margin and excludes surface points within about 500 km of the observer. It uses the same observer and solar direction in desktop and XR.
+- The guide starts 5° below the geometric horizon and fades in over the next 1°. It uses the same observer and solar direction in desktop and XR.
 - The land and night-light textures are bundled. A missing land texture leaves the dark background visible. A missing night-light texture leaves the land, ocean, and coastline rendering available.
+
+### 7.9 Terrain Ridge
+
+- A thin line shows the main terrain ridge around the Tokyo observer in desktop and VR. It uses a bundled 360° azimuth/altitude profile and sits alongside the geometric horizon.
+- The geometric horizon remains available if the terrain profile cannot be loaded.
 
 ## 8. VR Interaction
 
