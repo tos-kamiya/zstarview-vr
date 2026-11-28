@@ -102,16 +102,18 @@ The three assets must identify the same latitude, longitude and eye height
 as the site's registry entry. The terrain profile samples every 0.5° and carries distances for
 the main and secondary ridges. Water and roof vertices use the same scene
 distance transform as the terrain, `12 × sqrt(distance in km)` meters.
-If a site lacks an entire layer, add explicit optional-layer handling to
-the registry and loaders before registering it. The current water and roof
-exporters require data and the registry expects filenames for all three layers.
+The water and roof exporters stop with an error when the scan finds no data.
+If a site genuinely lacks water or buildings within the scan, set `water`, or
+`roofs` and `roofSource`, to `null` in the registry. The loaders then skip that
+layer, and the OpenStreetMap or roof credit is hidden. Salar de Uyuni is the
+example. The terrain layer is always required.
 
 ### 4. Register and verify the site
 
 1. Add the slug to `locationRoutes` in `src/locations.js`. Set the English
-   and Japanese labels, coordinates, elevation, desktop heading, three asset
+   and Japanese labels, coordinates, elevation, desktop heading, asset
    filenames, and `roofSource` to `PLATEAU` or `Overture` to show the
-   corresponding credit.
+   corresponding credit. Use `null` for a missing water or roof layer.
 2. Add a row with a thumbnail, the direct link with the place name, and the
    latitude and longitude to the location tables at the top of both READMEs.
    Keep Tokyo Station first and order the other rows as in the desktop

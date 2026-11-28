@@ -20,6 +20,7 @@ const activeLocation = Object.hasOwn(locationRoutes, locationPath)
   : defaultLocation;
 document.getElementById('viewing-location').textContent =
   `${activeLocation.labelJa}の現在の空 · 恒星は6等級まで`;
+document.getElementById('osm-credit').hidden = !activeLocation.water;
 document.getElementById('plateau-credit').hidden = activeLocation.roofSource !== 'PLATEAU';
 document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
 
@@ -46,8 +47,10 @@ const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/${activeLocation.terrain}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_COLOR = 0xd8b88c;
-const WATER_LINES_URL = `${import.meta.env.BASE_URL}data/${activeLocation.water}?v=${APP_VERSION}`;
-const BUILDING_ROOFS_URL = `${import.meta.env.BASE_URL}data/${activeLocation.roofs}?v=${APP_VERSION}`;
+// Water and roof layers are optional; a site without that data sets them to null.
+const siteDataUrl = (file) => (file ? `${import.meta.env.BASE_URL}data/${file}?v=${APP_VERSION}` : null);
+const WATER_LINES_URL = siteDataUrl(activeLocation.water);
+const BUILDING_ROOFS_URL = siteDataUrl(activeLocation.roofs);
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -1272,6 +1275,7 @@ function waterLinePoints(lines) {
 }
 
 async function loadWaterLines() {
+  if (!WATER_LINES_URL) return;
   try {
     const response = await fetch(WATER_LINES_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -1290,6 +1294,7 @@ async function loadWaterLines() {
 }
 
 async function loadBuildingRoofs() {
+  if (!BUILDING_ROOFS_URL) return;
   try {
     const response = await fetch(BUILDING_ROOFS_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

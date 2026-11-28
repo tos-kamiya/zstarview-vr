@@ -105,4 +105,18 @@ export const locationRoutes = {
     roofs: 'building-roofs-atlanta.json',
     roofSource: 'Overture',
   },
+  uyuni: {
+    name: 'Salar de Uyuni',
+    labelJa: 'ウユニ塩湖',
+    lat: -20.2042644,
+    lon: -67.5149954,
+    elevationM: 3655.2,
+    azimuthDeg: 45,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-uyuni.json',
+    // No water or buildings lie within the scans at the centre of the salt flat.
+    water: null,
+    roofs: null,
+    roofSource: null,
+  },
 };

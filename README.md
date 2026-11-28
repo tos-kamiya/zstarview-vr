@@ -13,6 +13,7 @@ Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
 | <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="View from Manarola" width="120" height="120"></a> | [Manarola, Italy](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 44.10761° N, 9.72548° E |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="View from Jungfraujoch" width="120" height="120"></a> | [Jungfraujoch, Switzerland](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 46.5475788° N, 7.9789741° E |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="View from the Sagrada Família" width="120" height="120"></a> | [Sagrada Família, Barcelona, Spain](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 41.40410° N, 2.17384° E |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="View from Salar de Uyuni" width="120" height="120"></a> | [Salar de Uyuni, Bolivia](https://tos-kamiya.github.io/zstarview-vr/uyuni/) | 20.2042644° S, 67.5149954° W |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="View from Atlanta" width="120" height="120"></a> | [Atlanta, Georgia, United States](https://tos-kamiya.github.io/zstarview-vr/atlanta/) | 33.660109° N, 84.4102046° W |
 
 This repository represents a milestone snapshot of an ongoing migration

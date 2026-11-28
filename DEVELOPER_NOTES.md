@@ -230,6 +230,17 @@ water lines use `--inland-only` with the desktop cache scope
 `earth_+33.6601_-084.4102_r64.00`. Its roofs use the prepared 2.5 km Overture
 Maps building and building-part tile directories.
 
+Salar de Uyuni uses the position, height and desktop heading embedded in
+`../zstarview/docs/images/screenshot-uyuni.png` (ground 3,653.5 m, which the
+DEM matches, plus the 1.7 m eye height). The ridge scan uses the default
+1,000 m cutoff. Over the salt flat the horizon is about 5 km away, and the
+highest ridge, about 2° at 43 km to the north-north-west, is Tunupa. The
+observer sits in the middle of the salt flat, so the water scan (desktop cache
+scope `earth_-20.2043_-067.5150_r128.00`) finds no water within 10 km and the
+prepared 2.5 km Overture tiles hold no buildings. The registry sets `water`,
+`roofs` and `roofSource` to `null`, and the site shows neither layer nor their
+credits.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
@@ -255,8 +266,8 @@ that Mt. Fuji is centred. The Sagrada Família thumbnail uses the box at
 thumbnail uses the box at (540, 200) to show the roofs below the deck. The Manarola
 thumbnail uses the box at (240, 120) to include the hillside east of the village. The
 Jungfraujoch, Sagrada Família and Manarola thumbnails were captured with the
-clock fixed at 2026-11-28 18:00 UTC, and the Atlanta thumbnail at 2026-11-29
-04:00 UTC; the others at their local night.
+clock fixed at 2026-11-28 18:00 UTC, and the Atlanta and Salar de Uyuni
+thumbnails at 2026-11-29 04:00 UTC; the others at their local night.
 
 ## Deployment
 

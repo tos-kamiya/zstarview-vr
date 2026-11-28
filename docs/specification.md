@@ -48,11 +48,13 @@ If any mandatory base asset fails to load, the application reports the failure i
 
 The root path opens the default observer near Tokyo Station. The lower-case
 `/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/`, `/taipei101/`,
-`/manarola/` and `/atlanta/` paths under the application base open the
-Jungfraujoch, Circular Quay, Sydney, Lake Yamanaka (Mt. Fuji view), Sagrada
-Família, Barcelona, Taipei 101 Observatory, Manarola and Atlanta, Georgia
-viewpoints. Every site uses the current time and its own bundled
-terrain, water and roof data. Ground-level sites observe from 1.7 m above the
+`/manarola/`, `/atlanta/` and `/uyuni/` paths under the application base open
+the Jungfraujoch, Circular Quay, Sydney, Lake Yamanaka (Mt. Fuji view), Sagrada
+Família, Barcelona, Taipei 101 Observatory, Manarola, Atlanta, Georgia and Salar
+de Uyuni viewpoints. Every site uses the current time and its own bundled
+terrain data. Water and roof data are bundled where the scans find any; the
+Salar de Uyuni site has neither and shows no water lines, roofs, or their
+credits. Ground-level sites observe from 1.7 m above the
 local DEM; the Taipei 101 Observatory observes from 383.7 m, the 382 m deck
 plus 1.7 m.
 
@@ -133,12 +135,12 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 ### 7.10 Water Lines
 
-- The Tokyo view shows nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 1.7 m above the local DEM.
+- Sites with water data show nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 1.7 m above the local DEM.
 - Water vertices share the terrain scene origin and distance mapping in desktop and XR. Sea arcs follow the cached sea-mask samples and leave gaps over land.
 
 ### 7.11 Building Roofs
 
-- Draw roof surfaces and their outlines for up to 500 buildings within the 2.5 km Tokyo scan. Rank buildings by apparent size using the desktop candidate score on the outer ring.
+- Sites with roof data draw roof surfaces and their outlines for up to 500 buildings within the 2.5 km scan. Rank buildings by apparent size using the desktop candidate score on the outer ring.
 - Use detailed PLATEAU roof surfaces on buildings at least 40 m high when available. Otherwise use the footprint at roof height. Water, terrain and roofs share the same observation point and 3D distance scale.
 
 ## 8. VR Interaction
@@ -159,7 +161,7 @@ The desktop camera starts facing north at Tokyo Station and east at 5° altitude
 at Jungfraujoch and Circular Quay, Sydney, southwest at 5° altitude at
 Lake Yamanaka, southeast at 5° altitude at the Sagrada Família, northeast at −5° altitude
 at the Taipei 101 Observatory, at 140° azimuth, 5° altitude at Manarola, and southwest at 5° altitude at
-Atlanta. The left and right arrow keys change
+Atlanta, and northeast at 5° altitude at Salar de Uyuni. The left and right arrow keys change
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
 above and below the horizon.
 

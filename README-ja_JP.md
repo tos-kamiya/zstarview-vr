@@ -14,6 +14,7 @@ WebXR へ移植する実験的プロトタイプです。
 | <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="マナローラからの眺め" width="120" height="120"></a> | [マナローラ（イタリア）](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 北緯 44.10761°、東経 9.72548° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="120" height="120"></a> | [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 北緯 46.5475788°、東経 7.9789741° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="サグラダ・ファミリアからの眺め" width="120" height="120"></a> | [サグラダ・ファミリア（スペイン、バルセロナ）](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 北緯 41.40410°、東経 2.17384° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="ウユニ塩湖からの眺め" width="120" height="120"></a> | [ウユニ塩湖（ボリビア）](https://tos-kamiya.github.io/zstarview-vr/uyuni/) | 南緯 20.2042644°、西経 67.5149954° |
 | <a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="アトランタからの眺め" width="120" height="120"></a> | [アトランタ（アメリカ、ジョージア州）](https://tos-kamiya.github.io/zstarview-vr/atlanta/) | 北緯 33.660109°、西経 84.4102046° |
 
 本リポジトリは、デスクトップ版（Python/Qt）から
