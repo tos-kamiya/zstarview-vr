@@ -24,6 +24,8 @@ document.getElementById('plateau-credit').hidden = activeLocation.roofSource !==
 document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
 
 const EYE_HEIGHT_M = 1.7;
+// Observer height above the ground that the site's landscape assets were exported for.
+const SITE_EYE_HEIGHT_M = activeLocation.eyeHeightM ?? EYE_HEIGHT_M;
 const SKY_RADIUS = 450;
 const SYMBOL_RADIUS = SKY_RADIUS - 8;
 const LABEL_SCALE_X = 72.0;
@@ -1234,7 +1236,7 @@ async function loadTerrainRidge() {
       secondaryAltitudesDeg = [], secondaryDistancesM,
     } = await response.json();
     if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
-      || site?.eyeHeightM !== EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
+      || site?.eyeHeightM !== SITE_EYE_HEIGHT_M || !Array.isArray(altitudesDeg)
       || altitudesDeg.length < 3 || Math.abs(altitudesDeg.length * azimuthStepDeg - 360) > 1e-6
       || !Number.isFinite(azimuthStepDeg)) {
       throw new Error('Terrain profile does not match the observer or sampling grid');
@@ -1275,7 +1277,7 @@ async function loadWaterLines() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { observer: site, coastlines, inland, seaRings } = await response.json();
     if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
-      || site?.eyeHeightM !== EYE_HEIGHT_M) {
+      || site?.eyeHeightM !== SITE_EYE_HEIGHT_M) {
       throw new Error('Water lines do not match the observer');
     }
     const shores = waterLinePoints([...coastlines, ...inland]);
@@ -1293,7 +1295,7 @@ async function loadBuildingRoofs() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { observer: site, roofs } = await response.json();
     if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
-      || site?.eyeHeightM !== EYE_HEIGHT_M) {
+      || site?.eyeHeightM !== SITE_EYE_HEIGHT_M) {
       throw new Error('Roof polygons do not match the observer');
     }
 

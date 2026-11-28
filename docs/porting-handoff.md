@@ -31,10 +31,13 @@ Use `lat_deg` and `lon_deg` at full precision. Set the location's
 `elevationM` to the resolved ground elevation plus the applicable observer
 height. Set `azimuthDeg` and `altitudeDeg` from the capture's view. The desktop
 camera uses these initial angles. In XR the landscape is anchored to the
-entry pose. The build-time exporters currently use a 1.7 m eye height above
-the DEM everywhere. For a raised platform or tower capture, extend the
-exporters and the runtime's site/asset height checks together before using a
-different eye height. Record any intentional differences from the capture.
+entry pose. The exporters default to a 1.7 m eye height above the DEM. For a
+raised platform or tower capture, pass the platform height plus 1.7 m as
+`--eye-height` to all three exporters and set the same value as the site's
+`eyeHeightM` in `src/locations.js`; the runtime rejects assets whose height
+differs. For a tower, also pass `--exclude-within-m` to the roof exporter if
+parts of the tower itself fall outside the footprint check. Taipei 101 is the
+example. Record any intentional differences from the capture.
 
 ### 2. Prepare the desktop caches
 
@@ -95,8 +98,8 @@ nearby slopes. Coastal sites omit `--inland-only`. For PLATEAU, omit the
 `--overture-dir` arguments and the exporter selects the matching prepared
 PLATEAU tiles.
 
-The three assets must identify the same latitude, longitude and 1.7 m eye
-height. The terrain profile samples every 0.5° and carries distances for
+The three assets must identify the same latitude, longitude and eye height
+as the site's registry entry. The terrain profile samples every 0.5° and carries distances for
 the main and secondary ridges. Water and roof vertices use the same scene
 distance transform as the terrain, `12 × sqrt(distance in km)` meters.
 If a site lacks an entire layer, add explicit optional-layer handling to

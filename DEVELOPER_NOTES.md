@@ -196,6 +196,21 @@ include OSM coastlines and use the desktop cache scope
 `earth_+41.4041_+002.1738_r32.00`. Its roofs use the prepared Overture Maps
 building and building-part tile directories for the 2.5 km scan.
 
+Taipei 101 Observatory uses the coordinates and desktop heading embedded in
+`../zstarview/docs/images/screenshot-taipei.png`. The desktop resolved that
+capture from the tower name, so the coordinates are the tower dataset's and
+the observation height is its 382 m `viewpoint_height_m` plus 1.7 m. All three
+exporters ran with `--eye-height 383.7`, and the registry entry sets the same
+`eyeHeightM`. The DEM ground is 10.53 m. Copernicus publishes no N23 E122,
+N25 E120, N26 E121 or N26 E122 tile, all open sea. No coastline lies within the
+10 km water scan, so the water lines use `--inland-only` with the desktop cache
+scope `earth_+25.0340_+121.5645_r82.40`. The tower-dataset point is about 47 m
+from the tower's centre, so several Taipei 101 building parts do not contain
+it and would surround the viewer. The roof export uses `--exclude-within-m 50`
+to drop them; the desktop capture does not exclude them, but they lie outside
+its northeast view. Its roofs use the prepared Overture Maps building and
+building-part tile directories for the 2.5 km scan.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
@@ -217,7 +232,8 @@ google-chrome --headless=new --use-gl=angle --use-angle=swiftshader \
 The capture is cropped to the 840×840 box at (540, 120) and resized to
 240×240. The Lake Yamanaka thumbnail uses the box at (860, 120) instead, so
 that Mt. Fuji is centred. The Sagrada Família thumbnail uses the box at
-(540, 0) so that the basilica's roof outline stays in frame. The
+(540, 0) so that the basilica's roof outline stays in frame. The Taipei 101
+thumbnail uses the box at (540, 200) to show the roofs below the deck. The
 Jungfraujoch and Sagrada Família thumbnails were captured with the clock fixed
 at 2026-11-28 18:00 UTC; the others at their local night.
 

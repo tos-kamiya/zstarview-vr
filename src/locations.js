@@ -65,4 +65,18 @@ export const locationRoutes = {
     roofs: 'building-roofs-sagradafamilia.json',
     roofSource: 'Overture',
   },
+  taipei101: {
+    name: 'Taipei 101 Observatory',
+    labelJa: '台北101展望台',
+    lat: 25.033964,
+    lon: 121.564468,
+    elevationM: 394.22792544809207,
+    eyeHeightM: 383.7,
+    azimuthDeg: 45,
+    altitudeDeg: -5,
+    terrain: 'terrain-ridge-taipei101.json',
+    water: 'water-lines-taipei101.json',
+    roofs: 'building-roofs-taipei101.json',
+    roofSource: 'Overture',
+  },
 };

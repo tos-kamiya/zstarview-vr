@@ -43,6 +43,10 @@ def main():
     parser.add_argument("--longitude", type=float, default=LONGITUDE)
     parser.add_argument("--inland-scope", default="earth_+35.6569_+139.7460_r16.00")
     parser.add_argument("--inland-only", action="store_true")
+    parser.add_argument(
+        "--eye-height", type=float, default=EYE_HEIGHT_M,
+        help="observer eye height above the ground in metres (default: 1.7)",
+    )
     args = parser.parse_args()
     snapshot = load_water_overlay_cache(
         args.inland_scope, cache_root=args.cache / "water_overlay"
@@ -70,7 +74,7 @@ def main():
     view = {
         "observer_lat_deg": args.latitude,
         "observer_lon_deg": args.longitude,
-        "observer_height_m": ground_m + EYE_HEIGHT_M,
+        "observer_height_m": ground_m + args.eye_height,
         "max_distance_km": radius_km,
     }
     coastlines = [] if args.inland_only else load_coastline_overlay_polylines(**view)
@@ -88,7 +92,7 @@ def main():
         parser.error("Expected water geometry in the desktop cache")
 
     data = {
-        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": EYE_HEIGHT_M},
+        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": args.eye_height},
         "attribution": "© OpenStreetMap contributors",
         "license": "https://opendatacommons.org/licenses/odbl/1-0/",
         "coastlines": serialize_lines(coastlines),

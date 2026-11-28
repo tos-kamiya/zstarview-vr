@@ -40,6 +40,10 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--min-distance-m", type=float, default=1000.0)
+    parser.add_argument(
+        "--eye-height", type=float, default=1.7,
+        help="observer eye height above the ground in metres (default: 1.7)",
+    )
     args = parser.parse_args()
     bounds = build_download_bbox(
         lat_deg=args.latitude, lon_deg=args.longitude, radius_km=MAX_DISTANCE_KM + 10.0
@@ -56,7 +60,7 @@ def main():
         ground = grid.sample_lonlat(
             np.array([args.longitude]), np.array([args.latitude])
         ).item()
-        observer = ObserverLocation(args.latitude, args.longitude, ground, 1.7)
+        observer = ObserverLocation(args.latitude, args.longitude, ground, args.eye_height)
         distances = build_distance_samples(MAX_DISTANCE_KM, 60.0)
         layers = compute_horizon_layers(
             dem_grid=grid,
@@ -75,7 +79,7 @@ def main():
     secondary = [profile_samples(profile) for profile in layers.secondary_layers]
     data = {
         "source": "Copernicus DEM GLO-90",
-        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": 1.7},
+        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": args.eye_height},
         "azimuthStepDeg": AZIMUTH_STEP_DEG,
         "altitudesDeg": main_altitudes,
         "distancesM": main_distances,

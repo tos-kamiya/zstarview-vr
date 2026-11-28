@@ -39,7 +39,7 @@ RADIUS_KM = 2.5
 MAX_BUILDINGS = 500
 
 
-def rank_buildings(buildings, transformer):
+def rank_buildings(buildings, transformer, exclude_within_m=0.0):
     for building in buildings:
         rings = [
             project_ring_xy(ring, transformer)
@@ -49,7 +49,7 @@ def rank_buildings(buildings, transformer):
         if not rings or any(ring_contains_origin_xy(ring) for ring in rings):
             continue
         distance = min(bbox_min_distance_m(ring) for ring in rings)
-        if distance > RADIUS_KM * 1000:
+        if distance < exclude_within_m or distance > RADIUS_KM * 1000:
             continue
         score = _urban_outline_ring_candidate_score(
             building=building, ring_xy=rings[0], building_distance_m=distance
@@ -76,6 +76,14 @@ def main():
     parser.add_argument("--latitude", type=float, default=LATITUDE)
     parser.add_argument("--longitude", type=float, default=LONGITUDE)
     parser.add_argument("--overture-dir", action="append", type=Path, default=[])
+    parser.add_argument(
+        "--eye-height", type=float, default=EYE_HEIGHT_M,
+        help="observer eye height above the ground in metres (default: 1.7)",
+    )
+    parser.add_argument(
+        "--exclude-within-m", type=float, default=0.0,
+        help="skip buildings closer than this, such as the observer's own tower",
+    )
     args = parser.parse_args()
     scope = {
         "observer_lat_deg": args.latitude,
@@ -99,7 +107,7 @@ def main():
     transformer = make_local_transformer(SimpleNamespace(
         latitude_deg=args.latitude, longitude_deg=args.longitude
     ))
-    ranked = heapq.nlargest(MAX_BUILDINGS, rank_buildings(buildings, transformer), key=lambda item: item[0])
+    ranked = heapq.nlargest(MAX_BUILDINGS, rank_buildings(buildings, transformer, args.exclude_within_m), key=lambda item: item[0])
     if not ranked:
         parser.error("No prepared buildings near the observer")
 
@@ -119,7 +127,7 @@ def main():
     ]
     lon, lat = np.asarray(locations).T
     ground_heights = grid.sample_lonlat(lon, lat)
-    observer_elevation = ground_heights[0] + EYE_HEIGHT_M
+    observer_elevation = ground_heights[0] + args.eye_height
 
     roofs = []
     for (_, building, rings), ground in zip(ranked, ground_heights[1:], strict=True):
@@ -135,7 +143,7 @@ def main():
             roofs.append([roof_ring(ring, [height] * len(ring), observer_elevation) for ring in rings])
 
     data = {
-        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": EYE_HEIGHT_M},
+        "observer": {"lat": args.latitude, "lon": args.longitude, "eyeHeightM": args.eye_height},
         "source": f"{source_name}, processed by zstarview",
         "buildingCount": len(ranked),
         "roofs": roofs,
