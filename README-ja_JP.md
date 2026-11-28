@@ -5,15 +5,15 @@ WebXR へ移植する実験的プロトタイプです。
 
 ## 観測地点
 
-| 眺め | 観測地点 | 説明 |
+| 眺め | 観測地点 | 緯度・経度 |
 | --- | --- | --- |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="120" height="120"></a> | [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) | 北緯 35.681236°、東経 139.767125° の観測地点です。URL に地点名を付けない場合はここが開きます。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="120" height="120"></a> | [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 本家ギャラリーと同じ観測地点（北緯 46.5475788°、東経 7.9789741°）です。アルプスの稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="120" height="120"></a> | [シドニー・サーキュラーキー（オーストラリア）](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 本家ギャラリーと同じ観測地点（南緯 33.8613593°、東経 151.2107193°）です。OpenStreetMap 由来のシドニー湾の海岸線と内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は東向きで、仰角は 5° です。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="120" height="120"></a> | [山中湖（富士山を望む、日本）](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 本家ギャラリーと同じ、山中湖東岸の観測地点（北緯 35.41968°、東経 138.90013°）です。富士山を含む稜線、OpenStreetMap 由来の内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は南西向きで、仰角は 5° です。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="サグラダ・ファミリアからの眺め" width="120" height="120"></a> | [サグラダ・ファミリア（スペイン、バルセロナ）](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 本家ギャラリーと同じ、サグラダ・ファミリア脇の観測地点（北緯 41.40410°、東経 2.17384°）です。地中海の水平線、OpenStreetMap 由来の海岸線と内陸水域、Overture Maps 由来の屋根を表示します。PC の初期視線は南東向きで、仰角は 5° です。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="台北101展望台からの眺め" width="120" height="120"></a> | [台北101展望台（台湾）](https://tos-kamiya.github.io/zstarview-vr/taipei101/) | 本家ギャラリーと同じ、台北101の展望台（地上 382 m、北緯 25.033964°、東経 121.564468°）からの眺めです。台北盆地を囲む稜線、OpenStreetMap 由来の内陸水域、眼下に広がる Overture Maps 由来の屋根を表示します。PC の初期視線は北東向きで、俯角は 5° です。 |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="マナローラからの眺め" width="120" height="120"></a> | [マナローラ（イタリア）](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 本家ギャラリーと同じ、チンクエ・テッレの村の観測地点（北緯 44.10761°、東経 9.72548°）です。村を囲む急斜面、リグリア海の水平線、OpenStreetMap 由来の海岸線、Overture Maps 由来の村の屋根を表示します。PC の初期視線は南東向きで、仰角は 5° です。 |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="120" height="120"></a> | [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) | 北緯 35.681236°、東経 139.767125° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="120" height="120"></a> | [シドニー・サーキュラーキー（オーストラリア）](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 南緯 33.8613593°、東経 151.2107193° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="120" height="120"></a> | [山中湖（富士山を望む、日本）](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 北緯 35.41968°、東経 138.90013° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="台北101展望台からの眺め" width="120" height="120"></a> | [台北101展望台（台湾）](https://tos-kamiya.github.io/zstarview-vr/taipei101/) | 北緯 25.033964°、東経 121.564468° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="マナローラからの眺め" width="120" height="120"></a> | [マナローラ（イタリア）](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 北緯 44.10761°、東経 9.72548° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="120" height="120"></a> | [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 北緯 46.5475788°、東経 7.9789741° |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="サグラダ・ファミリアからの眺め" width="120" height="120"></a> | [サグラダ・ファミリア（スペイン、バルセロナ）](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 北緯 41.40410°、東経 2.17384° |
 
 本リポジトリは、デスクトップ版（Python/Qt）から
 ブラウザベースの没入型プロトタイプへの移行を進める

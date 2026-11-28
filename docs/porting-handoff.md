@@ -112,8 +112,10 @@ exporters require data and the registry expects filenames for all three layers.
    and Japanese labels, coordinates, elevation, desktop heading, three asset
    filenames, and `roofSource` to `PLATEAU` or `Overture` to show the
    corresponding credit.
-2. Add a row with a thumbnail, the direct link and a short description to the
-   location tables at the top of both READMEs. Create the thumbnail as
+2. Add a row with a thumbnail, the direct link with the place name, and the
+   latitude and longitude to the location tables at the top of both READMEs.
+   Keep Tokyo Station first and order the other rows as in the desktop
+   project's `docs/gallery.md`. Create the thumbnail as
    described under "Location thumbnails" in the developer notes. Record any new
    data source in the developer notes.
 3. Run `npm run build` and `git diff --check`. Check that
