@@ -1,6 +1,5 @@
 export const defaultLocation = {
   name: 'Tokyo Station',
-  labelJa: '東京駅付近',
   lat: 35.681236,
   lon: 139.767125,
   elevationM: 0,
@@ -15,7 +14,6 @@ export const defaultLocation = {
 export const locationRoutes = {
   jungfraujoch: {
     name: 'Jungfraujoch',
-    labelJa: 'ユングフラウヨッホ',
     lat: 46.5475788,
     lon: 7.9789741,
     elevationM: 3461.388387525871,
@@ -28,7 +26,6 @@ export const locationRoutes = {
   },
   sydney: {
     name: 'Circular Quay, Sydney',
-    labelJa: 'シドニー・サーキュラーキー',
     lat: -33.8613593,
     lon: 151.2107193,
     elevationM: 7.579180551007497,
@@ -41,7 +38,6 @@ export const locationRoutes = {
   },
   mtfuji: {
     name: 'Lake Yamanaka (Mt. Fuji view)',
-    labelJa: '山中湖（富士山を望む）',
     lat: 35.41968,
     lon: 138.90013,
     elevationM: 985.1171797871006,
@@ -54,7 +50,6 @@ export const locationRoutes = {
   },
   sagradafamilia: {
     name: 'Sagrada Família, Barcelona',
-    labelJa: 'サグラダ・ファミリア（バルセロナ）',
     lat: 41.4041,
     lon: 2.17384,
     elevationM: 42.5060833740493,
@@ -67,7 +62,6 @@ export const locationRoutes = {
   },
   taipei101: {
     name: 'Taipei 101 Observatory',
-    labelJa: '台北101展望台',
     lat: 25.033964,
     lon: 121.564468,
     elevationM: 394.22792544809207,
@@ -81,7 +75,6 @@ export const locationRoutes = {
   },
   manarola: {
     name: 'Manarola',
-    labelJa: 'マナローラ',
     lat: 44.10761,
     lon: 9.72548,
     elevationM: 13.755182624745036,
@@ -94,7 +87,6 @@ export const locationRoutes = {
   },
   atlanta: {
     name: 'Atlanta, Georgia',
-    labelJa: 'アトランタ（ジョージア州）',
     lat: 33.660109,
     lon: -84.4102046,
     elevationM: 305.94387106716495,
@@ -107,7 +99,6 @@ export const locationRoutes = {
   },
   uyuni: {
     name: 'Salar de Uyuni',
-    labelJa: 'ウユニ塩湖',
     lat: -20.2042644,
     lon: -67.5149954,
     elevationM: 3655.2,

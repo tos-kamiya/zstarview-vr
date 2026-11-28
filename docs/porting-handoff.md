@@ -111,7 +111,7 @@ example. The terrain layer is always required.
 ### 4. Register and verify the site
 
 1. Add the slug to `locationRoutes` in `src/locations.js`. Set the English
-   and Japanese labels, coordinates, elevation, desktop heading, asset
+   name shown on the page, coordinates, elevation, desktop heading, asset
    filenames, and `roofSource` to `PLATEAU` or `Overture` to show the
    corresponding credit. Use `null` for a missing water or roof layer.
 2. Add a row with a thumbnail, the direct link with the place name, and the

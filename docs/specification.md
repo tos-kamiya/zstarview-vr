@@ -167,10 +167,12 @@ above and below the horizon.
 
 ## 10. Status and Feedback
 
-The application provides a HUD with:
+The application provides a HUD, in American English, with:
 
 - application title
-- brief mode and usage hints
+- the viewing site and magnitude limit, such as "Current sky over Salar de
+  Uyuni · Stars to magnitude 6"
+- a usage hint for the arrow keys
 - an `Enter VR` / `Exit VR` action button
 - status text
 

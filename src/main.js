@@ -19,7 +19,7 @@ const activeLocation = Object.hasOwn(locationRoutes, locationPath)
   ? locationRoutes[locationPath]
   : defaultLocation;
 document.getElementById('viewing-location').textContent =
-  `${activeLocation.labelJa}の現在の空 · 恒星は6等級まで`;
+  `Current sky over ${activeLocation.name} · Stars to magnitude 6`;
 document.getElementById('osm-credit').hidden = !activeLocation.water;
 document.getElementById('plateau-credit').hidden = activeLocation.roofSource !== 'PLATEAU';
 document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
