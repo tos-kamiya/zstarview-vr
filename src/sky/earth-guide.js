@@ -136,9 +136,11 @@ export function createEarthGuideCoastlines(skyUniforms, radius) {
         float surfaceDistanceKm = acos(clamp(surface.y, -1.0, 1.0)) * 6371.0088;
         float sunAlt = degrees(asin(clamp(dot(surface, normalize(uSunDir)), -1.0, 1.0)));
         float night = 1.0 - smoothstep(-14.0, -8.0, sunAlt);
-        // Same horizon margin, opacity, and near-observer fade as drawEarthGuide.
-        float alpha = 0.25 * smoothstep(0.0, 1.0, -altitude - 5.0)
-          * 0.8 * night * smoothstep(500.0, 800.0, surfaceDistanceKm);
+        // Same horizon margin and near-observer fade as drawEarthGuide. A 1 px
+        // line needs more opacity than the old texture band to stay visible,
+        // so the peak matches the other thin guide lines (water: 0.32-0.6).
+        float alpha = 0.6 * smoothstep(0.0, 1.0, -altitude - 5.0)
+          * night * smoothstep(500.0, 800.0, surfaceDistanceKm);
         if (alpha <= 0.0) discard;
         // The sky guide composites in display RGB over a near-black background;
         // convert the coverage so linear blending gives the same brightness.

@@ -180,7 +180,8 @@ At load time each coastline is densified to 0.5° great-circle steps, and every
 vertex is placed in its apparent direction inside the sky sphere. The vertices
 keep their surface points, so a fragment shader applies the same Sun-dependent
 night weight, horizon fade, and 500–800 km near-observer fade as the sky
-shader.
+shader. Their peak opacity is 0.6, higher than the desktop's 0.2, because a
+1 px line in VR is much thinner in angle than the desktop outline.
 
 The Moon is a small plane tangent to its sky direction. Its local axes follow projected celestial north and east; a shader evaluates the spherical terminator against the projected Sun direction. The scene update uses one timestamp for Sun, Moon, planets, phase, and atmosphere inputs. The timestamp is current time. A 1.8 multiplier enlarges the computed angular diameter for readability.
 
