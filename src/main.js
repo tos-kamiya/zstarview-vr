@@ -36,7 +36,9 @@ const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/terrain-ridge-tokyo.json?v=${APP_VERSION}`;
+const TERRAIN_RIDGE_COLOR = 0xd8b88c;
 const WATER_LINES_URL = `${import.meta.env.BASE_URL}data/water-lines-tokyo.json?v=${APP_VERSION}`;
+const BUILDING_ROOFS_URL = `${import.meta.env.BASE_URL}data/building-roofs-tokyo.json?v=${APP_VERSION}`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
@@ -1239,9 +1241,9 @@ async function loadTerrainRidge() {
             ? terrainRidgePoints(profile, secondaryDistancesM?.[index], azimuthStepDeg, altitudesDeg)
             : []
         ));
-      addLandscapeLines(secondaryPoints, 0xd8cec0, 0.55, 1.6);
+      addLandscapeLines(secondaryPoints, TERRAIN_RIDGE_COLOR, 0.55, 1.6);
     }
-    addLandscapeLines(mainPoints, 0xd8cec0, 0.88, 2.1);
+    addLandscapeLines(mainPoints, TERRAIN_RIDGE_COLOR, 0.88, 2.1);
   } catch (error) {
     console.warn('Terrain ridge unavailable:', error);
   }
@@ -1275,6 +1277,60 @@ async function loadWaterLines() {
     addLandscapeLines(shores, 0x7adaf0, 0.6, 1.4);
   } catch (error) {
     console.warn('Water lines unavailable:', error);
+  }
+}
+
+async function loadBuildingRoofs() {
+  try {
+    const response = await fetch(BUILDING_ROOFS_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { observer: site, roofs } = await response.json();
+    if (site?.lat !== DEFAULT_LOCATION.lat || site?.lon !== DEFAULT_LOCATION.lon
+      || site?.eyeHeightM !== EYE_HEIGHT_M) {
+      throw new Error('Roof polygons do not match the observer');
+    }
+
+    const positions = [];
+    const edges = [];
+    for (const rings of roofs) {
+      const flatRings = rings.map((ring) => ring.map(([east, north]) => new THREE.Vector2(east, north)));
+      const [outer, ...holes] = flatRings;
+      const triangles = THREE.ShapeUtils.triangulateShape(outer, holes);
+      if (triangles.length === 0) continue;
+
+      const vertices = [];
+      for (let ringIndex = 0; ringIndex < rings.length; ringIndex += 1) {
+        const ring = rings[ringIndex].slice(0, flatRings[ringIndex].length);
+        const roofVertices = ring.map(([east, north, height]) => {
+          const radius = terrainRadius(Math.hypot(east, north));
+          return new THREE.Vector3(east, height, -north).setLength(radius);
+        });
+        vertices.push(...roofVertices);
+        for (let i = 0; i < roofVertices.length; i += 1) {
+          edges.push(roofVertices[i], roofVertices[(i + 1) % roofVertices.length]);
+        }
+      }
+      for (const triangle of triangles) {
+        for (const index of triangle) {
+          const { x, y, z } = vertices[index];
+          positions.push(x, y, z);
+        }
+      }
+    }
+    if (positions.length === 0) throw new Error('Roof mesh is empty');
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    const roofsMesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+      color: 0xe6edf4,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false,
+    }));
+    terrainGroup.add(roofsMesh);
+    addLandscapeLines(edges, 0xe6edf4, 0.68, 1.1);
+  } catch (error) {
+    console.warn('Building roofs unavailable:', error);
   }
 }
 
@@ -2471,6 +2527,7 @@ async function bootstrap() {
   void loadEarthGuideTextures(skyMaterial.uniforms);
   void loadTerrainRidge();
   void loadWaterLines();
+  void loadBuildingRoofs();
   try {
     await loadBaseStars();
     await ensureDsoLoaded();

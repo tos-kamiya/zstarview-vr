@@ -45,6 +45,8 @@ Thin lines near the horizon show the main terrain skyline and ridges at differen
 
 Blue lines show local coastlines and inland water boundaries, with arcs across the sea surface. The water lines use the same 3D distance scale as the ridges. Water data is © OpenStreetMap contributors and is available under the [ODbL](https://www.openstreetmap.org/copyright).
 
+Pale roof polygons show nearby buildings around the Tokyo observer. The roof geometry is derived from [Project PLATEAU](https://www.mlit.go.jp/plateau/) data and uses the same 3D distance scale as the terrain.
+
 ## Feature: Asterism Overlay (Imported from zstarview)
 
 - Asterisms are always shown as dim ambient lines, and pointing at a famous star brightens the matching pattern.

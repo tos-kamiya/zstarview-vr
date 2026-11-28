@@ -128,6 +128,11 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 - The Tokyo view shows nearby coastlines, inland water boundaries, and sea arcs in blue. The data is precomputed within 10 km of the observer at 1.7 m above the local DEM.
 - Water vertices share the terrain scene origin and distance mapping in desktop and XR. Sea arcs follow the cached sea-mask samples and leave gaps over land.
 
+### 7.11 Building Roofs
+
+- Draw roof surfaces and their outlines for up to 500 buildings within the 2.5 km Tokyo scan. Rank buildings by apparent size using the desktop candidate score on the outer ring.
+- Use detailed PLATEAU roof surfaces on buildings at least 40 m high when available. Otherwise use the footprint at roof height. Water, terrain and roofs share the same observation point and 3D distance scale.
+
 ## 8. VR Interaction
 
 ### 8.1 Entering and Exiting VR

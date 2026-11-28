@@ -132,6 +132,22 @@ sea-mask, inland-water, and Copernicus DEM caches available:
   public/data/water-lines-tokyo.json --cache ~/.cache/zstarview
 ```
 
+## Building Roof Asset
+
+`public/data/building-roofs-tokyo.json` contains roof rings in local east,
+north and height-above-observer coordinates, in meters. It was generated
+from the desktop project's prepared Tokyo PLATEAU CityGML cache and
+Copernicus DEM GLO-90, using a 1.7 m eye height. The renderer triangulates
+the rings and batches the fills and outlines. The data is a processed
+derivative of the 3D City Model from Project PLATEAU, Ministry of Land,
+Infrastructure, Transport and Tourism, Japan. See the
+[PLATEAU site policy](https://www.mlit.go.jp/plateau/site-policy/).
+
+```bash
+../zstarview/.venv/bin/python scripts/generate-building-roofs.py \
+  public/data/building-roofs-tokyo.json --cache ~/.cache/zstarview
+```
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.
