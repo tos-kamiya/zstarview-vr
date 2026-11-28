@@ -79,4 +79,17 @@ export const locationRoutes = {
     roofs: 'building-roofs-taipei101.json',
     roofSource: 'Overture',
   },
+  manarola: {
+    name: 'Manarola',
+    labelJa: 'マナローラ',
+    lat: 44.10761,
+    lon: 9.72548,
+    elevationM: 13.755182624745036,
+    azimuthDeg: 140,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-manarola.json',
+    water: 'water-lines-manarola.json',
+    roofs: 'building-roofs-manarola.json',
+    roofSource: 'Overture',
+  },
 };

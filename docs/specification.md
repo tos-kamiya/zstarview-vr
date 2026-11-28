@@ -47,10 +47,10 @@ If any mandatory base asset fails to load, the application reports the failure i
 ## 5. Observing Location
 
 The root path opens the default observer near Tokyo Station. The lower-case
-`/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/` and `/taipei101/`
-paths under the application base open the Jungfraujoch, Circular Quay, Sydney,
-Lake Yamanaka (Mt. Fuji view), Sagrada Família, Barcelona and Taipei 101
-Observatory viewpoints. Every site uses the current time and its own bundled
+`/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/`, `/taipei101/`
+and `/manarola/` paths under the application base open the Jungfraujoch,
+Circular Quay, Sydney, Lake Yamanaka (Mt. Fuji view), Sagrada Família,
+Barcelona, Taipei 101 Observatory and Manarola viewpoints. Every site uses the current time and its own bundled
 terrain, water and roof data. Ground-level sites observe from 1.7 m above the
 local DEM; the Taipei 101 Observatory observes from 383.7 m, the 382 m deck
 plus 1.7 m.
@@ -156,8 +156,8 @@ When entering VR, the application shows a short splash in front of the user that
 
 The desktop camera starts facing north at Tokyo Station and east at 5° altitude
 at Jungfraujoch and Circular Quay, Sydney, southwest at 5° altitude at
-Lake Yamanaka, southeast at 5° altitude at the Sagrada Família, and northeast at −5° altitude
-at the Taipei 101 Observatory. The left and right arrow keys change
+Lake Yamanaka, southeast at 5° altitude at the Sagrada Família, northeast at −5° altitude
+at the Taipei 101 Observatory, and at 140° azimuth, 5° altitude at Manarola. The left and right arrow keys change
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
 above and below the horizon.
 

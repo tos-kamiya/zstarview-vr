@@ -211,6 +211,16 @@ to drop them; the desktop capture does not exclude them, but they lie outside
 its northeast view. Its roofs use the prepared Overture Maps building and
 building-part tile directories for the 2.5 km scan.
 
+Manarola uses the coordinates and desktop heading embedded in
+`../zstarview/docs/images/screenshot-manarola.png`. The elevation is the DEM
+ground (12.06 m) plus the 1.7 m eye height. Its ridge scan starts at 60 m, as
+at Jungfraujoch: with the default 1,000 m cutoff, the hillsides 180–700 m
+north-east to south-east of the village drop out and the ridge there is up to
+8° lower than in the desktop capture. Its water lines include OSM coastlines
+and use the desktop cache scope `earth_+44.1076_+009.7255_r16.00`. Its roofs
+use the prepared Overture Maps building and building-part tile directories;
+339 buildings fall within the 2.5 km scan.
+
 ### Location thumbnails
 
 The README location tables use 240×240 JPEG thumbnails in
@@ -233,9 +243,10 @@ The capture is cropped to the 840×840 box at (540, 120) and resized to
 240×240. The Lake Yamanaka thumbnail uses the box at (860, 120) instead, so
 that Mt. Fuji is centred. The Sagrada Família thumbnail uses the box at
 (540, 0) so that the basilica's roof outline stays in frame. The Taipei 101
-thumbnail uses the box at (540, 200) to show the roofs below the deck. The
-Jungfraujoch and Sagrada Família thumbnails were captured with the clock fixed
-at 2026-11-28 18:00 UTC; the others at their local night.
+thumbnail uses the box at (540, 200) to show the roofs below the deck. The Manarola
+thumbnail uses the box at (240, 120) to include the hillside east of the village. The
+Jungfraujoch, Sagrada Família and Manarola thumbnails were captured with the
+clock fixed at 2026-11-28 18:00 UTC; the others at their local night.
 
 ## Deployment
 
