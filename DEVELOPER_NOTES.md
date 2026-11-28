@@ -166,6 +166,15 @@ building and building-part tile directories for the 2.5 km scan. The roof
 data is derived from [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/)
 under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 
+Circular Quay, Sydney uses the position, height and desktop heading embedded in
+`../zstarview/docs/images/screenshot-sydney.png` (ground 5.88 m plus the 1.7 m
+eye height). Its ridge scan uses the default 1,000 m cutoff. The DEM tiles
+missing from the 128 km scan (S34–S36 E152 and S36 E151) cover open sea, so
+their sea-level fill is correct. Its water lines include OSM coastlines and use
+the desktop cache scope `earth_-33.8614_+151.2107_r16.00`. Its building roofs
+use the two prepared Overture Maps building and building-part tile directories
+for the 2.5 km scan, under the same Overture Maps and ODbL terms as above.
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.

@@ -26,4 +26,17 @@ export const locationRoutes = {
     roofs: 'building-roofs-jungfraujoch.json',
     roofSource: 'Overture',
   },
+  sydney: {
+    name: 'Circular Quay, Sydney',
+    labelJa: 'シドニー・サーキュラーキー',
+    lat: -33.8613593,
+    lon: 151.2107193,
+    elevationM: 7.579180551007497,
+    azimuthDeg: 90,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-sydney.json',
+    water: 'water-lines-sydney.json',
+    roofs: 'building-roofs-sydney.json',
+    roofSource: 'Overture',
+  },
 };
