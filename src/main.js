@@ -7,7 +7,13 @@ import { FAMOUS_STARS, ASTERISM_STARS } from './generated/famous-stars-data.js';
 import { ASTERISM_DEFS } from './asterisms/catalog.js';
 import { buildAsterismsFromStars } from './asterisms/runtime.js';
 import { createAsterismRenderer } from './asterisms/render.js';
-import { createEarthGuideUniforms, earthGuideFragment, loadEarthGuideTextures } from './sky/earth-guide.js';
+import {
+  createEarthGuideCoastlines,
+  createEarthGuideUniforms,
+  earthGuideFragment,
+  loadEarthGuideCoastlines,
+  loadEarthGuideTextures,
+} from './sky/earth-guide.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
@@ -975,6 +981,9 @@ const sky = new THREE.Mesh(
 sky.renderOrder = -20;
 sky.position.set(0, EYE_HEIGHT_M, 0);
 scene.add(sky);
+const earthGuideCoastlines = createEarthGuideCoastlines(skyMaterial.uniforms, SKY_RADIUS - 2);
+earthGuideCoastlines.renderOrder = -19;
+sky.add(earthGuideCoastlines);
 let atmosphereWorker = null;
 try {
   atmosphereWorker = new Worker(new URL('./sky/atmosphere-worker.js', import.meta.url), { type: 'module' });
@@ -2542,6 +2551,10 @@ async function bootstrap() {
   setStatus('Loading base star data...');
   void loadGaiaBackground();
   void loadEarthGuideTextures(skyMaterial.uniforms);
+  void loadEarthGuideCoastlines(
+    earthGuideCoastlines,
+    `${import.meta.env.BASE_URL}data/earth-guide-coastlines.json?v=${APP_VERSION}`,
+  );
   void loadTerrainRidge();
   void loadWaterLines();
   void loadBuildingRoofs();

@@ -125,7 +125,8 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 - The guide shows the far surface of Earth below the geometric horizon. It shades sunlit land and oceans and fades in coastlines and city lights on the night side.
 - The guide starts 5° below the geometric horizon and fades in over the next 1°. It uses the same observer and solar direction in desktop and XR.
-- The land and night-light textures are bundled. A missing land texture leaves the dark background visible. A missing night-light texture leaves the land, ocean, and coastline rendering available.
+- Coastlines are drawn as thin lines of constant screen width, so they do not widen near the horizon.
+- The land and night-light textures and the coastline data are bundled. A missing land texture leaves the dark background visible. A missing night-light texture leaves the land, ocean, and coastline rendering available. Missing coastline data leaves the rest of the guide available.
 
 ### 7.9 Terrain Ridge
 

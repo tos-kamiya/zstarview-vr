@@ -64,15 +64,22 @@ Credit: ESA/Gaia/DPAC, with acknowledgement to A. Moitinho. The source metadata 
 
 ## Earth Guide Assets
 
-`public/data/earth-guide-land.png` stores land coverage in red and coastline
-coverage in green. It was rasterized from the desktop project's LOD 3
-simplification of public-domain [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/about/terms-of-use/).
-With Pillow installed, regenerate it from the repository root:
+`public/data/earth-guide-land.png` is a grayscale land-coverage mask, and
+`public/data/earth-guide-coastlines.json` stores the coastlines as lon/lat
+polylines without the antimeridian and south-pole closure edges. Both come
+from the desktop project's LOD 3 simplification of public-domain
+[Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/about/terms-of-use/).
+The coastlines are drawn as 1 px lines rather than sampled from a texture, so
+their width does not stretch with the far-surface projection near the horizon.
+Regenerate both from the repository root; the mask requires Pillow:
 
 ```bash
 python3 scripts/generate-earth-guide-map.py \
   ../zstarview/src/zstarview/data/earth_guide_land_110m_lod3.json \
   public/data/earth-guide-land.png
+python3 scripts/generate-earth-guide-coastlines.py \
+  ../zstarview/src/zstarview/data/earth_guide_land_110m_lod3.json \
+  public/data/earth-guide-coastlines.json
 ```
 
 `public/data/earth-guide-night-lights-2025.png` is a byte-for-byte copy of

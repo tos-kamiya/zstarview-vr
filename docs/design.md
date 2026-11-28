@@ -170,8 +170,17 @@ Below the geometric horizon, the same sky shader calls the Earth guide in
 from the observer's position on its surface. The shader transforms that
 intersection to Earth-fixed coordinates for map sampling and uses the surface
 normal and the local Sun direction to determine daylight. It composites the
-tinted surface, coastlines, and lights over the dark sky background. Both XR
-eyes and the desktop camera use the same material and textures.
+tinted surface and lights over the dark sky background. Both XR eyes and the
+desktop camera use the same material and textures.
+
+Night-side coastlines are 1 px line segments, as in the desktop guide, not a
+texture channel. Near the horizon the projection stretches the far surface
+sideways by about 1/sin|altitude|, which would widen a texture-painted line.
+At load time each coastline is densified to 0.5° great-circle steps, and every
+vertex is placed in its apparent direction inside the sky sphere. The vertices
+keep their surface points, so a fragment shader applies the same Sun-dependent
+night weight, horizon fade, and 500–800 km near-observer fade as the sky
+shader.
 
 The Moon is a small plane tangent to its sky direction. Its local axes follow projected celestial north and east; a shader evaluates the spherical terminator against the projected Sun direction. The scene update uses one timestamp for Sun, Moon, planets, phase, and atmosphere inputs. The timestamp is current time. A 1.8 multiplier enlarges the computed angular diameter for readability.
 
