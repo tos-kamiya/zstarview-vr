@@ -9,25 +9,19 @@
 
 - `src/`: app source code
 - `src/main.js`: app bootstrap and top-level render/update orchestration
-- `src/menu/vr-menu.js`: VR menu state, panel drawing, and pointer/trigger interaction
 - `src/sky/gaia-background.js`: Gaia texture loading and Galactic-coordinate background material
 - `src/sky/atmosphere.js` and `src/sky/atmosphere-worker.js`: RGB scattering model and chunked all-sky texture generation
 - `src/asterisms/catalog.js`: imported asterism definitions
 - `src/asterisms/runtime.js`: source-id to runtime-star resolution for asterisms
 - `src/asterisms/render.js`: ambient/highlight asterism line rendering
 - `data/stars.csv`: input star catalog
-- `data/cities1000.txt`: input city catalog (GeoNames-derived)
 - `public/data/dso.csv`: input deep-sky-object catalog (OpenNGC-derived)
 - `public/data/gaia-edr3-colour-2048x1024.png`: bundled Gaia EDR3 diffuse sky texture
 - `public/data/gaia-edr3-colour-manifest.json`: Gaia texture projection and attribution metadata
-- `scripts/generate-stars-data.mjs`: generator for star binary chunks
-- `scripts/generate-cities-data.mjs`: generator for `public/data/cities-index-v2.json`
-- `scripts/generate-cities-gzip.mjs`: generator for `public/data/cities-index-v2.json.gz`
+- `scripts/generate-stars-data.mjs`: generator for the base star binary
 - `scripts/generate-famous-stars-data.mjs`: generator for `src/generated/famous-stars-data.js`
 - `src/generated/`: generated files (can be deleted safely)
 - `src/generated/famous-stars-data.js`: generated famous-star / asterism source-id dataset
-- `public/data/cities-index-v2.json`: generated city index for lazy loading
-- `public/data/cities-index-v2.json.gz`: gzip version loaded by browser and decompressed in JS
 - `dist/`: build output
 
 ## Build (when `src/generated/` does NOT exist)
@@ -46,23 +40,9 @@ npm install
 npm run build
 ```
 
-`npm run build` automatically runs `prebuild`, which regenerates:
-
-- `public/data/stars-data-base.bin`
-- `public/data/stars-data-extra-7.bin`
-- `public/data/stars-data-extra-8.bin`
-- `public/data/stars-data-extra-9.bin`
-- `public/data/stars-data-extra-10.bin`
-- `public/data/cities-index-v2.json`
-- `public/data/cities-index-v2.json.gz`
-
-from:
-
-- `data/stars.csv`
-- `data/cities1000.txt`
-- `public/data/dso.csv` (loaded directly at runtime)
-
-Then Vite builds the app into `dist/`.
+The build generates `public/data/stars-data-base.bin` and
+`src/generated/famous-stars-data.js` from `data/stars.csv`, then builds the app
+into `dist/`. The runtime reads `public/data/dso.csv` directly.
 
 ## Local Development
 
@@ -70,45 +50,17 @@ Then Vite builds the app into `dist/`.
 npm run dev
 ```
 
-`npm run dev` also regenerates star/city generated data files via `predev`.
-
-## URL Parameters
-
-You can control observer location from URL:
-
-- `?lat=35.465&lon=133.051`
-- `?city=Tokyo`
-- `?city=Matsue&country=JP`
-
-Notes:
-
-- `country` is used only with `city` lookup.
-- `country` must be a 2-letter country code (case-insensitive), e.g. `jp`, `JP`.
-
-## Compression (Client-side `.gz`)
-
-The app first requests `public/data/cities-index-v2.json.gz` and decompresses it in JavaScript using `DecompressionStream('gzip')`.
-If that fails (unsupported browser or missing `.gz`), it falls back to `cities-index-v2.json`.
-
-This means server-side gzip settings are optional for city index loading.
+`npm run dev` also regenerates star data files via `predev`.
 
 ## Atmosphere Model
 
-The VR sky model is ported from the desktop project's RGB spherical-atmosphere calculation. It uses a fixed AOD550 of 0.15, observer height 0 m, 32 view steps, 12 Sun-path steps, and an initial 128×64 texture. A display gain of 0.16 and Gaia alpha of 0.12 keep the sky subdued enough for the star field to remain visible. The texture is generated in a module worker and shared across desktop, fisheye, and XR rendering. Twilight updates start at 15-second intervals and other updates at 60 seconds. These are initial settings; profile Quest worker time, memory, upload time, and frame impact before selecting production settings. Reference colour comparisons and headset validation are pending.
+The VR sky model is ported from the desktop project's RGB spherical-atmosphere calculation. It uses a fixed AOD550 of 0.15, observer height 0 m, 32 view steps, 12 Sun-path steps, and an initial 128×64 texture. A display gain of 0.16 and Gaia alpha of 0.12 keep the sky subdued enough for the star field to remain visible. The texture is generated in a module worker and shared across desktop and XR rendering. Twilight updates start at 15-second intervals and other updates at 60 seconds. These are initial settings; profile Quest worker time, memory, upload time, and frame impact before selecting production settings. Reference colour comparisons and headset validation are pending.
 
 ## Gaia Background Asset
 
 The Gaia EDR3 all-sky texture is served from `public/data/gaia-edr3-colour-2048x1024.png`; the runtime does not download it from an external service. It is an equirectangular map in Galactic coordinates. Preserve `gaia-edr3-colour-manifest.json` with the image when replacing or regenerating the asset.
 
 Credit: ESA/Gaia/DPAC, with acknowledgement to A. Moitinho. The source metadata records CC BY-SA 3.0 IGO or ESA Standard Licence. The local map was copied from the desktop project's packaged 2048×1024 output without an additional display-mapping pass.
-
-Quick check after deploy:
-
-```bash
-curl -I https://YOUR_HOST/zstarview-vr/data/cities-index-v2.json.gz
-```
-
-Expected: HTTP 200 and a non-zero `Content-Length`.
 
 ## Deployment
 
@@ -146,16 +98,9 @@ https://tos-kamiya.github.io/zstarview-vr/
 
 Post-deploy checks:
 
-- open the default URL and confirm the app loads
-- open a URL with location parameters such as `?city=Tokyo`
-- open a URL with an extended star setting such as `?maxMag=7`
-- verify that `data/cities-index-v2.json.gz` is reachable
-
-Example:
-
-```bash
-curl -I https://tos-kamiya.github.io/zstarview-vr/data/cities-index-v2.json.gz
-```
+- Open the published URL and check the Tokyo sky and arrow-key camera movement.
+- Try a legacy URL with `?maxMag=10&city=Matsue&view=fisheye180` and confirm it opens the same view.
+- In Quest Browser, enter VR, look around, point at a bright star, and exit VR.
 
 Notes:
 
@@ -170,17 +115,8 @@ Notes:
 
 ## Generated File Policy
 
-Rule:
-
-- If you change `data/stars.csv` or `scripts/generate-stars-data.mjs`,
-  regenerate and commit `public/data/stars-data-base.bin` and
-  `public/data/stars-data-extra-7.bin` and
-  `public/data/stars-data-extra-8.bin` and
-  `public/data/stars-data-extra-9.bin` and
-  `public/data/stars-data-extra-10.bin` in the same change.
-- If you change `data/cities1000.txt` or `scripts/generate-cities-data.mjs`,
-  regenerate and commit `public/data/cities-index-v2.json` in the same change.
-- If you change city generator scripts, also regenerate and commit `public/data/cities-index-v2.json.gz`.
+When changing the star catalog or generators, regenerate and commit the
+affected star binary and named-star data with the source changes.
 
 ## Recent Updates
 

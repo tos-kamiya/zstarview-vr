@@ -4,16 +4,10 @@ import { resolve } from 'node:path';
 const ROOT = process.cwd();
 const inputPath = resolve(ROOT, 'data/stars.csv');
 const outputBaseBinPath = resolve(ROOT, 'public/data/stars-data-base.bin');
-const outputExtra7BinPath = resolve(ROOT, 'public/data/stars-data-extra-7.bin');
-const outputExtra8BinPath = resolve(ROOT, 'public/data/stars-data-extra-8.bin');
-const outputExtra9BinPath = resolve(ROOT, 'public/data/stars-data-extra-9.bin');
-const outputExtra10BinPath = resolve(ROOT, 'public/data/stars-data-extra-10.bin');
 
 const BASE_MAX_VMAG = 6.0;
-const EXTRA7_MAX_VMAG = 7.0;
-const EXTRA8_MAX_VMAG = 8.0;
-const EXTRA9_MAX_VMAG = 9.0;
-const EXTRA10_MAX_VMAG = 10.0;
+// Preserve the sprite size and opacity bins of the original catalog.
+const LAYER_SCALE_MAX_VMAG = 10.0;
 const LAYER_COUNT = 10;
 const BRIGHTEST_VMAG = -1.5;
 const BRIGHT_LAYER_SIZE = 2.8;
@@ -48,7 +42,7 @@ function lerp(a, b, t) {
 }
 
 function layerIndexForVmag(vmag) {
-  const t = Math.max(0, Math.min(1, (vmag - BRIGHTEST_VMAG) / (EXTRA10_MAX_VMAG - BRIGHTEST_VMAG)));
+  const t = Math.max(0, Math.min(1, (vmag - BRIGHTEST_VMAG) / (LAYER_SCALE_MAX_VMAG - BRIGHTEST_VMAG)));
   return Math.max(0, Math.min(LAYER_COUNT - 1, Math.floor(t * LAYER_COUNT)));
 }
 
@@ -89,15 +83,7 @@ function createEmptyLayers() {
 
 const lines = readFileSync(inputPath, 'utf-8').split(/\r?\n/);
 const baseLayers = createEmptyLayers();
-const extra7Layers = createEmptyLayers();
-const extra8Layers = createEmptyLayers();
-const extra9Layers = createEmptyLayers();
-const extra10Layers = createEmptyLayers();
 let usedBase = 0;
-let usedExtra7 = 0;
-let usedExtra8 = 0;
-let usedExtra9 = 0;
-let usedExtra10 = 0;
 
 for (let i = 1; i < lines.length; i += 1) {
   const line = lines[i];
@@ -111,7 +97,7 @@ for (let i = 1; i < lines.length; i += 1) {
   const bv = Number.parseFloat(cols[6]);
 
   if (!Number.isFinite(ra) || !Number.isFinite(dec) || !Number.isFinite(vmag)) continue;
-  if (vmag > EXTRA10_MAX_VMAG) continue;
+  if (vmag > BASE_MAX_VMAG) continue;
 
   const [x, y, z] = toCartesian(ra, dec);
   const [r255, g255, b255] = bvToRgb(bv);
@@ -119,32 +105,10 @@ for (let i = 1; i < lines.length; i += 1) {
   const color = [(r255 / 255) * brightness, (g255 / 255) * brightness, (b255 / 255) * brightness];
   const layerIndex = layerIndexForVmag(vmag);
 
-  if (vmag <= BASE_MAX_VMAG) {
-    const layer = baseLayers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedBase += 1;
-  } else if (vmag <= EXTRA7_MAX_VMAG) {
-    const layer = extra7Layers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedExtra7 += 1;
-  } else if (vmag <= EXTRA8_MAX_VMAG) {
-    const layer = extra8Layers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedExtra8 += 1;
-  } else if (vmag <= EXTRA9_MAX_VMAG) {
-    const layer = extra9Layers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedExtra9 += 1;
-  } else {
-    const layer = extra10Layers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedExtra10 += 1;
-  }
+  const layer = baseLayers[layerIndex];
+  layer.positions.push(x, y, z);
+  layer.colors.push(...color);
+  usedBase += 1;
 }
 
 function packLayersToBinary(layers) {
@@ -191,12 +155,4 @@ function packLayersToBinary(layers) {
 }
 
 writeFileSync(outputBaseBinPath, packLayersToBinary(baseLayers));
-writeFileSync(outputExtra7BinPath, packLayersToBinary(extra7Layers));
-writeFileSync(outputExtra8BinPath, packLayersToBinary(extra8Layers));
-writeFileSync(outputExtra9BinPath, packLayersToBinary(extra9Layers));
-writeFileSync(outputExtra10BinPath, packLayersToBinary(extra10Layers));
 console.log(`Generated ${outputBaseBinPath} with ${usedBase} stars.`);
-console.log(`Generated ${outputExtra7BinPath} with ${usedExtra7} stars.`);
-console.log(`Generated ${outputExtra8BinPath} with ${usedExtra8} stars.`);
-console.log(`Generated ${outputExtra9BinPath} with ${usedExtra9} stars.`);
-console.log(`Generated ${outputExtra10BinPath} with ${usedExtra10} stars.`);

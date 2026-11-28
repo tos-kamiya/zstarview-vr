@@ -14,65 +14,9 @@ https://tos-kamiya.github.io/zstarview-vr/
 元のデスクトップアプリケーション：  
 https://github.com/tos-kamiya/zstarview （Python/Qt 版）
 
-## クイックリンク
-
-- デフォルト:
-  - [デフォルトURLを開く](https://tos-kamiya.github.io/zstarview-vr/)
-- 拡張恒星表示（`maxMag=7`）:
-  - [`maxMag=7`で開く](https://tos-kamiya.github.io/zstarview-vr/?maxMag=7)
-- 拡張恒星表示（`maxMag=8`）:
-  - [`maxMag=8`で開く](https://tos-kamiya.github.io/zstarview-vr/?maxMag=8)
-- 拡張恒星表示（`maxMag=9`）:
-  - [`maxMag=9`で開く](https://tos-kamiya.github.io/zstarview-vr/?maxMag=9)
-- 拡張恒星表示（`maxMag=10`）:
-  - [`maxMag=10`で開く](https://tos-kamiya.github.io/zstarview-vr/?maxMag=10)
-  - 注意: データサイズが極端に大きいため、実用というよりベンチマーク用途向けです。
-
-主要都市（約20件）:
-
-- [Tokyo, JP](https://tos-kamiya.github.io/zstarview-vr/?city=Tokyo&country=JP)
-- [Osaka, JP](https://tos-kamiya.github.io/zstarview-vr/?city=Osaka&country=JP)
-- [Matsue, JP](https://tos-kamiya.github.io/zstarview-vr/?city=Matsue&country=JP)
-- [Seoul, KR](https://tos-kamiya.github.io/zstarview-vr/?city=Seoul&country=KR)
-- [Beijing, CN](https://tos-kamiya.github.io/zstarview-vr/?city=Beijing&country=CN)
-- [Shanghai, CN](https://tos-kamiya.github.io/zstarview-vr/?city=Shanghai&country=CN)
-- [Taipei, TW](https://tos-kamiya.github.io/zstarview-vr/?city=Taipei&country=TW)
-- [Singapore, SG](https://tos-kamiya.github.io/zstarview-vr/?city=Singapore&country=SG)
-- [Bangkok, TH](https://tos-kamiya.github.io/zstarview-vr/?city=Bangkok&country=TH)
-- [Delhi, IN](https://tos-kamiya.github.io/zstarview-vr/?city=Delhi&country=IN)
-- [Dubai, AE](https://tos-kamiya.github.io/zstarview-vr/?city=Dubai&country=AE)
-- [Cairo, EG](https://tos-kamiya.github.io/zstarview-vr/?city=Cairo&country=EG)
-- [London, GB](https://tos-kamiya.github.io/zstarview-vr/?city=London&country=GB)
-- [Paris, FR](https://tos-kamiya.github.io/zstarview-vr/?city=Paris&country=FR)
-- [Berlin, DE](https://tos-kamiya.github.io/zstarview-vr/?city=Berlin&country=DE)
-- [Istanbul, TR](https://tos-kamiya.github.io/zstarview-vr/?city=Istanbul&country=TR)
-- [New York, US](https://tos-kamiya.github.io/zstarview-vr/?city=New%20York&country=US)
-- [Los Angeles, US](https://tos-kamiya.github.io/zstarview-vr/?city=Los%20Angeles&country=US)
-- [Mexico City, MX](https://tos-kamiya.github.io/zstarview-vr/?city=Mexico%20City&country=MX)
-- [Sao Paulo, BR](https://tos-kamiya.github.io/zstarview-vr/?city=Sao%20Paulo&country=BR)
-
 ## 使い方（VRモード）
 
-1. アプリを開く:
-   - https://tos-kamiya.github.io/zstarview-vr/
-2. 必要に応じて URL パラメータで観測地点を指定:
-   - `?lat=35.465&lon=133.051`
-   - `?city=Tokyo`
-   - `?city=Matsue&country=JP`
-   - `?timeOffsetMinutes=120` で2時間先、`?timeOffsetMinutes=-90` で90分前の空を表示できます。
-3. VR を開始:
-   - `Enter VR` を押す
-   - ユーザーの前方に約 3 秒、地点情報のスプラッシュが表示されます
-4. VR 中の操作補助:
-地点解決の優先順位:
-
-1. `lat` + `lon`（有効な場合）
-2. `city`（都市インデックスを遅延読み込みして検索）
-3. デフォルト（`Tokyo`）
-
-`city` が見つからない場合（または都市インデックスの読み込み失敗時）は、デフォルト（`Tokyo`）にフォールバックします。
-その理由はステータスとスプラッシュに明示されます。
-`country` を指定した場合は、その国コード（ISO 3166-1 alpha-2、例: `JP`, `US`）で都市検索を絞り込みます。
+Quest Browser で上記の GitHub Pages を開き、**Enter VR** を選んで見回します。東京の現在の空を表示し、恒星は Vmag 6.0 までです。
 
 ## 新機能: VR 中心ラベル用リングパネル
 
@@ -94,7 +38,7 @@ VR では、視界中心付近のラベル混雑を減らすために、中心�
 
 Gaia画像は銀河座標の全天図で、星や天体より後ろに描画します。昼間は暗くなり、画像を読み込めない場合も星空表示は継続してステータスにエラーを表示します。
 
-空の色には、デスクトップ版のRGB球面大気モデルを使用します。太陽の高度・方位からWeb Workerで再計算し、AOD550は0.15に固定しています。生成したテクスチャはデスクトップ、魚眼表示、XR両眼で共有します。星を見やすくするため空の色を減光し、Gaia背景は薄く重ねます。初期解像度128×64は計測用の設定で、Questでの性能とデスクトップ版との色の一致は実機検証が必要です。生成に失敗した場合は従来の手続き型スカイを表示します。
+空の色には、デスクトップ版のRGB球面大気モデルを使用します。太陽の高度・方位からWeb Workerで再計算し、AOD550は0.15に固定しています。生成したテクスチャはデスクトップ、XR両眼で共有します。星を見やすくするため空の色を減光し、Gaia背景は薄く重ねます。初期解像度128×64は計測用の設定で、Questでの性能とデスクトップ版との色の一致は実機検証が必要です。生成に失敗した場合は従来の手続き型スカイを表示します。
 天の赤道上では周極星境界が極の一点に退化するため、その境界線は表示しません。
 恒星検索と選択天体への継続的な誘導表示は削除しました。名前付き恒星のラベルと、恒星へのポインター操作によるアステリズム強調は引き続き利用できます。
 
@@ -113,11 +57,7 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 ## 使い方（デスクトップモード）
 
-1. `?view=fisheye180` を付けて開く:
-   - https://tos-kamiya.github.io/zstarview-vr/?maxMag=10&view=fisheye180
-2. 矢印キー操作:
-   - `←/→` で方位
-   - `↑/↓` で仰角
+同じ URL を開き、矢印キーで見回します。左右で方位、上下で仰角を変えます。
 
 ## ライセンス
 
@@ -127,9 +67,6 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 データソースのライセンス（zstarview データセット由来）:
 
-- 都市名データ（`data/cities1000.txt`）: GeoNames dump  
-  Source: https://download.geonames.org/export/dump/  
-  License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 - 恒星カタログ（生成元データ）: Hipparcos and Tycho Catalogues (ESA 1997) および Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
   Source（Hipparcos/Tycho）: https://cdsarc.cds.unistra.fr/ftp/I/239/  
   Source（Tycho-2）: https://cdsarc.cds.unistra.fr/ftp/I/259/  

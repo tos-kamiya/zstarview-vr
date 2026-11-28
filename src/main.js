@@ -4,7 +4,6 @@ import { FAMOUS_STARS, ASTERISM_STARS } from './generated/famous-stars-data.js';
 import { ASTERISM_DEFS } from './asterisms/catalog.js';
 import { buildAsterismsFromStars } from './asterisms/runtime.js';
 import { createAsterismRenderer } from './asterisms/render.js';
-import { createVrMenu } from './menu/vr-menu.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
@@ -26,30 +25,15 @@ const FAMOUS_STAR_HIT_ANGLE_DEG = 1.6;
 const FAMOUS_STAR_HIT_COS = Math.cos(THREE.MathUtils.degToRad(FAMOUS_STAR_HIT_ANGLE_DEG));
 const BODY_POINTER_HIT_MIN_ANGLE_DEG = 0.8;
 const PLANET_LABEL_COLOR = 'rgba(234,242,255,0.98)';
-const VIEW_MODE_MONO = 'mono';
-const VIEW_MODE_FISHEYE_180 = 'fisheye180';
-const FISHEYE_CUBE_SIZE = 1024;
 const DESKTOP_YAW_STEP_RAD = THREE.MathUtils.degToRad(3.0);
 const DESKTOP_PITCH_STEP_RAD = THREE.MathUtils.degToRad(2.0);
 const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
-const CITY_INDEX_URL = `${import.meta.env.BASE_URL}data/cities-index-v2.json`;
-const CITY_INDEX_GZ_URL = `${CITY_INDEX_URL}.gz`;
 const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
-const EXTRA7_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-extra-7.bin`;
-const EXTRA8_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-extra-8.bin`;
-const EXTRA9_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-extra-9.bin`;
-const EXTRA10_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-extra-10.bin`;
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
 const DEFAULT_MAX_MAG = 6.0;
-const EXTENDED_MAX_MAG_7 = 7.0;
-const EXTENDED_MAX_MAG_8 = 8.0;
-const EXTENDED_MAX_MAG_9 = 9.0;
-const EXTENDED_MAX_MAG_10 = 10.0;
-const APP_QUERY_PARAMS = new URLSearchParams(window.location.search);
-const TIME_OFFSET_MINUTES = parseTimeOffsetMinutesFromUrl(APP_QUERY_PARAMS);
 const DSO_SHAPE_MIN_MAJOR_ARCMIN = 15.0;
 const DSO_HOVER_SIZE_GAIN = 3.0;
 const DSO_HIT_MIN_ANGLE_DEG = 0.9;
@@ -98,85 +82,16 @@ let labelBoundsGroup = null;
 const labelBoundsPool = [];
 let labelBoundsCanvas = null;
 let labelBoundsCtx = null;
-const displayOptions = {
-  asterisms: true,
-  dso: true,
-  diffuseSky: true,
-  skyGuides: true,
-};
-
 const canvas = document.getElementById('scene');
-const hudEl = document.getElementById('hud');
 const statusEl = document.getElementById('status');
 const enterVrButton = document.getElementById('enter-vr');
-let locationSummaryText = '';
 
-function parseViewModeFromUrl(searchParams) {
-  const value = (searchParams.get('view') || '').trim().toLowerCase();
-  if (value === VIEW_MODE_FISHEYE_180) return VIEW_MODE_FISHEYE_180;
-  return VIEW_MODE_MONO;
-}
-
-function parseMaxMagFromUrl(searchParams) {
-  const value = searchParams.get('maxMag');
-  if (value == null || value.trim() === '') return DEFAULT_MAX_MAG;
-  const parsed = Number.parseFloat(value);
-  if (!Number.isFinite(parsed)) return DEFAULT_MAX_MAG;
-  if (parsed >= EXTENDED_MAX_MAG_10) return EXTENDED_MAX_MAG_10;
-  if (parsed >= EXTENDED_MAX_MAG_9) return EXTENDED_MAX_MAG_9;
-  if (parsed >= EXTENDED_MAX_MAG_8) return EXTENDED_MAX_MAG_8;
-  if (parsed >= EXTENDED_MAX_MAG_7) return EXTENDED_MAX_MAG_7;
-  return DEFAULT_MAX_MAG;
-}
-
-function parseTimeOffsetMinutesFromUrl(searchParams) {
-  const value = searchParams.get('timeOffsetMinutes');
-  if (value == null || !/^[+-]?\d+$/.test(value.trim())) return 0;
-  const parsed = Number(value);
-  if (!Number.isSafeInteger(parsed)) return 0;
-  const shiftedTimestamp = Date.now() + parsed * 60_000;
-  if (!Number.isFinite(shiftedTimestamp) || Math.abs(shiftedTimestamp) > 8.64e15) return 0;
-  return parsed;
-}
-
-function getObservationTime() {
-  return new Date(Date.now() + TIME_OFFSET_MINUTES * 60_000);
-}
-
-function getTimeOffsetLabel() {
-  if (TIME_OFFSET_MINUTES === 0) return '';
-  const sign = TIME_OFFSET_MINUTES > 0 ? '+' : '';
-  return ` / time offset ${sign}${TIME_OFFSET_MINUTES} min`;
-}
-
-const desktopViewMode = parseViewModeFromUrl(APP_QUERY_PARAMS);
-const requestedMaxMag = parseMaxMagFromUrl(APP_QUERY_PARAMS);
-const shouldLoadExtraStars = requestedMaxMag > DEFAULT_MAX_MAG;
-const fisheyeEnabled = desktopViewMode === VIEW_MODE_FISHEYE_180;
 const STAR_SIZE_BASELINE = 1.42;
 const STAR_SIZE_SCALE = 2.13;
 const STAR_OPACITY_COMPENSATION = Math.min(1.0, STAR_SIZE_BASELINE / STAR_SIZE_SCALE);
 const STAR_LAYER_OPACITY_MIN = 0.006;
 const PLANET_MARKER_SCALE = 1.5;
 let displayedStarCount = 0;
-let loadedMaxMag = 0.0;
-let baseStarsLoaded = false;
-let extra7StarsLoaded = false;
-let extra8StarsLoaded = false;
-let extra9StarsLoaded = false;
-let extra10StarsLoaded = false;
-let baseBinaryLoadPromise = null;
-let extra7BinaryLoadPromise = null;
-let extra8BinaryLoadPromise = null;
-let extra9BinaryLoadPromise = null;
-let extra10BinaryLoadPromise = null;
-let extendedStarsLoading = false;
-let extendedStarsLoadPromise = null;
-let pendingExtendedStarsSplash = false;
-
-if (fisheyeEnabled && hudEl) {
-  hudEl.style.display = 'none';
-}
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
@@ -195,75 +110,6 @@ const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerH
 camera.position.set(0, EYE_HEIGHT_M, 0);
 const vrCenterLabelPanel = new THREE.Group();
 vrCenterLabelPanel.visible = false;
-const fisheyeViewRotation = new THREE.Matrix3();
-const fisheyeViewRotationMatrix4 = new THREE.Matrix4();
-
-const fisheyeCubeTarget = new THREE.WebGLCubeRenderTarget(FISHEYE_CUBE_SIZE, {
-  generateMipmaps: false,
-  minFilter: THREE.LinearFilter,
-  magFilter: THREE.LinearFilter,
-});
-fisheyeCubeTarget.texture.colorSpace = THREE.NoColorSpace;
-const fisheyeCubeCamera = new THREE.CubeCamera(0.1, 1200, fisheyeCubeTarget);
-
-const fisheyePostScene = new THREE.Scene();
-const fisheyePostCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-const fisheyePostMaterial = new THREE.ShaderMaterial({
-  depthWrite: false,
-  depthTest: false,
-  uniforms: {
-    uCubeTex: { value: fisheyeCubeTarget.texture },
-    uViewRot: { value: fisheyeViewRotation },
-    uBackground: { value: new THREE.Color(0x000000) },
-    uAspect: { value: window.innerWidth / Math.max(1, window.innerHeight) },
-  },
-  vertexShader: `
-    varying vec2 vUv;
-    void main() {
-      vUv = uv;
-      gl_Position = vec4(position.xy, 0.0, 1.0);
-    }
-  `,
-  fragmentShader: `
-    varying vec2 vUv;
-    uniform samplerCube uCubeTex;
-    uniform mat3 uViewRot;
-    uniform vec3 uBackground;
-    uniform float uAspect;
-
-    void main() {
-      vec2 p = vec2(vUv.x * 2.0 - 1.0, vUv.y * 2.0 - 1.0);
-      vec2 q = p;
-      if (uAspect >= 1.0) {
-        q.x *= uAspect;
-      } else {
-        q.y /= max(uAspect, 1e-6);
-      }
-      float r = length(q);
-      if (r > 1.0) {
-        gl_FragColor = vec4(uBackground, 1.0);
-      } else {
-        float theta = r * (0.5 * 3.141592653589793);
-        float phi = atan(q.y, q.x);
-        float sinTheta = sin(theta);
-
-        vec3 dirLocal = vec3(
-          sinTheta * cos(phi),
-          sinTheta * sin(phi),
-          -cos(theta)
-        );
-        vec3 dirWorld = normalize(uViewRot * dirLocal);
-        vec4 color = textureCube(uCubeTex, dirWorld);
-        gl_FragColor = vec4(color.rgb, 1.0);
-      }
-
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }
-  `,
-});
-const fisheyePostQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fisheyePostMaterial);
-fisheyePostScene.add(fisheyePostQuad);
 
 const hemiLight = new THREE.HemisphereLight(0x6f8ec9, 0x172133, 0.4);
 scene.add(hemiLight);
@@ -354,8 +200,6 @@ function createControllerPointerLine() {
 }
 
 const vrControllers = [];
-let leftController = null;
-let rightController = null;
 
 for (let i = 0; i < 2; i += 1) {
   const controller = renderer.xr.getController(i);
@@ -363,26 +207,13 @@ for (let i = 0; i < 2; i += 1) {
   controller.add(pointerLine);
   controller.addEventListener('connected', (event) => {
     pointerLine.visible = event.data?.targetRayMode === 'tracked-pointer';
-    if (event.data?.handedness === 'left') {
-      leftController = controller;
-    } else if (event.data?.handedness === 'right') {
-      rightController = controller;
-    }
   });
-  controller.addEventListener('disconnected', (event) => {
+  controller.addEventListener('disconnected', () => {
     pointerLine.visible = false;
     controller.userData.isSelecting = false;
-    if (leftController === controller) {
-      leftController = null;
-    }
-    if (rightController === controller) {
-      rightController = null;
-    }
-    vrMenu.handleControllerDisconnected(controller);
   });
   controller.addEventListener('selectstart', () => {
     controller.userData.isSelecting = true;
-    vrMenu.handleControllerSelect(controller);
   });
   controller.addEventListener('selectend', () => {
     controller.userData.isSelecting = false;
@@ -1083,112 +914,6 @@ function createSkyMaterial() {
   });
 }
 
-let cityIndexPromise = null;
-
-function normalizeCityName(value) {
-  return (value || '').trim().toLowerCase();
-}
-
-function normalizeCountryCode(value) {
-  return (value || '').trim().toUpperCase();
-}
-
-function parseLatLonFromUrl(searchParams) {
-  const latText = searchParams.get('lat');
-  const lonText = searchParams.get('lon');
-  if (latText == null || lonText == null) return null;
-  const lat = Number.parseFloat(latText);
-  const lon = Number.parseFloat(lonText);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
-  return { name: `${lat.toFixed(4)},${lon.toFixed(4)}`, lat, lon };
-}
-
-async function parseGzipJsonFromResponse(response) {
-  const compressed = await response.arrayBuffer();
-  if (typeof DecompressionStream === 'undefined') {
-    throw new Error('DecompressionStream unavailable');
-  }
-  const ds = new DecompressionStream('gzip');
-  const decompressedStream = new Response(compressed).body.pipeThrough(ds);
-  return new Response(decompressedStream).json();
-}
-
-async function loadCityIndex() {
-  if (!cityIndexPromise) {
-    cityIndexPromise = fetch(CITY_INDEX_GZ_URL, { cache: 'no-store' })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`Failed to load gzip city index: HTTP ${res.status}`);
-        return parseGzipJsonFromResponse(res);
-      })
-      .catch(async () => {
-        // Fallback path for environments without DecompressionStream or missing .gz file.
-        const res = await fetch(CITY_INDEX_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`Failed to load city index: HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((json) => (Array.isArray(json.entries) ? json.entries : []));
-  }
-  return cityIndexPromise;
-}
-
-function pickCity(cities, cityName, countryCode = null) {
-  const q = normalizeCityName(cityName);
-  const c = normalizeCountryCode(countryCode);
-  if (!q) return null;
-
-  let best = null;
-  let bestScore = -1;
-
-  for (const row of cities) {
-    const [name, ascii, lat, lon, country, admin1, pop] = row;
-    if (c && normalizeCountryCode(country) !== c) continue;
-    const n = normalizeCityName(name);
-    const a = normalizeCityName(ascii);
-    let score = -1;
-    if (n === q || a === q) score = 100;
-    else if (n.startsWith(q) || a.startsWith(q)) score = 70;
-    else if (n.includes(q) || a.includes(q)) score = 40;
-    if (score < 0) continue;
-    score += Math.min(30, Math.log10(Math.max(1, Number(pop) || 1)) * 4);
-    if (score > bestScore) {
-      bestScore = score;
-      best = { name: String(name), lat: Number(lat), lon: Number(lon), country: String(country), admin1: String(admin1) };
-    }
-  }
-  return best;
-}
-
-async function resolveLocationFromUrl() {
-  const fromLatLon = parseLatLonFromUrl(APP_QUERY_PARAMS);
-  if (fromLatLon) return { ...fromLatLon, source: 'latlon' };
-
-  const city = APP_QUERY_PARAMS.get('city');
-  const country = APP_QUERY_PARAMS.get('country');
-  if (city && city.trim()) {
-    try {
-      const cities = await loadCityIndex();
-      const found = pickCity(cities, city, country);
-      if (found) return { ...found, source: 'city' };
-      return {
-        ...DEFAULT_LOCATION,
-        source: 'fallback_city_not_found',
-        requestedCity: city,
-        requestedCountry: normalizeCountryCode(country),
-      };
-    } catch (_e) {
-      return {
-        ...DEFAULT_LOCATION,
-        source: 'fallback_city_index_error',
-        requestedCity: city,
-        requestedCountry: normalizeCountryCode(country),
-      };
-    }
-  }
-
-  return { ...DEFAULT_LOCATION, source: 'default' };
-}
-
 function raDecToAltAz(raHours, decDeg, when, observerRef) {
   const hor = Astronomy.Horizon(when, observerRef, raHours, decDeg, 'normal');
   return { alt: hor.altitude, az: hor.azimuth };
@@ -1317,7 +1042,6 @@ async function loadGaiaBackground() {
   try {
     const texture = await loadGaiaTexture(GAIA_BACKGROUND_URL);
     gaiaBackground = createGaiaBackground(texture);
-    gaiaBackground.visible = displayOptions.diffuseSky;
     scene.add(gaiaBackground);
   } catch (error) {
     console.warn('Diffuse sky background unavailable:', error);
@@ -1343,146 +1067,68 @@ function addStarLayers(layers) {
   }
 }
 
-async function fetchArrayBufferWithProgress(url, onProgress) {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} for ${url}`);
-  }
-  const totalHeader = response.headers.get('content-length');
-  const totalBytes = totalHeader ? Number.parseInt(totalHeader, 10) : NaN;
-  const total = Number.isFinite(totalBytes) ? totalBytes : null;
+async function loadBaseStars() {
+  const response = await fetch(BASE_BIN_URL);
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${BASE_BIN_URL}`);
+  const buffer = await response.arrayBuffer();
+  if (buffer.byteLength < 8) throw new Error('Truncated star binary header');
 
-  if (!response.body) {
-    const ab = await response.arrayBuffer();
-    if (onProgress) onProgress(ab.byteLength, total ?? ab.byteLength);
-    return ab;
-  }
-
-  const reader = response.body.getReader();
-  const chunks = [];
-  let loaded = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (!value) continue;
-    chunks.push(value);
-    loaded += value.byteLength;
-    if (onProgress) onProgress(loaded, total);
-  }
-
-  const merged = new Uint8Array(loaded);
+  const view = new DataView(buffer);
   let off = 0;
-  for (const c of chunks) {
-    merged.set(c, off);
-    off += c.byteLength;
+
+  const magic = view.getUint32(off, true);
+  off += 4;
+  if (magic !== 0x3156535a) {
+    throw new Error(`Invalid star binary magic`);
   }
-  if (onProgress) onProgress(loaded, total ?? loaded);
-  return merged.buffer;
-}
+  const layerCount = view.getUint32(off, true);
+  off += 4;
 
-function loadBinaryLayers(url, label) {
-  return async (onProgress = null) => {
-    const buffer = await fetchArrayBufferWithProgress(url, onProgress);
-    const view = new DataView(buffer);
-    let off = 0;
+  const headerBytes = 8 + layerCount * 12;
+  if (buffer.byteLength < headerBytes) {
+    throw new Error(`Truncated star binary header`);
+  }
 
-    const magic = view.getUint32(off, true);
+  const layerMeta = [];
+  let usedRows = 0;
+  for (let i = 0; i < layerCount; i += 1) {
+    const size = view.getFloat32(off, true);
     off += 4;
-    if (magic !== 0x3156535a) {
-      throw new Error(`Invalid ${label} binary magic`);
-    }
-    const layerCount = view.getUint32(off, true);
+    const opacity = view.getFloat32(off, true);
     off += 4;
+    const starCount = view.getUint32(off, true);
+    off += 4;
+    layerMeta.push({ size, opacity, starCount });
+    usedRows += starCount;
+  }
 
-    const headerBytes = 8 + layerCount * 12;
-    if (buffer.byteLength < headerBytes) {
-      throw new Error(`Truncated ${label} binary header`);
+  let byteOff = headerBytes;
+  const layers = [];
+  for (let i = 0; i < layerCount; i += 1) {
+    const m = layerMeta[i];
+    const vecLen = m.starCount * 3;
+    const posBytes = vecLen * 4;
+    const colBytes = vecLen * 4;
+    if (byteOff + posBytes + colBytes > buffer.byteLength) {
+      throw new Error(`Truncated star binary payload`);
     }
-
-    const layerMeta = [];
-    let usedRows = 0;
-    for (let i = 0; i < layerCount; i += 1) {
-      const size = view.getFloat32(off, true);
-      off += 4;
-      const opacity = view.getFloat32(off, true);
-      off += 4;
-      const starCount = view.getUint32(off, true);
-      off += 4;
-      layerMeta.push({ size, opacity, starCount });
-      usedRows += starCount;
-    }
-
-    let byteOff = headerBytes;
-    const layers = [];
-    for (let i = 0; i < layerCount; i += 1) {
-      const m = layerMeta[i];
-      const vecLen = m.starCount * 3;
-      const posBytes = vecLen * 4;
-      const colBytes = vecLen * 4;
-      if (byteOff + posBytes + colBytes > buffer.byteLength) {
-        throw new Error(`Truncated ${label} binary payload`);
-      }
-      const positions = new Float32Array(buffer, byteOff, vecLen);
-      byteOff += posBytes;
-      const colors = new Float32Array(buffer, byteOff, vecLen);
-      byteOff += colBytes;
-      layers.push({
-        name: `l${String(i).padStart(2, '0')}`,
-        size: m.size,
-        opacity: m.opacity,
-        positions,
-        colors,
-      });
-    }
-
-    return { layers, usedRows };
-  };
-}
-
-async function loadBaseBinaryLayers(onProgress = null) {
-  if (!baseBinaryLoadPromise) {
-    baseBinaryLoadPromise = loadBinaryLayers(BASE_BIN_URL, 'base')(onProgress);
+    const positions = new Float32Array(buffer, byteOff, vecLen);
+    byteOff += posBytes;
+    const colors = new Float32Array(buffer, byteOff, vecLen);
+    byteOff += colBytes;
+    layers.push({
+      name: `l${String(i).padStart(2, '0')}`,
+      size: m.size,
+      opacity: m.opacity,
+      positions,
+      colors,
+    });
   }
-  return baseBinaryLoadPromise;
+
+  addStarLayers(layers);
+  displayedStarCount = usedRows;
 }
 
-async function loadExtra7BinaryLayers(onProgress = null) {
-  if (!extra7BinaryLoadPromise) {
-    extra7BinaryLoadPromise = loadBinaryLayers(EXTRA7_BIN_URL, 'extra-7')(onProgress);
-  }
-  return extra7BinaryLoadPromise;
-}
-
-async function loadExtra8BinaryLayers(onProgress = null) {
-  if (!extra8BinaryLoadPromise) {
-    extra8BinaryLoadPromise = loadBinaryLayers(EXTRA8_BIN_URL, 'extra-8')(onProgress);
-  }
-  return extra8BinaryLoadPromise;
-}
-
-async function loadExtra9BinaryLayers(onProgress = null) {
-  if (!extra9BinaryLoadPromise) {
-    extra9BinaryLoadPromise = loadBinaryLayers(EXTRA9_BIN_URL, 'extra-9')(onProgress);
-  }
-  return extra9BinaryLoadPromise;
-}
-
-async function ensureBaseStarsLoaded() {
-  if (baseStarsLoaded) return true;
-  const base = await loadBaseBinaryLayers();
-  addStarLayers(base.layers);
-  displayedStarCount += base.usedRows;
-  loadedMaxMag = Math.max(loadedMaxMag, DEFAULT_MAX_MAG);
-  baseStarsLoaded = true;
-  return true;
-}
-
-async function loadExtra10BinaryLayers(onProgress = null) {
-  if (!extra10BinaryLoadPromise) {
-    extra10BinaryLoadPromise = loadBinaryLayers(EXTRA10_BIN_URL, 'extra-10')(onProgress);
-  }
-  return extra10BinaryLoadPromise;
-}
 const equatorialRotation = new THREE.Quaternion();
 const equatorialBasisMatrix = new THREE.Matrix4();
 const worldToEquatorialMatrix3 = new THREE.Matrix3();
@@ -1534,8 +1180,7 @@ function updateHorizonTicksByAngularSize(targetAngularDeg) {
   horizonTickGeometry.setFromPoints(points);
 }
 
-let activeLocation = { ...DEFAULT_LOCATION, source: 'default' };
-let observer = new Astronomy.Observer(activeLocation.lat, activeLocation.lon, 0);
+const observer = new Astronomy.Observer(DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lon, 0);
 const solarSystemGroup = new THREE.Group();
 scene.add(solarSystemGroup);
 labelBoundsGroup = new THREE.Group();
@@ -1801,7 +1446,7 @@ async function ensureDsoLoaded() {
   return dsoLoadPromise;
 }
 
-const famousStarObjects = FAMOUS_STARS.map((def) => {
+const famousStarObjects = FAMOUS_STARS.filter((star) => star.vmag <= DEFAULT_MAX_MAG).map((def) => {
   const equatorialDirection = raDecToUnitVector(def.raHours, def.decDeg).normalize();
   const worldDirection = equatorialDirection.clone();
   const label = createTextSprite(def.name, 'rgba(234,242,255,0.98)');
@@ -1823,6 +1468,7 @@ const famousSourceIds = new Set(
     .filter(Boolean),
 );
 const asterismOnlyStarObjects = ASTERISM_STARS
+  .filter((star) => star.vmag <= DEFAULT_MAX_MAG)
   .filter((def) => {
     const sid = String(def.sourceId || '').trim().toUpperCase();
     return sid && !famousSourceIds.has(sid);
@@ -1833,20 +1479,6 @@ const asterismOnlyStarObjects = ASTERISM_STARS
   });
 const asterismStarObjects = [...famousStarObjects, ...asterismOnlyStarObjects];
 const hoverSelectableStarObjects = asterismStarObjects;
-const vrMenu = createVrMenu({
-  scene,
-  renderer,
-  appVersion: APP_VERSION,
-  getDisplayOptions: () => displayOptions,
-  onToggleDisplayOption: (optionKey) => {
-    if (!(optionKey in displayOptions)) return;
-    displayOptions[optionKey] = !displayOptions[optionKey];
-    applyDisplayOptions();
-    const optionLabels = { dso: 'DSO', asterisms: 'Asterisms', diffuseSky: 'Diffuse sky', skyGuides: 'Sky Guides' };
-    setStatus(`${optionLabels[optionKey] || optionKey} ${displayOptions[optionKey] ? 'shown' : 'hidden'}`);
-  },
-  createCircleOutlineSprite,
-});
 ({ asterismObjects, asterismKeysBySourceId } = buildAsterismsFromStars({
   definitions: ASTERISM_DEFS,
   stars: asterismStarObjects,
@@ -1873,21 +1505,6 @@ const asterismRenderer = createAsterismRenderer({
   },
 });
 asterismRenderer.attach({ objects: asterismObjects, keysBySourceId: asterismKeysBySourceId });
-
-function applyDisplayOptions() {
-  dsoGroup.visible = displayOptions.dso;
-  if (!displayOptions.dso) {
-    for (const dso of dsoObjects) {
-      dso.hoverOutline.visible = false;
-      dso.label.visible = false;
-    }
-  }
-  asterismRenderer.setVisible(displayOptions.asterisms);
-  skyGuideGroup.visible = displayOptions.skyGuides;
-  if (gaiaBackground) gaiaBackground.visible = displayOptions.diffuseSky;
-}
-
-applyDisplayOptions();
 
 const zenithMarker = createCrossMarkerSprite('rgba(210, 244, 255, 0.96)');
 zenithMarker.scale.set(4.2, 4.2, 1.0);
@@ -1918,7 +1535,7 @@ const neverRisesBoundary = new THREE.LineLoop(
 );
 skyGuideGroup.add(neverRisesBoundary);
 
-const initialReferenceLineTime = getObservationTime();
+const initialReferenceLineTime = new Date();
 
 for (let i = 0; i < 2; i += 1) {
   const ring = createCircleOutlineSprite('rgba(255, 255, 255, 0.98)');
@@ -2025,7 +1642,7 @@ function updateStarfieldOrientation(when) {
     gaiaBackground.material.uniforms.uWorldToEquatorial.value.copy(worldToEquatorialMatrix3);
   }
 
-  const lat = activeLocation.lat;
+  const lat = DEFAULT_LOCATION.lat;
 
   for (const pole of celestialPoleMarkers) {
     const poleEq = raDecToUnitVector(0, pole.decDeg);
@@ -2114,7 +1731,7 @@ function placeBodySprite({ body, sprite, when, minAlt = -0.8, alwaysVisible = fa
 }
 
 function updateSolarSystemMarkers() {
-  const now = getObservationTime();
+  const now = new Date();
   updateStarfieldOrientation(now);
   rebuildReferenceLines(now);
 
@@ -2285,7 +1902,6 @@ function updateDsoHoverLabels(xrFrame) {
     dso.hoverOutline.visible = false;
     dso.label.visible = false;
   }
-  if (!displayOptions.dso) return;
   if (!ENABLE_LABEL_RENDER) return;
 
   if (!renderer.xr.isPresenting) return;
@@ -2358,7 +1974,7 @@ function updateFamousStarHoverLabels(xrFrame) {
 }
 
 function updateAsterismHoverOverlay() {
-  asterismRenderer.updateHover(hoveredAsterismStar, ENABLE_LABEL_RENDER && displayOptions.asterisms);
+  asterismRenderer.updateHover(hoveredAsterismStar, ENABLE_LABEL_RENDER);
 }
 
 function collectLabelLayoutCandidates() {
@@ -2513,7 +2129,6 @@ function applyLabelLayout() {
 let lastSolarUpdateMs = 0;
 let vrSplashSprite = null;
 let vrSplashUntilMs = 0;
-let vrSplashText = '';
 
 let session = null;
 
@@ -2526,7 +2141,6 @@ function clearVrSplash() {
   scene.remove(vrSplashSprite);
   vrSplashSprite = null;
   vrSplashUntilMs = 0;
-  vrSplashText = '';
 }
 
 function showVrSplash(text, durationMs) {
@@ -2534,15 +2148,6 @@ function showVrSplash(text, durationMs) {
   vrSplashSprite = createVrSplashSprite(text);
   scene.add(vrSplashSprite);
   vrSplashUntilMs = Number.isFinite(durationMs) ? performance.now() + durationMs : Number.POSITIVE_INFINITY;
-  vrSplashText = text;
-}
-
-function updateVrSplash(text) {
-  if (!renderer.xr.isPresenting) return;
-  if (vrSplashUntilMs !== Number.POSITIVE_INFINITY) return;
-  if (!vrSplashSprite || vrSplashText !== text) {
-    showVrSplash(text, Number.POSITIVE_INFINITY);
-  }
 }
 
 function reportRuntimeWarning(context, error) {
@@ -2566,133 +2171,21 @@ function safeCall(context, fn) {
   }
 }
 
-function formatBytesMiB(bytes) {
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
-}
-
-function hasAllRequestedStarDataLoaded() {
-  return !shouldLoadExtraStars || loadedMaxMag >= requestedMaxMag;
-}
-
-function buildEnterVrSplashText() {
-  const base = locationSummaryText || activeLocation.name;
-  if (hasAllRequestedStarDataLoaded()) {
-    return `${base} / star data ready (maxMag ${loadedMaxMag.toFixed(1)})`;
-  }
-  return base;
-}
-
-async function ensureExtendedStarsLoaded() {
-  if (!shouldLoadExtraStars || loadedMaxMag >= requestedMaxMag) return true;
-  if (extendedStarsLoadPromise) return extendedStarsLoadPromise;
-
-  extendedStarsLoading = true;
-  extendedStarsLoadPromise = (async () => {
-    const pendingLabels = [];
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_7 && !extra7StarsLoaded) pendingLabels.push('extra-7');
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_8 && !extra8StarsLoaded) pendingLabels.push('extra-8');
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_9 && !extra9StarsLoaded) pendingLabels.push('extra-9');
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_10 && !extra10StarsLoaded) pendingLabels.push('extra-10');
-    const totalSteps = Math.max(1, pendingLabels.length);
-    let stepIndex = 0;
-    let lastProgressUpdateMs = 0;
-
-    const makeProgressHandler = (label) => (loaded, total) => {
-      const now = performance.now();
-      const hasTotal = Number.isFinite(total) && total > 0;
-      const pct = hasTotal ? Math.min(100, Math.round((loaded / total) * 100)) : null;
-      if ((now - lastProgressUpdateMs) < 120 && pct !== 100) return;
-      lastProgressUpdateMs = now;
-      const prefix = `Loading star data (${stepIndex}/${totalSteps})`;
-      const text = hasTotal
-        ? `${prefix} ${label}: ${pct}%`
-        : `${prefix} ${label}: ${formatBytesMiB(loaded)}`;
-      updateVrSplash(text);
-      setStatus(text);
-    };
-
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_7 && !extra7StarsLoaded) {
-      stepIndex += 1;
-      const extra7 = await loadExtra7BinaryLayers(makeProgressHandler('extra-7'));
-      addStarLayers(extra7.layers);
-      displayedStarCount += extra7.usedRows;
-      loadedMaxMag = Math.max(loadedMaxMag, EXTENDED_MAX_MAG_7);
-      extra7StarsLoaded = true;
-    }
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_8 && !extra8StarsLoaded) {
-      stepIndex += 1;
-      const extra8 = await loadExtra8BinaryLayers(makeProgressHandler('extra-8'));
-      addStarLayers(extra8.layers);
-      displayedStarCount += extra8.usedRows;
-      loadedMaxMag = Math.max(loadedMaxMag, EXTENDED_MAX_MAG_8);
-      extra8StarsLoaded = true;
-    }
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_9 && !extra9StarsLoaded) {
-      stepIndex += 1;
-      const extra9 = await loadExtra9BinaryLayers(makeProgressHandler('extra-9'));
-      addStarLayers(extra9.layers);
-      displayedStarCount += extra9.usedRows;
-      loadedMaxMag = Math.max(loadedMaxMag, EXTENDED_MAX_MAG_9);
-      extra9StarsLoaded = true;
-    }
-    if (requestedMaxMag >= EXTENDED_MAX_MAG_10 && !extra10StarsLoaded) {
-      stepIndex += 1;
-      const extra10 = await loadExtra10BinaryLayers(makeProgressHandler('extra-10'));
-      addStarLayers(extra10.layers);
-      displayedStarCount += extra10.usedRows;
-      loadedMaxMag = Math.max(loadedMaxMag, EXTENDED_MAX_MAG_10);
-      extra10StarsLoaded = true;
-    }
-    return true;
-  })()
-    .catch((error) => {
-      console.warn('Failed to load extended star catalog:', error);
-      return true;
-    })
-    .finally(() => {
-      extendedStarsLoading = false;
-      extendedStarsLoadPromise = null;
-    });
-
-  return extendedStarsLoadPromise;
-}
-
-function desktopModeLabel() {
-  if (desktopViewMode === VIEW_MODE_FISHEYE_180) {
-    return 'Desktop mode (fisheye180)';
-  }
-  return 'Desktop mode';
-}
-
-function renderDesktopFrame() {
-  if (desktopViewMode !== VIEW_MODE_FISHEYE_180) {
-    renderer.render(scene, camera);
-    return;
-  }
-
-  fisheyeCubeCamera.position.copy(camera.position);
-  fisheyeCubeCamera.update(renderer, scene);
-
-  fisheyeViewRotationMatrix4.makeRotationFromQuaternion(camera.quaternion);
-  fisheyeViewRotation.setFromMatrix4(fisheyeViewRotationMatrix4);
-  fisheyePostMaterial.uniforms.uViewRot.value.copy(fisheyeViewRotation);
-
-  renderer.setRenderTarget(null);
-  renderer.clear();
-  renderer.render(fisheyePostScene, fisheyePostCamera);
+function setViewingStatus(mode) {
+  setStatus(`${mode} / ${DEFAULT_LOCATION.name} / ${displayedStarCount} stars / Vmag ≤ ${DEFAULT_MAX_MAG.toFixed(1)}`);
 }
 
 async function prepareVrButton() {
   if (!navigator.xr) {
     enterVrButton.disabled = true;
-    setStatus('WebXR unavailable in this browser');
+    setViewingStatus('WebXR unavailable in this browser');
     return;
   }
 
   const isSupported = await navigator.xr.isSessionSupported('immersive-vr');
   if (!isSupported) {
     enterVrButton.disabled = true;
-    setStatus('Immersive VR unsupported on this device');
+    setViewingStatus('Immersive VR unsupported on this device');
     return;
   }
 
@@ -2711,97 +2204,73 @@ async function prepareVrButton() {
       session = nextSession;
       enterVrButton.textContent = 'Exit VR';
       setStatus('Immersive VR session started');
-      showVrSplash(buildEnterVrSplashText(), 3000);
-      pendingExtendedStarsSplash = shouldLoadExtraStars && loadedMaxMag < requestedMaxMag;
+      showVrSplash(DEFAULT_LOCATION.name, 3000);
 
       nextSession.addEventListener('end', () => {
         session = null;
         enterVrButton.textContent = 'Enter VR';
-        setStatus(desktopModeLabel());
-        pendingExtendedStarsSplash = false;
+        setViewingStatus('Desktop mode');
         clearVrSplash();
-        vrMenu.setVisible(false);
       });
     } catch (error) {
       setStatus(`Failed to start VR (${error.message})`);
     }
   });
 
-  setStatus(`${desktopModeLabel()} (VR ready)`);
+  setViewingStatus('Desktop mode (VR ready)');
 }
 
 function onResize() {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
-  fisheyePostMaterial.uniforms.uAspect.value = window.innerWidth / Math.max(1, window.innerHeight);
   asterismRenderer.updateLineMaterialResolutions();
   resizeLabelBoundsCanvas();
 }
 
 window.addEventListener('resize', onResize);
 
-window.addEventListener('keydown', (event) => {
-  if (event.key === 'm' || event.key === 'M') {
-    event.preventDefault();
-    vrMenu.toggle(camera);
-  } else if (vrMenu.isVisible()) {
-    if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      vrMenu.moveSelection(-1);
-    } else if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      vrMenu.moveSelection(1);
-    } else if (event.key === 'Enter') {
-      event.preventDefault();
-      vrMenu.activateCurrent();
-    }
-  }
-});
-
 // Fixed initial heading: facing north.
 camera.lookAt(0, EYE_HEIGHT_M, -10);
 
-if (fisheyeEnabled) {
-  const desktopLook = {
-    yaw: 0.0,
-    pitch: 0.0,
-  };
+const desktopLook = {
+  yaw: 0.0,
+  pitch: 0.0,
+};
 
-  function applyDesktopLook() {
-    camera.rotation.order = 'YXZ';
-    camera.rotation.y = desktopLook.yaw;
-    camera.rotation.x = desktopLook.pitch;
-    camera.rotation.z = 0.0;
+function applyDesktopLook() {
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = desktopLook.yaw;
+  camera.rotation.x = desktopLook.pitch;
+  camera.rotation.z = 0.0;
+}
+
+window.addEventListener('keydown', (event) => {
+  if (renderer.xr.isPresenting) return;
+
+  let handled = true;
+  switch (event.key) {
+    case 'ArrowLeft':
+      desktopLook.yaw += DESKTOP_YAW_STEP_RAD;
+      break;
+    case 'ArrowRight':
+      desktopLook.yaw -= DESKTOP_YAW_STEP_RAD;
+      break;
+    case 'ArrowUp':
+      desktopLook.pitch = Math.min(DESKTOP_PITCH_LIMIT_RAD, desktopLook.pitch + DESKTOP_PITCH_STEP_RAD);
+      break;
+    case 'ArrowDown':
+      desktopLook.pitch = Math.max(-DESKTOP_PITCH_LIMIT_RAD, desktopLook.pitch - DESKTOP_PITCH_STEP_RAD);
+      break;
+    default:
+      handled = false;
+      break;
   }
 
-  window.addEventListener('keydown', (event) => {
-    if (renderer.xr.isPresenting) return;
-
-    let handled = true;
-    switch (event.key) {
-      case 'ArrowLeft':
-        desktopLook.yaw += DESKTOP_YAW_STEP_RAD;
-        break;
-      case 'ArrowRight':
-        desktopLook.yaw -= DESKTOP_YAW_STEP_RAD;
-        break;
-      case 'ArrowUp':
-        desktopLook.pitch = Math.min(DESKTOP_PITCH_LIMIT_RAD, desktopLook.pitch + DESKTOP_PITCH_STEP_RAD);
-        break;
-      case 'ArrowDown':
-        desktopLook.pitch = Math.max(-DESKTOP_PITCH_LIMIT_RAD, desktopLook.pitch - DESKTOP_PITCH_STEP_RAD);
-        break;
-      default:
-        handled = false;
-        break;
-    }
-
-    if (!handled) return;
-    event.preventDefault();
-    applyDesktopLook();
-  });
-}
+  if (!handled) return;
+  event.preventDefault();
+  applyDesktopLook();
+});
 
 renderer.setAnimationLoop((_time, xrFrame) => {
   try {
@@ -2824,9 +2293,6 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       solarSystemGroup.position.copy(camera.position);
       skyGuideGroup.position.copy(camera.position);
       if (gaiaBackground) gaiaBackground.position.copy(camera.position);
-      if (vrMenu.isVisible()) {
-        safeCall('updateMenuPanelTransformDesktop', () => vrMenu.updateTransform(camera, leftController, rightController));
-      }
     }
 
     if (renderer.xr.isPresenting) {
@@ -2840,26 +2306,11 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       skyGuideGroup.position.copy(sky.position);
       if (gaiaBackground) gaiaBackground.position.copy(sky.position);
 
-      safeCall('processMenuButtonInput', () => vrMenu.processGamepadInput({ session, leftController, rightController, xrCamera: xrCam }));
-      if (vrMenu.isVisible() && xrCam) {
-        safeCall('updateMenuPanelTransformXR', () => vrMenu.updateTransform(xrCam, leftController, rightController));
-        safeCall('updateMenuPointerHover', () => vrMenu.updatePointerHover());
-      }
-
       safeCall('updateVrCenterLabelPanelTransform', () => updateVrCenterLabelPanelTransform());
 
       if (vrSplashSprite) {
         if (nowMs > vrSplashUntilMs) {
           clearVrSplash();
-          if (pendingExtendedStarsSplash && !extendedStarsLoading && loadedMaxMag < requestedMaxMag) {
-            pendingExtendedStarsSplash = false;
-            showVrSplash('Loading star data...', Number.POSITIVE_INFINITY);
-            ensureExtendedStarsLoaded().finally(() => {
-              if (renderer.xr.isPresenting && vrSplashSprite && vrSplashUntilMs === Number.POSITIVE_INFINITY) {
-                clearVrSplash();
-              }
-            });
-          }
         } else {
           const headPos = new THREE.Vector3().setFromMatrixPosition(xrCam.matrixWorld);
           const headQuat = new THREE.Quaternion().setFromRotationMatrix(xrCam.matrixWorld);
@@ -2885,66 +2336,20 @@ renderer.setAnimationLoop((_time, xrFrame) => {
     reportRuntimeWarning('animationLoop', error);
   }
 
-  if (renderer.xr.isPresenting) {
-    renderer.render(scene, camera);
-  } else {
-    renderDesktopFrame();
-  }
+  renderer.render(scene, camera);
 });
-
-async function initializeLocation() {
-  activeLocation = await resolveLocationFromUrl();
-  observer = new Astronomy.Observer(activeLocation.lat, activeLocation.lon, 0);
-  const sourceTag = (() => {
-    if (activeLocation.source === 'city') {
-      return activeLocation.country ? `city:${activeLocation.name},${activeLocation.country}` : `city:${activeLocation.name}`;
-    }
-    if (activeLocation.source === 'latlon') return 'lat/lon';
-    if (activeLocation.source === 'fallback_city_not_found') {
-      const cc = activeLocation.requestedCountry ? `, country '${activeLocation.requestedCountry}'` : '';
-      return `city not found ('${activeLocation.requestedCity}'${cc}) -> default`;
-    }
-    if (activeLocation.source === 'fallback_city_index_error') {
-      const cc = activeLocation.requestedCountry ? `, country '${activeLocation.requestedCountry}'` : '';
-      return `city lookup error ('${activeLocation.requestedCity}'${cc}) -> default`;
-    }
-    return 'default';
-  })();
-  setStatus(
-    `${desktopModeLabel()} (${activeLocation.name} ${activeLocation.lat.toFixed(3)}N, ${activeLocation.lon.toFixed(3)}E / ${sourceTag}${getTimeOffsetLabel()} / stars: ${displayedStarCount} / DSO: ${dsoObjects.length} / maxMag: ${loadedMaxMag.toFixed(1)})`,
-  );
-  if (activeLocation.source === 'fallback_city_not_found') {
-    const cc = activeLocation.requestedCountry ? ` in country '${activeLocation.requestedCountry}'` : '';
-    locationSummaryText = `City '${activeLocation.requestedCity}'${cc} not found. Using default: ${activeLocation.name} (${activeLocation.lat.toFixed(3)}, ${activeLocation.lon.toFixed(3)})${getTimeOffsetLabel()}`;
-  } else if (activeLocation.source === 'fallback_city_index_error') {
-    const cc = activeLocation.requestedCountry ? ` in country '${activeLocation.requestedCountry}'` : '';
-    locationSummaryText = `City lookup error for '${activeLocation.requestedCity}'${cc}. Using default: ${activeLocation.name} (${activeLocation.lat.toFixed(3)}, ${activeLocation.lon.toFixed(3)})${getTimeOffsetLabel()}`;
-  } else {
-    locationSummaryText = `${activeLocation.name} (${activeLocation.lat.toFixed(3)}, ${activeLocation.lon.toFixed(3)})${getTimeOffsetLabel()}`;
-  }
-
-  updateSolarSystemMarkers();
-
-  if (shouldLoadExtraStars && !renderer.xr.isPresenting) {
-    void ensureExtendedStarsLoaded().then(() => {
-      setStatus(
-        `${desktopModeLabel()} (${activeLocation.name} ${activeLocation.lat.toFixed(3)}N, ${activeLocation.lon.toFixed(3)}E / ${sourceTag}${getTimeOffsetLabel()} / stars: ${displayedStarCount} / DSO: ${dsoObjects.length} / maxMag: ${loadedMaxMag.toFixed(1)})`,
-      );
-    });
-  }
-}
 
 async function bootstrap() {
   setStatus('Loading base star data...');
   void loadGaiaBackground();
   try {
-    await ensureBaseStarsLoaded();
+    await loadBaseStars();
     await ensureDsoLoaded();
   } catch (error) {
     setStatus(`Failed to load base star data (${error.message})`);
     return;
   }
-  await initializeLocation();
+  updateSolarSystemMarkers();
   await prepareVrButton();
   if (gaiaBackgroundFailed) {
     setStatus('Diffuse sky unavailable; continuing with star field');
