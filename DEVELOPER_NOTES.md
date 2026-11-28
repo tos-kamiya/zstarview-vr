@@ -175,6 +175,25 @@ the desktop cache scope `earth_-33.8614_+151.2107_r16.00`. Its building roofs
 use the two prepared Overture Maps building and building-part tile directories
 for the 2.5 km scan, under the same Overture Maps and ODbL terms as above.
 
+### Location thumbnails
+
+The README location tables use 240×240 JPEG thumbnails in
+`docs/images/thumb-<slug>.jpg`, shown at 120 px. Each is a headless Chrome
+capture of the built site at the current time, with `#hud` hidden by an
+injected style rule:
+
+```bash
+google-chrome --headless=new --use-gl=angle --use-angle=swiftshader \
+  --enable-unsafe-swiftshader --hide-scrollbars --window-size=1920,1080 \
+  --virtual-time-budget=20000 --screenshot=raw-<slug>.png \
+  http://localhost:<port>/zstarview-vr/<slug>/
+```
+
+The capture is cropped to the 840×840 box at (540, 120) and resized to
+240×240. Because the scene follows the current time, prefer capturing when it
+is night at the site. The current Jungfraujoch thumbnail was captured in
+daylight.
+
 ## Deployment
 
 This repository is configured to publish to GitHub Pages via GitHub Actions.

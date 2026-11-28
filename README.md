@@ -4,9 +4,11 @@ Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
 
 ## Viewing locations
 
-- [Tokyo Station, Japan (default)](https://tos-kamiya.github.io/zstarview-vr/) opens the viewpoint near Tokyo Station (35.681236° N, 139.767125° E). The URL needs no site name.
-- [Jungfraujoch, Switzerland](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) uses the desktop gallery viewpoint (46.5475788° N, 7.9789741° E), with Alpine ridges, inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon.
-- [Circular Quay, Sydney, Australia](https://tos-kamiya.github.io/zstarview-vr/sydney/) uses the desktop gallery viewpoint (33.8613593° S, 151.2107193° E), with Sydney Harbour coastlines and inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon.
+| View | Location | Description |
+| --- | --- | --- |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="View from Tokyo Station" width="120" height="120"></a> | [Tokyo Station, Japan (default)](https://tos-kamiya.github.io/zstarview-vr/) | Viewpoint near Tokyo Station (35.681236° N, 139.767125° E). The URL needs no site name. |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="View from Jungfraujoch" width="120" height="120"></a> | [Jungfraujoch, Switzerland](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | Desktop gallery viewpoint (46.5475788° N, 7.9789741° E), with Alpine ridges, inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon. |
+| <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="View from Circular Quay, Sydney" width="120" height="120"></a> | [Circular Quay, Sydney, Australia](https://tos-kamiya.github.io/zstarview-vr/sydney/) | Desktop gallery viewpoint (33.8613593° S, 151.2107193° E), with Sydney Harbour coastlines and inland water lines from OpenStreetMap, and nearby roofs from Overture Maps. The desktop camera starts facing east, 5° above the horizon. |
 
 This repository represents a milestone snapshot of an ongoing migration
 from a desktop Python/Qt application to a browser-based immersive prototype.

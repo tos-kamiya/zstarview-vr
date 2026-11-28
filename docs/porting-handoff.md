@@ -109,8 +109,10 @@ exporters require data and the registry expects filenames for all three layers.
    and Japanese labels, coordinates, elevation, desktop heading, three asset
    filenames, and `roofSource` to `PLATEAU` or `Overture` to show the
    corresponding credit.
-2. Add the direct link and a short description to the location lists at the
-   top of both READMEs. Record any new data source in the developer notes.
+2. Add a row with a thumbnail, the direct link and a short description to the
+   location tables at the top of both READMEs. Create the thumbnail as
+   described under "Location thumbnails" in the developer notes. Record any new
+   data source in the developer notes.
 3. Run `npm run build` and `git diff --check`. Check that
    `dist/<slug>/index.html` exists. Vite creates it from the registry and
    writes shared bundle URLs under `/zstarview-vr/`.
