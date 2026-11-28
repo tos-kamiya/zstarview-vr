@@ -1,7 +1,7 @@
 {
   "name": "zstarview-vr",
   "private": true,
-  "version": "0.10.20",
+  "version": "0.10.21",
   "scripts": {
     "predev": "node scripts/generate-stars-data.mjs && node scripts/generate-famous-stars-data.mjs",
     "dev": "vite --host",
@@ -12,6 +12,6 @@
   "dependencies": {
     "astronomy-engine": "^2.1.19",
     "three": "^0.183.1",
-    "vite": "^7.3.1"
+    "vite": "^7.3.8"
   }
 }
