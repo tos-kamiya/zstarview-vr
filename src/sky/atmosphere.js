@@ -10,8 +10,8 @@ const WAVELENGTHS = [650, 550, 450];
 const rayleighScatter = WAVELENGTHS.map((w) => (450 / w) ** 4);
 const aerosolScatter = WAVELENGTHS.map((w) => (550 / w) ** 0.7);
 const ozoneExtinction = [0.0025, 0.005, 0.0001875];
-const sunRadiance = [0.45, 0.625, 1.0];
-const twilightRadiance = [0.0224, 0.056, 0.196];
+const sunRadiance = [0.45, 0.75, 1.0];
+const twilightRadiance = [0.0144, 0.036, 0.126];
 
 function smoothstep(a, b, x) {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -117,7 +117,7 @@ export function atmosphereColor(altitudeDeg, azimuthDeg, sunAltDeg, sunAzDeg, qu
   const luminance = display[0] * 0.2126 + display[1] * 0.7152 + display[2] * 0.0722;
   const ambientScale = 1 + smoothstep(-18, -9, sunAltDeg);
   for (let k = 0; k < 3; k += 1) {
-    const ambient = [0.5, 1.0, 2.5][k] / 255 * ambientScale;
+    const ambient = [0.6, 1.1, 1.8][k] / 255 * ambientScale;
     rgb[k] = Math.min(1, display[k] + 0.18 * (luminance - display[k]) + ambient);
   }
   return rgb;
