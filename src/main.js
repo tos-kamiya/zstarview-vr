@@ -17,15 +17,16 @@ import {
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
-import { defaultLocation, locationRoutes } from './locations.js';
+import { defaultLocation, locationRoutes, vmag7TrialRoute } from './locations.js';
 
 const locationPath = window.location.pathname
   .slice(import.meta.env.BASE_URL.length).replace(/\/$/, '');
 const activeLocation = Object.hasOwn(locationRoutes, locationPath)
   ? locationRoutes[locationPath]
   : defaultLocation;
+const DEFAULT_MAX_MAG = locationPath === vmag7TrialRoute ? 7.0 : 6.0;
 document.getElementById('viewing-location').textContent =
-  `Current sky over ${activeLocation.name} · Stars to magnitude 6`;
+  `Current sky over ${activeLocation.name} · Stars to magnitude ${DEFAULT_MAX_MAG}`;
 document.getElementById('osm-credit').hidden = !activeLocation.water;
 document.getElementById('plateau-credit').hidden = activeLocation.roofSource !== 'PLATEAU';
 document.getElementById('overture-credit').hidden = activeLocation.roofSource !== 'Overture';
@@ -51,7 +52,7 @@ const DESKTOP_PITCH_STEP_RAD = THREE.MathUtils.degToRad(2.0);
 const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
-const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin?v=${APP_VERSION}`;
+const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/${DEFAULT_MAX_MAG === 7.0 ? 'stars-data-vmag7.bin' : 'stars-data-base.bin'}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/${activeLocation.terrain}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_COLOR = 0xd8b88c;
 // Water and roof layers are optional; a site without that data sets them to null.
@@ -60,7 +61,6 @@ const WATER_LINES_URL = siteDataUrl(activeLocation.water);
 const BUILDING_ROOFS_URL = siteDataUrl(activeLocation.roofs);
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
 const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
-const DEFAULT_MAX_MAG = 6.0;
 const DSO_SHAPE_MIN_MAJOR_ARCMIN = 15.0;
 const DSO_HOVER_SIZE_GAIN = 3.0;
 const DSO_HIT_MIN_ANGLE_DEG = 0.9;

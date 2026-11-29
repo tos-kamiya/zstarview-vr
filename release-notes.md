@@ -3,6 +3,10 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.30 - 2026-11-29
+
+- Add a Tokyo Station view for testing stars through magnitude 7.0.
+
 ## 0.10.29 - 2026-11-29
 
 - Update the star catalog to match zstarview's Hipparcos new reduction data,

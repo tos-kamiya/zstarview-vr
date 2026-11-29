@@ -1,3 +1,5 @@
+export const vmag7TrialRoute = 'tokyo-vmag7';
+
 export const defaultLocation = {
   name: 'Tokyo Station',
   lat: 35.681236,
