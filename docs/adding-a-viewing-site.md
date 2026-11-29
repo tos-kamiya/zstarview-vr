@@ -108,7 +108,7 @@ sky with stars through Vmag 6.0.
 | Layer | File in `public/data/` | Source | Required |
 | --- | --- | --- | --- |
 | Terrain ridges | `terrain-ridge-<slug>.json` | Copernicus DEM GLO-90 | Yes |
-| Water lines | `water-lines-<slug>.json` | OpenStreetMap water areas and the zstarview coastline data | No |
+| Water lines | `water-lines-<slug>.json` | OpenStreetMap inland water areas and OSM Water Polygons coastlines and sea mask; Copernicus DEM for elevations | No |
 | Building roofs | `building-roofs-<slug>.json` | Overture Maps Buildings, or Project PLATEAU in Japan | No |
 
 A site also needs an entry in `src/locations.js`, a row in both READMEs and a

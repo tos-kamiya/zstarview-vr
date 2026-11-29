@@ -63,9 +63,9 @@ Look below the horizon to see the far side of Earth. Daylit land and oceans are 
 
 Thin lines near the horizon show the terrain ridges of each distance band around the observer, each at the depth of its band. The bundled 360° profiles are derived from Copernicus DEM GLO-90.
 
-Blue lines show local coastlines and inland water boundaries, with arcs across the sea surface. The water lines use the same 3D distance scale as the ridges. Water data is © OpenStreetMap contributors and is available under the [ODbL](https://www.openstreetmap.org/copyright).
+Blue lines show local coastlines and inland water boundaries, with arcs across sea and inland water surfaces. The water lines use the same 3D distance scale as the ridges. The source data includes OpenStreetMap inland water polygons and [OSM Water Polygons](https://osmdata.openstreetmap.de/data/water-polygons.html) for coastlines and the sea mask; it is © OpenStreetMap contributors and available under the [ODbL](https://www.openstreetmap.org/copyright). Water elevations are estimated using Copernicus DEM GLO-90.
 
-Pale roof polygons show nearby buildings around the Tokyo observer. The roof geometry is derived from [Project PLATEAU](https://www.mlit.go.jp/plateau/) data and uses the same 3D distance scale as the terrain.
+Pale roof polygons show nearby buildings at locations where building data is available. Depending on the location, the geometry is derived from [Project PLATEAU](https://www.mlit.go.jp/plateau/) or [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/), and uses the same 3D distance scale as the terrain. Overture's building data includes © OpenStreetMap contributors and is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/); see [Overture's attribution and licensing](https://docs.overturemaps.org/attribution/) for its data sources.
 
 ## Feature: Asterism Overlay (Imported from zstarview)
 
@@ -92,7 +92,7 @@ This project is licensed under the MIT License.
 
 Data source licenses (inherited from zstarview dataset sources):
 
-- Earth guide land and coastlines use public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/about/terms-of-use/). For the VIIRS city lights credit, conversion and license, see the [Earth guide assets](./DEVELOPER_NOTES.md#earth-guide-assets).
+- Earth guide land and coastlines use public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/about/terms-of-use/). Night lights use processed 2025 VIIRS data produced by the [Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines](https://eogdata.mines.edu/products/vnl/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Earth guide assets](./DEVELOPER_NOTES.md#earth-guide-assets) for the processing details.
 
 - Star catalog (source for generated star data): Hipparcos and Tycho Catalogues (ESA 1997), plus Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
   Source (Hipparcos/Tycho): https://cdsarc.cds.unistra.fr/ftp/I/239/  

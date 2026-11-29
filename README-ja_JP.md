@@ -66,9 +66,9 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 地平線付近の細い線は、観測地点から見た距離帯ごとの稜線です。各稜線はその距離帯の奥行きに配置します。Copernicus DEM GLO-90 から計算した全周のデータを同梱しています。
 
-水色の線は、海岸線、川などの内陸水域の輪郭、海面の円弧です。稜線と同じ距離スケールで 3D 配置します。水域データは © OpenStreetMap contributors、ライセンスは [ODbL](https://www.openstreetmap.org/copyright) です。
+水色の線は、海岸線、川などの内陸水域の輪郭、海面や内陸水面の円弧です。稜線と同じ距離スケールで 3D 配置します。元データには OpenStreetMap の内陸水域ポリゴンと、海岸線・海域マスクに使用する [OSM Water Polygons](https://osmdata.openstreetmap.de/data/water-polygons.html) が含まれます。これらは © OpenStreetMap contributors、ライセンスは [ODbL](https://www.openstreetmap.org/copyright) です。水面の高さの推定には Copernicus DEM GLO-90 を使用しています。
 
-東京の観測地点周辺の建物は、淡い屋根ポリゴンで描きます。[Project PLATEAU](https://www.mlit.go.jp/plateau/) のデータを加工し、地形と同じ距離スケールで 3D 配置しています。
+建物データのある地点では、周辺の建物を淡い屋根ポリゴンで描きます。地点に応じて [Project PLATEAU](https://www.mlit.go.jp/plateau/) または [Overture Maps Buildings](https://docs.overturemaps.org/guides/buildings/) のデータを加工し、地形と同じ距離スケールで 3D 配置しています。Overture の建物データには © OpenStreetMap contributors のデータが含まれ、[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) で提供されています。データの出典については [Overture のクレジットとライセンス](https://docs.overturemaps.org/attribution/)を参照してください。
 
 ## 新機能: 星座（アステリズム）オーバーレイ（zstarview から移植）
 
@@ -89,7 +89,7 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 ## ライセンス
 
-地球ガイドの陸地と海岸線にはパブリックドメインの Natural Earth データを使用しています。VIIRS 夜間光データの出典、加工内容、ライセンスは[開発者向け資料](./DEVELOPER_NOTES.md#earth-guide-assets)に記載しています。
+地球ガイドの陸地と海岸線にはパブリックドメインの Natural Earth データを使用しています。夜間光には、[Colorado School of Mines の Payne Institute for Public Policy、Earth Observation Group](https://eogdata.mines.edu/products/vnl/) が作成した 2025 年の VIIRS データを加工して使用しています。ライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。加工内容は[開発者向け資料](./DEVELOPER_NOTES.md#earth-guide-assets)に記載しています。
 
 このプロジェクトは MIT License で提供されています。
 
