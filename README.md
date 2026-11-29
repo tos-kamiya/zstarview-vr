@@ -4,25 +4,38 @@ Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
 
 ## Viewing locations
 
-| View | Location | Coordinates |
-| --- | --- | --- |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="View from Tokyo Station" width="120" height="120"></a> | [Tokyo Station, Japan (default)](https://tos-kamiya.github.io/zstarview-vr/) | 35.681236° N, 139.767125° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/matsue/"><img src="docs/images/thumb-matsue.jpg" alt="View from Matsue Station" width="120" height="120"></a> | [Matsue Station, Japan](https://tos-kamiya.github.io/zstarview-vr/matsue/) | 35.4641778° N, 133.0628539° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="View from Circular Quay, Sydney" width="120" height="120"></a> | [Circular Quay, Sydney, Australia](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 33.8613593° S, 151.2107193° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/"><img src="docs/images/thumb-tokyotower.jpg" alt="View near Tokyo Tower" width="120" height="120"></a> | [Near Tokyo Tower, Japan](https://tos-kamiya.github.io/zstarview-vr/tokyotower/) | 35.65691967° N, 139.74599241° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="View toward Mt. Fuji from Lake Yamanaka" width="120" height="120"></a> | [Lake Yamanaka (Mt. Fuji view), Japan](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 35.41968° N, 138.90013° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/izumo/"><img src="docs/images/thumb-izumo.jpg" alt="View from Izumotaisha-mae Station" width="120" height="120"></a> | [Izumotaisha-mae Station, Japan](https://tos-kamiya.github.io/zstarview-vr/izumo/) | 35.393227° N, 132.687136° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="View from the Taipei 101 observatory" width="120" height="120"></a> | [Taipei 101 Observatory, Taiwan](https://tos-kamiya.github.io/zstarview-vr/taipei101/) | 25.033964° N, 121.564468° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/"><img src="docs/images/thumb-marinabay.jpg" alt="Marina Bay, Singapore" width="120" height="120"></a> | [Marina Bay, Singapore](https://tos-kamiya.github.io/zstarview-vr/marinabay/) | 1.28815° N, 103.85905° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/"><img src="docs/images/thumb-burjkhalifa.jpg" alt="Near Burj Khalifa, Dubai, United Arab Emirates" width="120" height="120"></a> | [Near Burj Khalifa, Dubai, United Arab Emirates](https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/) | 25.1957° N, 55.27518° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="View from Manarola" width="120" height="120"></a> | [Manarola, Italy](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 44.10761° N, 9.72548° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="View from Jungfraujoch" width="120" height="120"></a> | [Jungfraujoch, Switzerland](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 46.5475788° N, 7.9789741° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="View from the Sagrada Família" width="120" height="120"></a> | [Sagrada Família, Barcelona, Spain](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 41.40410° N, 2.17384° E |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/westminster/"><img src="docs/images/thumb-westminster.jpg" alt="Westminster Bridge, London, United Kingdom" width="120" height="120"></a> | [Westminster Bridge, London, United Kingdom](https://tos-kamiya.github.io/zstarview-vr/westminster/) | 51.5008257° N, 0.1209896° W |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="View from Salar de Uyuni" width="120" height="120"></a> | [Salar de Uyuni, Bolivia](https://tos-kamiya.github.io/zstarview-vr/uyuni/) | 20.2042644° S, 67.5149954° W |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="View from Atlanta" width="120" height="120"></a> | [Atlanta, Georgia, United States](https://tos-kamiya.github.io/zstarview-vr/atlanta/) | 33.660109° N, 84.4102046° W |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/bliss/"><img src="docs/images/thumb-bliss.jpg" alt="View from Bliss Hill" width="120" height="120"></a> | [Bliss Hill, California, United States](https://tos-kamiya.github.io/zstarview-vr/bliss/) | 38.24858° N, 122.41077° W |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/"><img src="docs/images/thumb-maunakea.jpg" alt="Maunakea, Hawaii, United States" width="120" height="120"></a> | [Maunakea, Hawaii, United States](https://tos-kamiya.github.io/zstarview-vr/maunakea/) | 19.8207° N, 155.4681° W |
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="View from Circular Quay, Sydney" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/sydney/">Circular Quay, Sydney, Australia</a><br>33.8613593° S, 151.2107193° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="View from Tokyo Station" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/">Tokyo Station, Japan (default)</a><br>35.681236° N, 139.767125° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/"><img src="docs/images/thumb-tokyotower.jpg" alt="View near Tokyo Tower" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/">Near Tokyo Tower, Japan</a><br>35.65691967° N, 139.74599241° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="View toward Mt. Fuji from Lake Yamanaka" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/">Lake Yamanaka (Mt. Fuji view), Japan</a><br>35.41968° N, 138.90013° E</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/matsue/"><img src="docs/images/thumb-matsue.jpg" alt="View from Matsue Station" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/matsue/">Matsue Station, Japan</a><br>35.4641778° N, 133.0628539° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/izumo/"><img src="docs/images/thumb-izumo.jpg" alt="View from Izumotaisha-mae Station" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/izumo/">Izumotaisha-mae Station, Japan</a><br>35.393227° N, 132.687136° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="View from the Taipei 101 observatory" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/">Taipei 101 Observatory, Taiwan</a><br>25.033964° N, 121.564468° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/"><img src="docs/images/thumb-marinabay.jpg" alt="Marina Bay, Singapore" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/">Marina Bay, Singapore</a><br>1.28815° N, 103.85905° E</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/"><img src="docs/images/thumb-burjkhalifa.jpg" alt="Near Burj Khalifa, Dubai, United Arab Emirates" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/">Near Burj Khalifa, Dubai, United Arab Emirates</a><br>25.1957° N, 55.27518° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="View from Manarola" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/manarola/">Manarola, Italy</a><br>44.10761° N, 9.72548° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="View from Jungfraujoch" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/">Jungfraujoch, Switzerland</a><br>46.5475788° N, 7.9789741° E</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="View from the Sagrada Família" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/">Sagrada Família, Barcelona, Spain</a><br>41.40410° N, 2.17384° E</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/westminster/"><img src="docs/images/thumb-westminster.jpg" alt="Westminster Bridge, London, United Kingdom" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/westminster/">Westminster Bridge, London, United Kingdom</a><br>51.5008257° N, 0.1209896° W</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="View from Salar de Uyuni" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/">Salar de Uyuni, Bolivia</a><br>20.2042644° S, 67.5149954° W</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="View from Atlanta" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/">Atlanta, Georgia, United States</a><br>33.660109° N, 84.4102046° W</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/bliss/"><img src="docs/images/thumb-bliss.jpg" alt="View from Bliss Hill" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/bliss/">Bliss Hill, California, United States</a><br>38.24858° N, 122.41077° W</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/"><img src="docs/images/thumb-maunakea.jpg" alt="Maunakea, Hawaii, United States" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/">Maunakea, Hawaii, United States</a><br>19.8207° N, 155.4681° W</sub></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
 
 This repository represents a milestone snapshot of an ongoing migration
 from a desktop Python/Qt application to a browser-based immersive prototype.

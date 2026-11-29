@@ -5,25 +5,38 @@ WebXR へ移植する実験的プロトタイプです。
 
 ## 観測地点
 
-| 眺め | 観測地点 | 緯度・経度 |
-| --- | --- | --- |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="120" height="120"></a> | [東京駅付近（日本、既定）](https://tos-kamiya.github.io/zstarview-vr/) | 北緯 35.681236°、東経 139.767125° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/matsue/"><img src="docs/images/thumb-matsue.jpg" alt="松江駅からの眺め" width="120" height="120"></a> | [松江駅（日本）](https://tos-kamiya.github.io/zstarview-vr/matsue/) | 北緯 35.4641778°、東経 133.0628539° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="120" height="120"></a> | [シドニー・サーキュラーキー（オーストラリア）](https://tos-kamiya.github.io/zstarview-vr/sydney/) | 南緯 33.8613593°、東経 151.2107193° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/"><img src="docs/images/thumb-tokyotower.jpg" alt="東京タワー付近からの眺め" width="120" height="120"></a> | [東京タワー付近（日本）](https://tos-kamiya.github.io/zstarview-vr/tokyotower/) | 北緯 35.65691967°、東経 139.74599241° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="120" height="120"></a> | [山中湖（富士山を望む、日本）](https://tos-kamiya.github.io/zstarview-vr/mtfuji/) | 北緯 35.41968°、東経 138.90013° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/izumo/"><img src="docs/images/thumb-izumo.jpg" alt="出雲大社前駅からの眺め" width="120" height="120"></a> | [出雲大社前駅（日本）](https://tos-kamiya.github.io/zstarview-vr/izumo/) | 北緯 35.393227°、東経 132.687136° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="台北101展望台からの眺め" width="120" height="120"></a> | [台北101展望台（台湾）](https://tos-kamiya.github.io/zstarview-vr/taipei101/) | 北緯 25.033964°、東経 121.564468° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/"><img src="docs/images/thumb-marinabay.jpg" alt="マリーナベイ（シンガポール）" width="120" height="120"></a> | [マリーナベイ（シンガポール）](https://tos-kamiya.github.io/zstarview-vr/marinabay/) | 北緯 1.28815°、東経 103.85905° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/"><img src="docs/images/thumb-burjkhalifa.jpg" alt="ブルジュ・ハリファ付近（アラブ首長国連邦、ドバイ）" width="120" height="120"></a> | [ブルジュ・ハリファ付近（アラブ首長国連邦、ドバイ）](https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/) | 北緯 25.1957°、東経 55.27518° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="マナローラからの眺め" width="120" height="120"></a> | [マナローラ（イタリア）](https://tos-kamiya.github.io/zstarview-vr/manarola/) | 北緯 44.10761°、東経 9.72548° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="120" height="120"></a> | [ユングフラウヨッホ（スイス）](https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/) | 北緯 46.5475788°、東経 7.9789741° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="サグラダ・ファミリアからの眺め" width="120" height="120"></a> | [サグラダ・ファミリア（スペイン、バルセロナ）](https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/) | 北緯 41.40410°、東経 2.17384° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/westminster/"><img src="docs/images/thumb-westminster.jpg" alt="ウェストミンスター橋（イギリス、ロンドン）" width="120" height="120"></a> | [ウェストミンスター橋（イギリス、ロンドン）](https://tos-kamiya.github.io/zstarview-vr/westminster/) | 北緯 51.5008257°、西経 0.1209896° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="ウユニ塩湖からの眺め" width="120" height="120"></a> | [ウユニ塩湖（ボリビア）](https://tos-kamiya.github.io/zstarview-vr/uyuni/) | 南緯 20.2042644°、西経 67.5149954° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="アトランタからの眺め" width="120" height="120"></a> | [アトランタ（アメリカ、ジョージア州）](https://tos-kamiya.github.io/zstarview-vr/atlanta/) | 北緯 33.660109°、西経 84.4102046° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/bliss/"><img src="docs/images/thumb-bliss.jpg" alt="ブリスの丘からの眺め" width="120" height="120"></a> | [ブリスの丘（アメリカ、カリフォルニア州）](https://tos-kamiya.github.io/zstarview-vr/bliss/) | 北緯 38.24858°、西経 122.41077° |
-| <a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/"><img src="docs/images/thumb-maunakea.jpg" alt="マウナケア（アメリカ、ハワイ州）" width="120" height="120"></a> | [マウナケア（アメリカ、ハワイ州）](https://tos-kamiya.github.io/zstarview-vr/maunakea/) | 北緯 19.8207°、西経 155.4681° |
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/sydney/"><img src="docs/images/thumb-sydney.jpg" alt="シドニー・サーキュラーキーからの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/sydney/">シドニー・サーキュラーキー（オーストラリア）</a><br>南緯 33.8613593°、東経 151.2107193°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/"><img src="docs/images/thumb-tokyo.jpg" alt="東京駅付近からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/">東京駅付近（日本、既定）</a><br>北緯 35.681236°、東経 139.767125°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/"><img src="docs/images/thumb-tokyotower.jpg" alt="東京タワー付近からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/tokyotower/">東京タワー付近（日本）</a><br>北緯 35.65691967°、東経 139.74599241°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/"><img src="docs/images/thumb-mtfuji.jpg" alt="山中湖から富士山方面の眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/mtfuji/">山中湖（富士山を望む、日本）</a><br>北緯 35.41968°、東経 138.90013°</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/matsue/"><img src="docs/images/thumb-matsue.jpg" alt="松江駅からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/matsue/">松江駅（日本）</a><br>北緯 35.4641778°、東経 133.0628539°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/izumo/"><img src="docs/images/thumb-izumo.jpg" alt="出雲大社前駅からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/izumo/">出雲大社前駅（日本）</a><br>北緯 35.393227°、東経 132.687136°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/"><img src="docs/images/thumb-taipei101.jpg" alt="台北101展望台からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/taipei101/">台北101展望台（台湾）</a><br>北緯 25.033964°、東経 121.564468°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/"><img src="docs/images/thumb-marinabay.jpg" alt="マリーナベイ（シンガポール）" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/marinabay/">マリーナベイ（シンガポール）</a><br>北緯 1.28815°、東経 103.85905°</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/"><img src="docs/images/thumb-burjkhalifa.jpg" alt="ブルジュ・ハリファ付近（アラブ首長国連邦、ドバイ）" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/burjkhalifa/">ブルジュ・ハリファ付近（アラブ首長国連邦、ドバイ）</a><br>北緯 25.1957°、東経 55.27518°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/manarola/"><img src="docs/images/thumb-manarola.jpg" alt="マナローラからの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/manarola/">マナローラ（イタリア）</a><br>北緯 44.10761°、東経 9.72548°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/"><img src="docs/images/thumb-jungfraujoch.jpg" alt="ユングフラウヨッホからの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/jungfraujoch/">ユングフラウヨッホ（スイス）</a><br>北緯 46.5475788°、東経 7.9789741°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/"><img src="docs/images/thumb-sagradafamilia.jpg" alt="サグラダ・ファミリアからの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/sagradafamilia/">サグラダ・ファミリア（スペイン、バルセロナ）</a><br>北緯 41.40410°、東経 2.17384°</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/westminster/"><img src="docs/images/thumb-westminster.jpg" alt="ウェストミンスター橋（イギリス、ロンドン）" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/westminster/">ウェストミンスター橋（イギリス、ロンドン）</a><br>北緯 51.5008257°、西経 0.1209896°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/"><img src="docs/images/thumb-uyuni.jpg" alt="ウユニ塩湖からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/uyuni/">ウユニ塩湖（ボリビア）</a><br>南緯 20.2042644°、西経 67.5149954°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/"><img src="docs/images/thumb-atlanta.jpg" alt="アトランタからの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/atlanta/">アトランタ（アメリカ、ジョージア州）</a><br>北緯 33.660109°、西経 84.4102046°</sub></td>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/bliss/"><img src="docs/images/thumb-bliss.jpg" alt="ブリスの丘からの眺め" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/bliss/">ブリスの丘（アメリカ、カリフォルニア州）</a><br>北緯 38.24858°、西経 122.41077°</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/"><img src="docs/images/thumb-maunakea.jpg" alt="マウナケア（アメリカ、ハワイ州）" width="100%"></a><br><sub><a href="https://tos-kamiya.github.io/zstarview-vr/maunakea/">マウナケア（アメリカ、ハワイ州）</a><br>北緯 19.8207°、西経 155.4681°</sub></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
 
 本リポジトリは、デスクトップ版（Python/Qt）から
 ブラウザベースの没入型プロトタイプへの移行を進める
