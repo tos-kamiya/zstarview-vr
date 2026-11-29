@@ -91,11 +91,15 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 地球ガイドの陸地と海岸線にはパブリックドメインの Natural Earth データを使用しています。夜間光には、[Colorado School of Mines の Payne Institute for Public Policy、Earth Observation Group](https://eogdata.mines.edu/products/vnl/) が作成した 2025 年の VIIRS データを加工して使用しています。ライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。加工内容は[開発者向け資料](./DEVELOPER_NOTES.md#earth-guide-assets)に記載しています。
 
-このプロジェクトは MIT License で提供されています。
+このプロジェクトのコードは MIT License で提供されています。
 
 - [LICENSE](./LICENSE)
 
-データソースのライセンス（zstarview データセット由来）:
+データソースとライセンス:
+
+- 水域・海岸線：© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。[OSM Water Polygons](https://osmdata.openstreetmap.de/data/water-polygons.html) を含み、[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) で提供されています。
+- 建物：地点に応じて、Open Database License の [Overture Maps Buildings](https://docs.overturemaps.org/attribution/)（© OpenStreetMap contributors のデータを含む）、または加工した [Project PLATEAU](https://www.mlit.go.jp/plateau/site-policy/) の 3D 都市モデルを使用しています。
+- 地形：加工した [Copernicus DEM GLO-90](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) データを使用しています。
 
 - 恒星カタログ（生成元データ）: Hipparcos and Tycho Catalogues (ESA 1997) および Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
   Source（Hipparcos/Tycho）: https://cdsarc.cds.unistra.fr/ftp/I/239/  

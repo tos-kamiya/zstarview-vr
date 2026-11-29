@@ -86,11 +86,15 @@ Open the same URL and use the arrow keys to look around. Left and right change a
 
 ## License
 
-This project is licensed under the MIT License.
+This project's code is licensed under the MIT License.
 
 - [LICENSE](./LICENSE)
 
-Data source licenses (inherited from zstarview dataset sources):
+Data source licenses:
+
+- Water and coastlines: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), including [OSM Water Polygons](https://osmdata.openstreetmap.de/data/water-polygons.html), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+- Buildings: [Overture Maps Buildings](https://docs.overturemaps.org/attribution/) (including © OpenStreetMap contributors) under the Open Database License, or processed [Project PLATEAU](https://www.mlit.go.jp/plateau/site-policy/) 3D city models, depending on the site.
+- Terrain: modified [Copernicus DEM GLO-90](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) data.
 
 - Earth guide land and coastlines use public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/about/terms-of-use/). Night lights use processed 2025 VIIRS data produced by the [Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines](https://eogdata.mines.edu/products/vnl/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Earth guide assets](./DEVELOPER_NOTES.md#earth-guide-assets) for the processing details.
 
