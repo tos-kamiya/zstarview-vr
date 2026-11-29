@@ -6,6 +6,9 @@ const inputPath = resolve(ROOT, 'data/stars.csv');
 const outputBaseBinPath = resolve(ROOT, 'public/data/stars-data-base.bin');
 
 const BASE_MAX_VMAG = 6.0;
+// zstarview places HIP50336 in its >6.0 bucket before rounding it to 6.000.
+// Keep its 6.0-limited selection aligned with the desktop catalog.
+const BASE_EXCLUDED_SOURCE_IDS = new Set(['HIP50336']);
 // Preserve the sprite size and opacity bins of the original catalog.
 const LAYER_SCALE_MAX_VMAG = 10.0;
 const LAYER_COUNT = 10;
@@ -98,6 +101,7 @@ for (let i = 1; i < lines.length; i += 1) {
 
   if (!Number.isFinite(ra) || !Number.isFinite(dec) || !Number.isFinite(vmag)) continue;
   if (vmag > BASE_MAX_VMAG) continue;
+  if (BASE_EXCLUDED_SOURCE_IDS.has(cols[8])) continue;
 
   const [x, y, z] = toCartesian(ra, dec);
   const [r255, g255, b255] = bvToRgb(bv);

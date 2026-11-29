@@ -381,6 +381,9 @@ Notes:
 
 When changing the star catalog or generators, regenerate and commit the
 affected star binary and named-star data with the source changes.
+`data/stars.csv` combines the magnitude-split `stars_*.csv` catalog files from
+zstarview, including the Hipparcos new reduction data. The renderer still filters
+the generated star field to Vmag 6.0.
 
 ## Recent Updates
 

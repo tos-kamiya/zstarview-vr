@@ -51,7 +51,7 @@ const DESKTOP_PITCH_STEP_RAD = THREE.MathUtils.degToRad(2.0);
 const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
-const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin`;
+const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/${activeLocation.terrain}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_COLOR = 0xd8b88c;
 // Water and roof layers are optional; a site without that data sets them to null.

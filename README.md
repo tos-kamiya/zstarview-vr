@@ -111,8 +111,8 @@ Data source licenses:
 
 - Earth guide land and coastlines use public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/about/terms-of-use/). Night lights use processed 2025 VIIRS data produced by the [Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines](https://eogdata.mines.edu/products/vnl/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Earth guide assets](./DEVELOPER_NOTES.md#earth-guide-assets) for the processing details.
 
-- Star catalog (source for generated star data): Hipparcos and Tycho Catalogues (ESA 1997), plus Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
-  Source (Hipparcos/Tycho): https://cdsarc.cds.unistra.fr/ftp/I/239/  
+- Star catalog (source for generated star data): Hipparcos new reduction (van Leeuwen 2007) and Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg
+  Source (Hipparcos new reduction): https://cdsarc.cds.unistra.fr/ftp/I/311/
   Source (Tycho-2): https://cdsarc.cds.unistra.fr/ftp/I/259/  
   License note in zstarview: ODbL or CC BY-NC 3.0 IGO (non-commercial)
 - Deep-sky objects (`public/data/dso.csv`): OpenNGC via PyOngc  

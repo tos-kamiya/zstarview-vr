@@ -114,8 +114,8 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 - 建物：地点に応じて、Open Database License の [Overture Maps Buildings](https://docs.overturemaps.org/attribution/)（© OpenStreetMap contributors のデータを含む）、または加工した [Project PLATEAU](https://www.mlit.go.jp/plateau/site-policy/) の 3D 都市モデルを使用しています。
 - 地形：加工した [Copernicus DEM GLO-90](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) データを使用しています。
 
-- 恒星カタログ（生成元データ）: Hipparcos and Tycho Catalogues (ESA 1997) および Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg  
-  Source（Hipparcos/Tycho）: https://cdsarc.cds.unistra.fr/ftp/I/239/  
+- 恒星カタログ（生成元データ）: Hipparcos new reduction (van Leeuwen 2007) および Tycho-2 Catalogue (Hog et al. 2000), via CDS Strasbourg
+  Source（Hipparcos new reduction）: https://cdsarc.cds.unistra.fr/ftp/I/311/
   Source（Tycho-2）: https://cdsarc.cds.unistra.fr/ftp/I/259/  
   zstarview 側のライセンス注記: ODbL または CC BY-NC 3.0 IGO（非商用）
 - 深宇宙天体データ（`public/data/dso.csv`）: OpenNGC（PyOngc 経由）  

@@ -3,6 +3,11 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.29 - 2026-11-29
+
+- Update the star catalog to match zstarview's Hipparcos new reduction data,
+  while retaining the 6.0 magnitude display limit.
+
 ## 0.10.28 - 2026-11-29
 
 - Show distant sea-surface arcs in the Maunakea view.
