@@ -48,10 +48,12 @@ If any mandatory base asset fails to load, the application reports the failure i
 
 The root path opens the default observer near Tokyo Station. The lower-case
 `/matsue/`, `/jungfraujoch/`, `/sydney/`, `/mtfuji/`, `/sagradafamilia/`,
-`/taipei101/`, `/manarola/`, `/atlanta/` and `/uyuni/` paths under the
+`/taipei101/`, `/manarola/`, `/atlanta/`, `/uyuni/`, `/tokyotower/`,
+`/izumo/` and `/bliss/` paths under the
 application base open the Matsue Station, Jungfraujoch, Circular Quay, Sydney,
 Lake Yamanaka (Mt. Fuji view), Sagrada Família, Barcelona, Taipei 101
-Observatory, Manarola, Atlanta, Georgia and Salar de Uyuni viewpoints. Every
+Observatory, Manarola, Atlanta, Georgia, Salar de Uyuni, near Tokyo Tower,
+Izumotaisha-mae Station and Bliss Hill viewpoints. Every
 site uses the current time and its own bundled terrain data. Water and roof
 data are bundled where the scans find any; the Salar de Uyuni site has neither
 and shows no water lines, roofs, or their credits. Ground-level sites observe

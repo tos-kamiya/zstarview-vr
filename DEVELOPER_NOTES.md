@@ -171,6 +171,19 @@ can serve direct links and reloads.
 Tokyo Station's elevation is the bilinear Copernicus DEM ground at the point
 (11.06 m) plus the 3 m eye height.
 
+Izumotaisha-mae Station uses the position, ground elevation (5.57 m) and
+heading embedded in `../zstarview/docs/images/screenshot-izumo.png`. Its ridge
+uses the 1,000 m cutoff, and water uses scope `earth_+35.3932_+132.6871_r16.00`
+and coastlines. The Overture 2.5 km scan contains three roof polygons; PLATEAU
+catalogue coverage for Izumo was unavailable. The 3 m eye height differs from
+the desktop capture's 1.7 m.
+
+Bliss Hill uses the coordinates and heading in
+`../zstarview/docs/images/screenshot-bliss.png`, with bilinear DEM ground
+25.58 m plus the 3 m eye height. Its ridge uses the 1,000 m cutoff, inland
+water uses `earth_+38.2486_-122.4108_r32.00`, and roofs use the Overture
+building and building-part caches for the 2.5 km scan.
+
 Jungfraujoch uses the position, height and desktop heading embedded in
 `../zstarview/docs/images/screenshot-jungfraujoch-nc.png`. Its ridge scan
 starts at 60 m to include the nearby mountain slopes. Its inland-water lines
