@@ -4,12 +4,8 @@ import { resolve } from 'node:path';
 const ROOT = process.cwd();
 const inputPath = resolve(ROOT, 'data/stars.csv');
 const outputBaseBinPath = resolve(ROOT, 'public/data/stars-data-base.bin');
-const outputTrialBinPath = resolve(ROOT, 'public/data/stars-data-vmag7.bin');
 
-const BASE_MAX_VMAG = 6.0;
-// zstarview places HIP50336 in its >6.0 bucket before rounding it to 6.000.
-// Keep its 6.0-limited selection aligned with the desktop catalog.
-const BASE_EXCLUDED_SOURCE_IDS = new Set(['HIP50336']);
+const BASE_MAX_VMAG = 7.0;
 // Preserve the sprite size and opacity bins of the original catalog.
 const LAYER_SCALE_MAX_VMAG = 10.0;
 const LAYER_COUNT = 10;
@@ -87,9 +83,7 @@ function createEmptyLayers() {
 
 const lines = readFileSync(inputPath, 'utf-8').split(/\r?\n/);
 const baseLayers = createEmptyLayers();
-const trialLayers = createEmptyLayers();
 let usedBase = 0;
-let usedTrial = 0;
 
 for (let i = 1; i < lines.length; i += 1) {
   const line = lines[i];
@@ -103,7 +97,7 @@ for (let i = 1; i < lines.length; i += 1) {
   const bv = Number.parseFloat(cols[6]);
 
   if (!Number.isFinite(ra) || !Number.isFinite(dec) || !Number.isFinite(vmag)) continue;
-  if (vmag > 7.0) continue;
+  if (vmag > BASE_MAX_VMAG) continue;
 
   const [x, y, z] = toCartesian(ra, dec);
   const [r255, g255, b255] = bvToRgb(bv);
@@ -111,16 +105,10 @@ for (let i = 1; i < lines.length; i += 1) {
   const color = [(r255 / 255) * brightness, (g255 / 255) * brightness, (b255 / 255) * brightness];
   const layerIndex = layerIndexForVmag(vmag);
 
-  const trialLayer = trialLayers[layerIndex];
-  trialLayer.positions.push(x, y, z);
-  trialLayer.colors.push(...color);
-  usedTrial += 1;
-  if (vmag <= BASE_MAX_VMAG && !BASE_EXCLUDED_SOURCE_IDS.has(cols[8])) {
-    const layer = baseLayers[layerIndex];
-    layer.positions.push(x, y, z);
-    layer.colors.push(...color);
-    usedBase += 1;
-  }
+  const layer = baseLayers[layerIndex];
+  layer.positions.push(x, y, z);
+  layer.colors.push(...color);
+  usedBase += 1;
 }
 
 function packLayersToBinary(layers) {
@@ -168,5 +156,3 @@ function packLayersToBinary(layers) {
 
 writeFileSync(outputBaseBinPath, packLayersToBinary(baseLayers));
 console.log(`Generated ${outputBaseBinPath} with ${usedBase} stars.`);
-writeFileSync(outputTrialBinPath, packLayersToBinary(trialLayers));
-console.log(`Generated ${outputTrialBinPath} with ${usedTrial} stars.`);

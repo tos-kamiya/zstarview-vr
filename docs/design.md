@@ -86,7 +86,7 @@ Responsibilities:
 - parse RA, declination, magnitude, and color data
 - transform equatorial coordinates into Cartesian vectors
 - derive sprite color and brightness from star properties
-- keep stars through Vmag 6.0 and partition them into render layers
+- keep stars through Vmag 7.0 and partition them into render layers
 - pack layer metadata and float payloads into a compact binary format
 
 ### 4.2 Famous Star Data Generation
@@ -193,7 +193,7 @@ The Gaia texture is optional and loaded from the site's bundled `public/data` as
 
 ### Star Catalog
 
-- Start with the bundled binary for stars through Vmag 6.0.
+- Start with the bundled binary for stars through Vmag 7.0.
 - Apply the same limit to named-star and asterism anchor objects.
 
 ### DSO Catalog

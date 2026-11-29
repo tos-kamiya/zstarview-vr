@@ -101,7 +101,7 @@ application itself.
 
 Each site has a lowercase slug and is served at `/zstarview-vr/<slug>/`. Tokyo
 Station is the default site at `/zstarview-vr/`. Every site shows the current
-sky with stars through Vmag 6.0.
+sky with stars through Vmag 7.0.
 
 ## What a site consists of
 

@@ -13,9 +13,9 @@ the current implementation.
 
 ### Public behavior
 
-- Display stars with `Vmag <= 6.0` using `stars-data-base.bin`. Remove `maxMag`,
+- Display stars with `Vmag <= 7.0` using `stars-data-base.bin`. Remove `maxMag`,
   the loading and progress paths for tiers 7–10, and the associated VR splash.
-  The desktop app defaults to 7.0. The VR limit is deliberately fixed at 6.0.
+  The desktop app and VR viewer both default to 7.0.
 - Remove the search and display menus, their keyboard shortcuts, and their XR
   controller bindings. Keep desktop camera movement, XR entry and exit, head
   movement, and passive object labels. Reuse the existing celestial rendering.
@@ -77,7 +77,7 @@ First simplify star loading and the viewing controls. Then add the preset
 registry and validate the landscape export at Matsue before expanding to the
 mountain sites. Integrate the Earth guide and palette into the shared scene.
 
-- Check the 6.0 magnitude boundary, legacy query behavior, preset links and
+- Check the 7.0 magnitude boundary, legacy query behavior, preset links and
   fallback, desktop looking controls, and XR entry, exit, and both eyes.
 - Compare matched desktop captures for initial framing, ridge elevations,
   building placement, and colors. Look all the way around each site in XR to

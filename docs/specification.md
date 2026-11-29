@@ -65,7 +65,7 @@ spreads out the nearby lines that would crowd the horizon in VR.
 
 ## 6. Magnitude Limit
 
-The star field and named-star labels use stars through visual magnitude 6.0.
+The star field and named-star labels use stars through visual magnitude 7.0.
 The viewer uses the same settings when opened with legacy query strings.
 
 ## 7. Rendered Content
@@ -182,7 +182,7 @@ The application provides a HUD, in American English, with:
 
 - application title
 - the viewing site and magnitude limit, such as "Current sky over Salar de
-  Uyuni · Stars to magnitude 6"
+  Uyuni · Stars to magnitude 7"
 - a usage hint for the arrow keys
 - an `Enter VR` / `Exit VR` action button
 - status text

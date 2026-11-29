@@ -17,14 +17,14 @@ import {
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import packageJson from '../package.json';
 
-import { defaultLocation, locationRoutes, vmag7TrialRoute } from './locations.js';
+import { defaultLocation, locationRoutes } from './locations.js';
 
 const locationPath = window.location.pathname
   .slice(import.meta.env.BASE_URL.length).replace(/\/$/, '');
 const activeLocation = Object.hasOwn(locationRoutes, locationPath)
   ? locationRoutes[locationPath]
   : defaultLocation;
-const DEFAULT_MAX_MAG = locationPath === vmag7TrialRoute ? 7.0 : 6.0;
+const DEFAULT_MAX_MAG = 7.0;
 document.getElementById('viewing-location').textContent =
   `Current sky over ${activeLocation.name} · Stars to magnitude ${DEFAULT_MAX_MAG}`;
 document.getElementById('osm-credit').hidden = !activeLocation.water;
@@ -52,7 +52,7 @@ const DESKTOP_PITCH_STEP_RAD = THREE.MathUtils.degToRad(2.0);
 const DESKTOP_PITCH_LIMIT_RAD = THREE.MathUtils.degToRad(85.0);
 const AU_KM = 149597870.7;
 const EARTH_OBLIQUITY_DEG = 23.439291;
-const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/${DEFAULT_MAX_MAG === 7.0 ? 'stars-data-vmag7.bin' : 'stars-data-base.bin'}?v=${APP_VERSION}`;
+const BASE_BIN_URL = `${import.meta.env.BASE_URL}data/stars-data-base.bin?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_URL = `${import.meta.env.BASE_URL}data/${activeLocation.terrain}?v=${APP_VERSION}`;
 const TERRAIN_RIDGE_COLOR = 0xd8b88c;
 // Water and roof layers are optional; a site without that data sets them to null.
