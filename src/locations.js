@@ -48,6 +48,18 @@ export const locationRoutes = {
     roofs: 'building-roofs-sydney.json',
     roofSource: 'Overture',
   },
+  tokyotower: {
+    name: 'Near Tokyo Tower',
+    lat: 35.65691966858282,
+    lon: 139.74599240924002,
+    elevationM: 17.229024663039588,
+    azimuthDeg: 345,
+    altitudeDeg: 5,
+    terrain: 'terrain-ridge-tokyotower.json',
+    water: 'water-lines-tokyotower.json',
+    roofs: 'building-roofs-tokyotower.json',
+    roofSource: 'PLATEAU',
+  },
   mtfuji: {
     name: 'Lake Yamanaka (Mt. Fuji view)',
     lat: 35.41968,
