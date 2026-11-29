@@ -107,7 +107,7 @@ Data source licenses (inherited from zstarview dataset sources):
 For build/development/setup details, see:
 
 - [DEVELOPER_NOTES.md](./DEVELOPER_NOTES.md)
-- [Adding a Viewing Site](./docs/adding-a-viewing-site.md): how to prepare a new location's data with zstarview
+- [Adding a Viewing Site](./docs/adding-a-viewing-site.md): a guide for AI coding agents helping prepare and publish a location with zstarview
 - [Release Notes](./release-notes.md)
 
 ## Acknowledgements

@@ -1,5 +1,97 @@
 # Adding a Viewing Site
 
+## Handoff for an AI agent
+
+This guide is intended to be usable by a person working with an AI coding
+agent. The agent should adapt the commands to the actual machine and report
+errors and decisions, rather than assuming the Sydney example applies. There
+is no single script that completes this workflow today.
+
+### Before starting
+
+Tell the user what the requested workflow needs and confirm that they are
+ready to proceed. For preparing a site, the prerequisites are:
+
+- A PC with Git, Python and Node.js/npm. The tested versions and setup are
+  described below; the Python environment also needs the dependencies of
+  zstarview and, for Overture buildings, `overturemaps`.
+- Source checkouts of both `zstarview` and `zstarview-vr`. The agent can help
+  obtain and set them up; the user need not have them ready beforehand.
+- Internet access for installation and for any source data not already cached,
+  plus enough local storage for the downloaded data and generated files.
+
+To publish on the user's own GitHub Pages, a GitHub account, permission to
+create or update the target repository, and a way to authenticate Git and
+configure Pages are also needed. GitHub CLI (`gh`) is useful but optional.
+The user needs a Quest 3 and network access to the published page for the final
+headset check. A published Pages site and its data may be publicly accessible;
+check that this is acceptable before publication.
+
+Ask the user to confirm the intended use and any prerequisites that cannot be
+checked locally. Inspect installed tools and existing checkouts yourself rather
+than requiring the user to determine their versions. If something is missing,
+explain what is needed and help set it up within the authorized scope. Do not
+block local preparation on GitHub or Quest prerequisites when the user has not
+requested publication or headset testing.
+
+### Establish the task
+
+First establish the intended outcome: the site name and coordinates (or a
+place to resolve), observer height or tower deck, and whether the user wants
+only local files, a contribution to this project, or a site on their own
+GitHub Pages. Confirm ambiguous place matches and the target GitHub account
+with the user. Do not infer permission to publish from a request to prepare a
+site.
+
+Before changing anything, inspect the checkout and `git status`, preserve
+unrelated changes, and check the actual Python, Node.js, npm, Git, cache and
+network environment. Commands below assume Linux and two adjacent source
+checkouts; adapt paths and virtual-environment commands on other systems. The
+exporters import internal zstarview modules and therefore require a compatible
+zstarview source checkout and its Python environment, not just a separately
+installed desktop app. The documented zstarview revision is a known reference,
+not a request to overwrite the user's checkout: use a separate checkout if
+needed. Check each command's output and resolve missing dependencies, source
+data, paths, permissions or rate limits before continuing.
+
+Use the following checkpoints:
+
+1. Resolve the observer and record full-precision coordinates, ground elevation,
+   eye height and initial direction. The exporters' eye height is above ground;
+   the registry's `elevationM` is ground elevation plus eye height.
+2. Populate and inspect the actual cache. Select the water scope and building
+   directories for this observer; never copy Sydney's paths without checking.
+   Explain any omitted layer and verify whether missing DEM tiles are sea or
+   missing land data. Downloading source data may require internet access.
+3. Generate the files, register matching observer values, and build and inspect
+   the site. For an individual's private copy, README rows, thumbnails and
+   upstream contribution documentation are optional; they are required when
+   contributing a site to this project. Do not claim visual or Quest checks
+   passed unless they were actually performed.
+4. For publication, inspect the intended repository, remote, branch, GitHub
+   authentication and Pages configuration. Use `gh auth status` if GitHub CLI
+   is available; `gh` is optional. Prepare and review the changes first, then
+   publish only when requested or otherwise authorized. Never commit cache
+   directories, credentials or unrelated changes. Report the deployed URL,
+   deployment status, and any remaining checks to the user.
+
+The existing workflow deploys pushes to `main` and manual workflow dispatches.
+For a user's own GitHub Pages copy, the repository must contain this workflow,
+Pages must use GitHub Actions as its source, and the account/repository must be
+eligible to use Pages. The build assumes the repository name `zstarview-vr`
+and URL prefix `/zstarview-vr/`; a different name needs a matching base-path
+change. Check the actual workflow run and Pages URL after deployment. GitHub
+Pages serves the viewer over HTTPS, so a Quest user does not need to configure
+a local HTTPS certificate or enable developer mode for this published site.
+The viewer still needs to be opened and tested on the headset by the user.
+
+If a step cannot run on the current machine, leave a precise handoff: what was
+completed, the command or action needed, the error or missing prerequisite,
+and the checks still outstanding. Never invent a successful deployment or VR
+test.
+
+## Overview
+
 This guide adds a viewing site to `zstarview-vr`, starting from fresh clones of
 [zstarview](https://github.com/tos-kamiya/zstarview) (the desktop app) and
 [zstarview-vr](https://github.com/tos-kamiya/zstarview-vr). The desktop app
@@ -24,7 +116,9 @@ thumbnail.
 
 ## 1. Set up the two repositories
 
-The steps were tested on Linux x86_64 with Python 3.12 and Node.js 20. Clone
+The steps were tested on Linux x86_64 with Python 3.12 and Node.js 20. Use a
+Node.js version supported by the installed Vite version (Vite 7 requires Node.js
+20.19+ or 22.12+). GitHub CLI is optional. Clone
 both repositories side by side:
 
 ```bash
