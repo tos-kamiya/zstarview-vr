@@ -3,6 +3,13 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.27 - 2026-11-29
+
+- Draw sampled surface lines on rivers and lakes, in addition to their
+  shorelines and the existing sea arcs.
+- Add viewing locations at Tokyo Tower, Izumo, Bliss Hill, Marina Bay,
+  Burj Khalifa, Westminster Bridge, and Maunakea.
+
 ## 0.10.26 - 2026-11-29
 
 - Match the desktop sky brightness. The sky colour is scaled by 0.3, the

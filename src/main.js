@@ -1301,13 +1301,13 @@ async function loadWaterLines() {
   try {
     const response = await fetch(WATER_LINES_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { observer: site, coastlines, inland, seaRings } = await response.json();
+    const { observer: site, coastlines, inland, seaRings, inlandRings = [] } = await response.json();
     if (site?.lat !== activeLocation.lat || site?.lon !== activeLocation.lon
       || site?.eyeHeightM !== SITE_EYE_HEIGHT_M) {
       throw new Error('Water lines do not match the observer');
     }
     const shores = waterLinePoints([...coastlines, ...inland]);
-    const rings = waterLinePoints(seaRings);
+    const rings = waterLinePoints([...seaRings, ...inlandRings]);
     addLandscapeLines(rings, 0x7adaf0, 0.32, 1.0);
     addLandscapeLines(shores, 0x7adaf0, 0.6, 1.4);
   } catch (error) {

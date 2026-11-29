@@ -127,13 +127,16 @@ environment with Rasterio installed and the local Copernicus DEM cache:
 
 `public/data/water-lines-tokyo.json` contains observer-relative altitude,
 azimuth and distance in meters for coastlines, inland water boundaries, and
-sea arcs. The export uses the desktop project's cached OpenStreetMap inland
-polygons, OSM Water Polygons coastline and sea-mask tiles, and Copernicus DEM
+sampled sea and inland water surface arcs. The export uses the desktop project's
+cached OpenStreetMap inland polygons, OSM Water Polygons coastline and sea-mask tiles, and Copernicus DEM
 GLO-90 for the observer and inland water elevations. The source water data
 and bundled derived water lines are © OpenStreetMap contributors under the
 [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
 [OpenStreetMap attribution](https://www.openstreetmap.org/copyright) ·
 [OSM Water Polygons](https://osmdata.openstreetmap.de/data/water-polygons.html)
+
+The exporter includes inland surface arcs in newly generated assets. Older
+assets without `inlandRings` remain readable and can be regenerated to add them.
 
 Run the exporter in the desktop Python environment with the desktop coastline,
 sea-mask, inland-water, and Copernicus DEM caches available:

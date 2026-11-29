@@ -16,6 +16,8 @@ from zstarview.water_mask_interface import sample_water_surface_interface_points
 from zstarview.water_overlay import (
     DEFAULT_WATER_BOUNDARY_RADIUS_KM,
     build_water_overlay_polylines,
+    resolve_water_scan_radius_km,
+    sample_water_overlay_points,
 )
 from zstarview.water_surface_rings import build_water_surface_ring_polylines
 
@@ -85,6 +87,16 @@ def main():
         target_ground_elevation_m_sampler=ground_elevation,
     )
     inland = [line for line in inland if line.water_category != "coastline"]
+    inland_samples = sample_water_overlay_points(
+        snapshot.footprints,
+        observer_lat_deg=args.latitude,
+        observer_lon_deg=args.longitude,
+        observer_height_m=ground_m + args.eye_height,
+        fallback_surface_height_m=ground_m,
+        target_ground_elevation_m_sampler=ground_elevation,
+        max_distance_km=resolve_water_scan_radius_km(ground_m + args.eye_height),
+    )
+    inland_rings = build_water_surface_ring_polylines(inland_samples)
     rings = []
     if not args.inland_only:
         rings = build_water_surface_ring_polylines(sample_water_surface_interface_points(**view))
@@ -97,10 +109,12 @@ def main():
         "license": "https://opendatacommons.org/licenses/odbl/1-0/",
         "coastlines": serialize_lines(coastlines),
         "inland": serialize_lines(inland),
+        "inlandRings": serialize_lines(inland_rings),
         "seaRings": serialize_lines(rings),
     }
     args.output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Exported {len(coastlines)} coastlines, {len(inland)} inland lines and {len(rings)} sea arcs")
+    print(f"Exported {len(coastlines)} coastlines, {len(inland)} inland lines, "
+          f"{len(inland_rings)} inland arcs and {len(rings)} sea arcs")
 
 
 if __name__ == "__main__":
