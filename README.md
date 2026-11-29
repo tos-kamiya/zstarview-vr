@@ -112,4 +112,4 @@ For build/development/setup details, see:
 
 ## Acknowledgements
 
-This project was developed with assistance from Google Gemini 3 and OpenAI GPT-5 (Codex).
+Thanks to Gemini, Codex, and Claude for their assistance in developing this project.

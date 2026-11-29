@@ -115,4 +115,4 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 
 ## 謝辞
 
-このプロジェクトは Google Gemini 3 および OpenAI GPT-5（Codex）の支援を受けて開発されました。
+このプロジェクトの開発を支援してくれた Gemini、Codex、Claude に感謝します。
