@@ -183,6 +183,8 @@ Water uses scopes `earth_+01.2881_+103.8590_r16.00`,
 `earth_+25.1970_+055.2741_r16.00`,
 `earth_+51.5074_-000.1278_r16.00`, and
 `earth_+19.821_-155.468_r128.00`; the latter two use `--inland-only`.
+Maunakea also uses `--include-distant-sea` to export sea-surface arcs out to
+the altitude-dependent water scan radius, beyond the 10 km coastline scan.
 Roofs use the Overture building and building-part caches for each 2.5 km scan.
 Maunakea has 24 roof polygons. The two missing Singapore-area DEM tiles were
 unavailable from Copernicus when checked.

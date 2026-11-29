@@ -46,6 +46,10 @@ def main():
     parser.add_argument("--inland-scope", default="earth_+35.6569_+139.7460_r16.00")
     parser.add_argument("--inland-only", action="store_true")
     parser.add_argument(
+        "--include-distant-sea", action="store_true",
+        help="include sea surface arcs to the altitude-dependent horizon, even with --inland-only",
+    )
+    parser.add_argument(
         "--eye-height", type=float, default=EYE_HEIGHT_M,
         help="observer eye height above the ground in metres (default: 1.7)",
     )
@@ -98,9 +102,10 @@ def main():
     )
     inland_rings = build_water_surface_ring_polylines(inland_samples)
     rings = []
-    if not args.inland_only:
-        rings = build_water_surface_ring_polylines(sample_water_surface_interface_points(**view))
-    if not inland or (not args.inland_only and (not coastlines or not rings)):
+    if not args.inland_only or args.include_distant_sea:
+        sea_view = {**view, "max_distance_km": resolve_water_scan_radius_km(ground_m + args.eye_height)}
+        rings = build_water_surface_ring_polylines(sample_water_surface_interface_points(**sea_view))
+    if not inland or (not args.inland_only and (not coastlines or not rings)) or (args.include_distant_sea and not rings):
         parser.error("Expected water geometry in the desktop cache")
 
     data = {

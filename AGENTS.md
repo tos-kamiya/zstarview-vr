@@ -4,6 +4,10 @@
 
 These instructions apply to the entire repository.
 
+## Commit Messages
+
+- Use Conventional Commits format for commit messages, such as `fix: correct sea rendering`.
+
 ## Documentation Language
 
 - Write documentation files in English by default.

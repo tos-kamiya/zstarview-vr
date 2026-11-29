@@ -3,6 +3,10 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.28 - 2026-11-29
+
+- Show distant sea-surface arcs in the Maunakea view.
+
 ## 0.10.27 - 2026-11-29
 
 - Draw sampled surface lines on rivers and lakes, in addition to their
