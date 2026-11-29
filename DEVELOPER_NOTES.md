@@ -171,6 +171,19 @@ can serve direct links and reloads.
 Tokyo Station's elevation is the bilinear Copernicus DEM ground at the point
 (11.06 m) plus the 3 m eye height.
 
+Marina Bay, near Burj Khalifa, Westminster Bridge and Maunakea use the
+coordinates and headings embedded in their respective desktop gallery PNGs.
+Their DEM ground elevations are 1.02 m, -0.65 m, 1.01 m (from capture
+metadata), and 4188.55 m respectively; each adds a 3 m eye height. Terrain
+uses the 1,000 m cutoff except Maunakea, which uses 60 m for nearby slopes.
+Water uses scopes `earth_+01.2881_+103.8590_r16.00`,
+`earth_+25.1970_+055.2741_r16.00`,
+`earth_+51.5074_-000.1278_r16.00`, and
+`earth_+19.821_-155.468_r128.00`; the latter two use `--inland-only`.
+Roofs use the Overture building and building-part caches for each 2.5 km scan.
+Maunakea has 24 roof polygons. The two missing Singapore-area DEM tiles were
+unavailable from Copernicus when checked.
+
 Izumotaisha-mae Station uses the position, ground elevation (5.57 m) and
 heading embedded in `../zstarview/docs/images/screenshot-izumo.png`. Its ridge
 uses the 1,000 m cutoff, and water uses scope `earth_+35.3932_+132.6871_r16.00`
