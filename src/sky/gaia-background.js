@@ -5,7 +5,7 @@ export function createGaiaBackground(texture) {
     uniforms: {
       uTexture: { value: texture },
       uWorldToEquatorial: { value: new THREE.Matrix3() },
-      uBrightness: { value: 0.5 },
+      uBrightness: { value: 1.0 },
       uSunAltitude: { value: -90 },
     },
     vertexShader: `

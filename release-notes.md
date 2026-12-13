@@ -3,6 +3,11 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.32 - 2026-12-13
+
+- Switch the bundled Gaia diffuse sky background from EDR3 to Gaia DR4 and
+  raise its brightness multiplier from 0.5 to 1.0 to match the dimmer DR4 map.
+
 ## 0.10.31 - 2026-11-29
 
 - Show stars through magnitude 7.0 at all viewing locations.

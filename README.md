@@ -65,7 +65,7 @@ Related marker behavior:
 - Planets use their existing marker plus a crosshair-style gauge marker.
 - Solar-system labels are no longer shown as always-on world labels; they are shown through the center panel when relevant.
 
-The Gaia texture is an equirectangular Galactic-coordinate map and is bundled locally. It fades in daylight and is rendered behind stars and celestial objects. If the image cannot load, the star scene remains available and the status reports the missing layer.
+The Gaia DR4 texture is an equirectangular Galactic-coordinate map and is bundled locally. It fades in daylight and is rendered behind stars and celestial objects. If the image cannot load, the star scene remains available and the status reports the missing layer.
 
 The sky colour uses the desktop project's RGB spherical-atmosphere model. It is recomputed in a Web Worker from the Sun's altitude and azimuth, with a fixed AOD550 of 0.15, and shared by desktop and both XR eyes. The display is dimmed to preserve star visibility, and the Gaia background is blended softly over it. The initial 128×64 texture is a profiling setting; Quest performance and desktop colour matching still need device validation. If generation fails, the procedural sky remains available.
 
@@ -118,6 +118,7 @@ Data source licenses:
 - Deep-sky objects (`public/data/dso.csv`): OpenNGC via PyOngc  
   Source: https://github.com/mattiaverga/OpenNGC  
   License: CC BY-SA 4.0
+- Diffuse sky background (`public/data/gaia-dr4-colour-2048x1024.png`): [ESA Gaia DR4 colour map](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4) (ESA/Gaia/DPAC; acknowledgements: Sandro Moreira, Andre Moitinho (Faculty of Sciences of the University of Lisbon), Gaia Archive Visualisation Service (GAVS)), under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) or ESA Standard Licence.
 
 ## Developer Notes
 

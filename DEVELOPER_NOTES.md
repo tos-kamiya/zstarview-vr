@@ -16,8 +16,8 @@
 - `src/asterisms/render.js`: ambient/highlight asterism line rendering
 - `data/stars.csv`: input star catalog
 - `public/data/dso.csv`: input deep-sky-object catalog (OpenNGC-derived)
-- `public/data/gaia-edr3-colour-2048x1024.png`: bundled Gaia EDR3 diffuse sky texture
-- `public/data/gaia-edr3-colour-manifest.json`: Gaia texture projection and attribution metadata
+- `public/data/gaia-dr4-colour-2048x1024.png`: bundled Gaia DR4 diffuse sky texture
+- `public/data/gaia-dr4-colour-manifest.json`: Gaia texture projection and attribution metadata
 - `scripts/generate-stars-data.mjs`: generator for the base star binary
 - `scripts/generate-famous-stars-data.mjs`: generator for `src/generated/famous-stars-data.js`
 - `src/generated/`: generated files (can be deleted safely)
@@ -54,13 +54,13 @@ npm run dev
 
 ## Atmosphere Model
 
-The VR sky model is ported from the desktop project's RGB spherical-atmosphere calculation. It uses a fixed AOD550 of 0.15, observer height 0 m, 32 view steps, 12 Sun-path steps, and an initial 128×64 texture. The solar radiance RGB, twilight multiple-scattering RGB, and night ambient floor match the desktop calibration (zstarview 3a85a529, 2026-11-22). The display step also follows the desktop sky disc: a gain of 0.3 (the desktop default sky opacity) and a luminance blend of 0.18 × 0.3^1.5 (about 0.03). The earlier VR-only values were a gain of 0.16 and a fixed blend of 0.18, which kept the sky more subdued under the star field. The Gaia alpha is 0.12. The texture is generated in a module worker and shared across desktop and XR rendering. Twilight updates start at 15-second intervals and other updates at 60 seconds. These are initial settings; profile Quest worker time, memory, upload time, and frame impact before selecting production settings. Reference colour comparisons and headset validation are pending.
+The VR sky model is ported from the desktop project's RGB spherical-atmosphere calculation. It uses a fixed AOD550 of 0.15, observer height 0 m, 32 view steps, 12 Sun-path steps, and an initial 128×64 texture. The solar radiance RGB, twilight multiple-scattering RGB, and night ambient floor match the desktop calibration (zstarview 3a85a529, 2026-11-22). The display step also follows the desktop sky disc: a gain of 0.3 (the desktop default sky opacity) and a luminance blend of 0.18 × 0.3^1.5 (about 0.03). The earlier VR-only values were a gain of 0.16 and a fixed blend of 0.18, which kept the sky more subdued under the star field. The Gaia alpha is 0.12 with a brightness multiplier of 1.0 (raised from 0.5 when switching from EDR3 to the dimmer DR4 map). The texture is generated in a module worker and shared across desktop and XR rendering. Twilight updates start at 15-second intervals and other updates at 60 seconds. These are initial settings; profile Quest worker time, memory, upload time, and frame impact before selecting production settings. Reference colour comparisons and headset validation are pending.
 
 ## Gaia Background Asset
 
-The Gaia EDR3 all-sky texture is served from `public/data/gaia-edr3-colour-2048x1024.png`; the runtime does not download it from an external service. It is an equirectangular map in Galactic coordinates. Preserve `gaia-edr3-colour-manifest.json` with the image when replacing or regenerating the asset.
+The Gaia DR4 all-sky texture is served from `public/data/gaia-dr4-colour-2048x1024.png`; the runtime does not download it from an external service. It is an equirectangular map in Galactic coordinates. Preserve `gaia-dr4-colour-manifest.json` with the image when replacing or regenerating the asset.
 
-Credit: ESA/Gaia/DPAC, with acknowledgement to A. Moitinho. The source metadata records CC BY-SA 3.0 IGO or ESA Standard Licence. The local map was copied from the desktop project's packaged 2048×1024 output without an additional display-mapping pass.
+Credit: ESA/Gaia/DPAC, with acknowledgements to Sandro Moreira, Andre Moitinho (Faculty of Sciences of the University of Lisbon), and Gaia Archive Visualisation Service (GAVS). The source metadata records CC BY-SA 3.0 IGO or ESA Standard Licence. The local map was copied from the desktop project's packaged 2048×1024 output without an additional display-mapping pass.
 
 ## Earth Guide Assets
 

@@ -69,7 +69,7 @@ VR では、視界中心付近のラベル混雑を減らすために、中心�
 
 月は白い円盤と黒い影で月齢を表します。位相と向きは太陽系位置と同じ観測時刻で計算し、見やすさのため描画直径を実際の角直径の1.8倍にしています。
 
-Gaia画像は銀河座標の全天図で、星や天体より後ろに描画します。昼間は暗くなり、画像を読み込めない場合も星空表示は継続してステータスにエラーを表示します。
+Gaia DR4 画像は銀河座標の全天図で、星や天体より後ろに描画します。昼間は暗くなり、画像を読み込めない場合も星空表示は継続してステータスにエラーを表示します。
 
 空の色には、デスクトップ版のRGB球面大気モデルを使用します。太陽の高度・方位からWeb Workerで再計算し、AOD550は0.15に固定しています。生成したテクスチャはデスクトップ、XR両眼で共有します。星を見やすくするため空の色を減光し、Gaia背景は薄く重ねます。初期解像度128×64は計測用の設定で、Questでの性能とデスクトップ版との色の一致は実機検証が必要です。生成に失敗した場合は従来の手続き型スカイを表示します。
 天の赤道上では周極星境界が極の一点に退化するため、その境界線は表示しません。
@@ -121,6 +121,7 @@ Gaia画像は銀河座標の全天図で、星や天体より後ろに描画し�
 - 深宇宙天体データ（`public/data/dso.csv`）: OpenNGC（PyOngc 経由）  
   Source: https://github.com/mattiaverga/OpenNGC  
   License: CC BY-SA 4.0
+- 拡散全天背景（`public/data/gaia-dr4-colour-2048x1024.png`）：[ESA Gaia DR4 colour map](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4)（ESA/Gaia/DPAC、謝辞：Sandro Moreira, Andre Moitinho (Faculty of Sciences of the University of Lisbon), Gaia Archive Visualisation Service (GAVS)）。ライセンスは [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) または ESA Standard Licence。
 
 ## 開発者向け情報
 

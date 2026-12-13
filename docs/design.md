@@ -60,9 +60,9 @@ This file is the orchestration center of the application.
   - star field binary assets
 - `public/data/dso.csv`
   - deep-sky object source catalog loaded directly at runtime
-- `public/data/gaia-edr3-colour-2048x1024.png`
-  - bundled Gaia EDR3 diffuse all-sky display texture in Galactic coordinates
-- `public/data/gaia-edr3-colour-manifest.json`
+- `public/data/gaia-dr4-colour-2048x1024.png`
+  - bundled Gaia DR4 diffuse all-sky display texture in Galactic coordinates
+- `public/data/gaia-dr4-colour-manifest.json`
   - texture projection, source, credit, and license metadata
 
 ## 4. Build-Time Data Pipeline

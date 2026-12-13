@@ -179,7 +179,7 @@ menu navigation, centre labels, asterism highlights, and location URLs still wor
 
 ## Phase 2: Gaia all-sky background
 
-1. Reuse the desktop `gaia-edr3-colour-2048x1024.png` and inspect its accompanying
+1. Reuse the desktop `gaia-dr4-colour-2048x1024.png` and inspect its accompanying
    manifest and README. Bundle the asset with source and attribution metadata.
 2. The texture is an equirectangular map in **Galactic coordinates**. Convert sky
    directions through equatorial/Galactic coordinates; simply applying the

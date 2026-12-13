@@ -60,7 +60,7 @@ const siteDataUrl = (file) => (file ? `${import.meta.env.BASE_URL}data/${file}?v
 const WATER_LINES_URL = siteDataUrl(activeLocation.water);
 const BUILDING_ROOFS_URL = siteDataUrl(activeLocation.roofs);
 const DSO_CSV_URL = `${import.meta.env.BASE_URL}data/dso.csv`;
-const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-edr3-colour-2048x1024.png`;
+const GAIA_BACKGROUND_URL = `${import.meta.env.BASE_URL}data/gaia-dr4-colour-2048x1024.png`;
 const DSO_SHAPE_MIN_MAJOR_ARCMIN = 15.0;
 const DSO_HOVER_SIZE_GAIN = 3.0;
 const DSO_HIT_MIN_ANGLE_DEG = 0.9;

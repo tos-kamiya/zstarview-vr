@@ -115,7 +115,7 @@ These bodies are rendered with dynamic positions derived from astronomical calcu
 
 ### 7.6 Diffuse Background and Moon Phase
 
-- `Diffuse sky` displays the locally bundled Gaia EDR3 equirectangular Galactic-coordinate map behind stars and other celestial objects. It fades with solar altitude. If it fails to load, the application continues without the layer and reports the failure.
+- `Diffuse sky` displays the locally bundled Gaia DR4 equirectangular Galactic-coordinate map behind stars and other celestial objects. It fades with solar altitude. If it fails to load, the application continues without the layer and reports the failure.
 - The Moon phase uses a spherical terminator lit from the calculated Sun direction. The rendered disc is 1.8 times its physical angular diameter for readability. It uses no image service or lunar surface texture.
 - Solar-system positions and phase share one observation timestamp per update.
 
