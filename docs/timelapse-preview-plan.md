@@ -45,8 +45,8 @@ All speed, trail-length, and budget parameters will be centralized in one config
 - **Direction**: Forward in time only, anchored at the real wall-clock time $t_{\text{start}}$ when the hold begins.
 - **Initial time scale**: **500x** (1 real second = 8m 20s virtual time ≈ 2.08° diurnal rotation; 24 virtual hours ≈ 2m 53s real time).
   - Matches desktop `zstarview` and avoids excessive vection compared to 1000x. May be adjusted (e.g., 300x–400x) after Quest comfort evaluation.
-- **Initial steady-state trail window**: **60 virtual minutes (≈ 15°)** for both stars and solar-system bodies.
-  - Trails grow smoothly from 0° on start, reaching steady-state length after 7.2 real seconds at 500x, then maintain constant length with a smooth head-to-tail fade.
+- **Initial steady-state trail window**: **3 virtual hours (≈ 45°)** for both stars and solar-system bodies.
+  - Trails grow smoothly from 0° on start, reaching steady-state length after 21.6 real seconds at 500x, then maintain constant length with a smooth head-to-tail fade (~50% brightness near 1 virtual hour / ~15°, matching desktop `zstarview`'s 8-second afterimage half-life).
   - Keeping stars and solar-system bodies on the same virtual window keeps the scene visually consistent. Solar-system trail length remains independently configurable if longer planetary arcs prove helpful on-device.
 - **Exit behavior**: Immediately restore live `new Date()`, clear solar-system trail history, hide trail geometry, and restore normal layers and atmosphere texture.
 
@@ -56,7 +56,7 @@ All speed, trail-length, and budget parameters will be centralized in one config
   - Keep existing `starMeshes` (`Vmag <= 7.0`) visible and rotate them every frame using `equatorialRotation` for $t_{\text{now}}$ (zero extra CPU geometry cost).
 - **Star trails**:
   - **Magnitude cutoff**: Layers **`L0–L5` (`Vmag <= 5.40`, 2,355 stars)** directly from the already-loaded `public/data/stars-data-base.bin` without changing the binary format.
-  - **Geometry and rendering**: Single draw call using `THREE.LineSegments` (16 segments per star ≈ 75,360 vertices) in equatorial local space with a dedicated `ShaderMaterial`, rotated by `equatorialRotation`.
+  - **Geometry and rendering**: Single draw call using `THREE.LineSegments` (24 segments per star ≈ 113,040 vertices) in equatorial local space with a dedicated `ShaderMaterial`, rotated by `equatorialRotation`.
     - Vertex shader rotates each star's equatorial unit vector backward around the equatorial +Y axis (celestial pole) by `progress * uTrailAngleRad`, where `progress` runs from `0.0` (head at $t_{\text{now}}$) to `1.0` (tail).
     - Fragment shader applies a non-linear fade from head to tail and uses each star's B-V color and magnitude-derived brightness.
     - Per-frame CPU update is limited to the `uTrailAngleRad` uniform and the mesh quaternion.
@@ -159,7 +159,7 @@ To avoid growing `src/main.js` further (as noted in `docs/design.md` §8–9), i
 ## On-Device Verification and Tuning Checklist
 
 - [ ] Comfort and vection check at 500x speed in immersive VR (evaluate whether 300x–400x feels better).
-- [ ] Visual balance of the 60-minute (~15°) trail length for both stars and solar-system bodies.
+- [ ] Visual balance of the 3-hour (~45°) trail length for both stars and solar-system bodies.
 - [ ] Density, brightness, and frame-time impact of `L0–L5` (2,355 stars) star trails at Quest stereo resolution.
 - [ ] Coarse atmosphere worker round-trip time and visual transition smoothness when falling back to `proceduralSky()`.
 - [ ] VR peripheral mini HUD placement, scale, and readability without obstructing horizon or zenith viewing.

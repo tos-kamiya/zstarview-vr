@@ -438,7 +438,7 @@ For a fixed observer, the celestial equator and never-rises boundary are time-in
 
 ### 11.2 3D Trail Rendering
 
-- **Star trails (`L0–L5`)**: Built once after loading `stars-data-base.bin` as a single `THREE.LineSegments` draw call (16 segments per star) in equatorial coordinates. Its vertex shader advances each star's right ascension by `+progress * uTrailAngleRad` around the celestial pole so the arc traces the star's past path while rotating with `equatorialRotation` at zero per-frame CPU geometry cost.
+- **Star trails (`L0–L5`)**: Built once after loading `stars-data-base.bin` as a single `THREE.LineSegments` draw call (24 segments per star) in equatorial coordinates. Its vertex shader advances each star's right ascension by `+progress * uTrailAngleRad` around the celestial pole so the arc traces the star's past path while rotating with `equatorialRotation` at zero per-frame CPU geometry cost.
 - **Solar-system trails**: Built as preallocated spherical ribbon meshes (10 bodies: Sun, Moon, and `planetDefs`) using `tangent × radial` side vectors so ribbons face the viewer in both desktop and stereo XR without per-frame allocations.
 
 ### 11.3 Adaptive Coarse Atmosphere

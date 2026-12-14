@@ -295,7 +295,7 @@ Both Desktop mode and VR (`immersive-vr`) mode support a temporary hold-to-previ
 
 - Time advances forward only from the real start timestamp at an initial **500x** scale (provisional pending on-device Quest tuning).
 - Star bodies remain rendered through `Vmag <= 7.0`.
-- Star trails are rendered as 3D equatorial arcs for layers **`L0–L5` (`Vmag <= 5.40`, 2,355 stars)** over a provisional **60-minute** virtual steady-state window (~15°), fading smoothly from head to tail.
+- Star trails are rendered as 3D equatorial arcs for layers **`L0–L5` (`Vmag <= 5.40`, 2,355 stars)** over a provisional **3-hour** virtual steady-state window (~45°), fading smoothly from head to tail.
 - Sun, Moon, and planet positions, lunar phase, and apparent scale update every frame; their trails are rendered as 3D centerlines over the same virtual window, including below the horizon.
 - Solar-system labels retain the minimal presentation: no always-on world labels are added during time-lapse.
 

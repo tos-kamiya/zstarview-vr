@@ -9,14 +9,14 @@ export const SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
 // Centralized defaults tuned for desktop and VR; adjust after on-device Quest testing.
 export const TIMELAPSE_CONFIG = Object.freeze({
   timeScale: 500,
-  trailWindowVirtualSeconds: 60 * SECONDS_PER_MINUTE,
-  planetTrailWindowVirtualSeconds: 60 * SECONDS_PER_MINUTE,
+  trailWindowVirtualSeconds: 3 * SECONDS_PER_HOUR, // ~45 deg (~50% brightness at ~1h, matching desktop half-life)
+  planetTrailWindowVirtualSeconds: 3 * SECONDS_PER_HOUR,
   starTrailMaxLayerIndex: 5, // L0-L5 (Vmag <= 5.40, 2,355 stars)
-  starTrailSegmentsPerStar: 16,
+  starTrailSegmentsPerStar: 24,
   starTrailFadeExponent: 1.8,
-  starTrailBaseOpacity: 0.78,
+  starTrailBaseOpacity: 0.85,
   planetSampleIntervalVirtualSeconds: 180, // 3 virtual minutes (~0.75 deg)
-  planetTrailMaxSamples: 120,
+  planetTrailMaxSamples: 180,
   planetTrailFadeExponent: 1.5,
   planetTrailBaseOpacity: 0.9,
   sunMoonTrailWidthPx: 2.6,
