@@ -995,14 +995,49 @@ try {
   console.warn('Atmosphere worker could not be started:', error);
 }
 let atmosphereRequestId = 0;
+let atmosphereRequestKind = 'normal';
 let atmospherePending = false;
 let atmosphereLastRequestMs = -Infinity;
 let atmosphereTexture = null;
+let timelapseAtmosphereTexture = null;
+let timelapseAtmospherePending = false;
+let timelapseAtmosphereLastSunAlt = null;
+let timelapseAtmosphereLastSunAz = null;
+let timelapseAtmosphereRequestStartedMs = 0;
 let atmosphereFailureReported = false;
 let atmosphereFailureLogged = false;
 
+function angularDiffDeg(a, b) {
+  const diff = Math.abs((((a - b) % 360) + 540) % 360 - 180);
+  return diff;
+}
+
+function createAtmosphereDataTexture(dataBuffer, width, height) {
+  const texture = new THREE.DataTexture(
+    new Uint8Array(dataBuffer),
+    width,
+    height,
+    THREE.RGBAFormat,
+    THREE.UnsignedByteType,
+  );
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = false;
+  texture.flipY = false;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function handleAtmosphereWorkerFailure(message) {
   atmospherePending = false;
+  timelapseAtmospherePending = false;
+  if (timelapseSession) {
+    timelapseSession.atmosphereGuard.forceFallback();
+    skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+  }
   if (!atmosphereFailureLogged) {
     atmosphereFailureLogged = true;
     console.warn('Atmosphere model could not be generated:', message);
@@ -1016,30 +1051,43 @@ function handleAtmosphereWorkerFailure(message) {
 atmosphereWorker?.addEventListener('message', (event) => {
   const result = event.data;
   if (result.requestId !== atmosphereRequestId) return;
+  if (atmosphereRequestKind === 'timelapse') {
+    timelapseAtmospherePending = false;
+    if (!timelapseSession) return;
+    if (result.error) {
+      timelapseSession.atmosphereGuard.forceFallback();
+      skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+      return;
+    }
+    const rttMs = Math.max(
+      Number(result.elapsedMs) || 0,
+      performance.now() - timelapseAtmosphereRequestStartedMs,
+    );
+    if (timelapseSession.atmosphereGuard.recordElapsedMs(rttMs)) {
+      skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+      return;
+    }
+    const texture = createAtmosphereDataTexture(result.data, result.width, result.height);
+    const previousTimelapseTexture = timelapseAtmosphereTexture;
+    timelapseAtmosphereTexture = texture;
+    skyMaterial.uniforms.uAtmosphereTex.value = texture;
+    skyMaterial.uniforms.uAtmosphereReady.value = 1.0;
+    if (previousTimelapseTexture) previousTimelapseTexture.dispose();
+    return;
+  }
+
   atmospherePending = false;
   if (result.error) {
     handleAtmosphereWorkerFailure(result.error);
     return;
   }
-  const texture = new THREE.DataTexture(
-    new Uint8Array(result.data),
-    result.width,
-    result.height,
-    THREE.RGBAFormat,
-    THREE.UnsignedByteType,
-  );
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.generateMipmaps = false;
-  texture.flipY = false;
-  texture.needsUpdate = true;
+  const texture = createAtmosphereDataTexture(result.data, result.width, result.height);
   const previousTexture = atmosphereTexture;
   atmosphereTexture = texture;
-  skyMaterial.uniforms.uAtmosphereTex.value = texture;
-  skyMaterial.uniforms.uAtmosphereReady.value = 1.0;
+  if (!timelapseSession) {
+    skyMaterial.uniforms.uAtmosphereTex.value = texture;
+    skyMaterial.uniforms.uAtmosphereReady.value = 1.0;
+  }
   if (previousTexture) previousTexture.dispose();
   atmosphereFailureReported = false;
   atmosphereFailureLogged = false;
@@ -1059,6 +1107,7 @@ function requestAtmosphereTexture(sunAltDeg, sunAzDeg) {
   atmosphereLastRequestMs = nowMs;
   atmospherePending = true;
   atmosphereRequestId += 1;
+  atmosphereRequestKind = 'normal';
   atmosphereWorker.postMessage({
     requestId: atmosphereRequestId,
     sunAltDeg,
@@ -1067,6 +1116,91 @@ function requestAtmosphereTexture(sunAltDeg, sunAzDeg) {
     height: 64,
     quality: { viewSteps: 32, sunSteps: 12, aod550: 0.15, elevationM: activeLocation.elevationM },
   });
+}
+
+function beginTimelapseAtmosphere() {
+  // Invalidate any in-flight normal request so it does not overwrite time-lapse frames.
+  atmosphereRequestId += 1;
+  atmosphereRequestKind = 'timelapse';
+  atmospherePending = false;
+  timelapseAtmospherePending = false;
+  timelapseAtmosphereLastSunAlt = null;
+  timelapseAtmosphereLastSunAz = null;
+  if (!atmosphereWorker && timelapseSession) {
+    timelapseSession.atmosphereGuard.forceFallback();
+    skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+  }
+}
+
+function requestTimelapseAtmosphereTexture(sunAltDeg, sunAzDeg) {
+  if (!timelapseSession) return;
+  if (timelapseSession.atmosphereGuard.fallenBack) {
+    skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+    return;
+  }
+  if (!atmosphereWorker) {
+    timelapseSession.atmosphereGuard.forceFallback();
+    skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+    return;
+  }
+  if (timelapseAtmospherePending) return;
+
+  const cfg = timelapseSession.config;
+  if (timelapseAtmosphereLastSunAlt !== null) {
+    const deepNightNow = sunAltDeg < cfg.atmosphereDeepNightSunAltDeg;
+    const deepNightPrev = timelapseAtmosphereLastSunAlt < cfg.atmosphereDeepNightSunAltDeg;
+    if (deepNightNow && deepNightPrev) return;
+
+    const altDiff = Math.abs(sunAltDeg - timelapseAtmosphereLastSunAlt);
+    const azDiff = angularDiffDeg(sunAzDeg, timelapseAtmosphereLastSunAz ?? sunAzDeg);
+    if (altDiff < cfg.atmosphereSunAltStepDeg && azDiff < cfg.atmosphereSunAzStepDeg) {
+      return;
+    }
+  }
+
+  atmosphereRequestId += 1;
+  atmosphereRequestKind = 'timelapse';
+  timelapseAtmospherePending = true;
+  timelapseAtmosphereRequestStartedMs = performance.now();
+  timelapseAtmosphereLastSunAlt = sunAltDeg;
+  timelapseAtmosphereLastSunAz = sunAzDeg;
+
+  const width = cfg.atmosphereCoarseWidth;
+  const height = cfg.atmosphereCoarseHeight;
+  atmosphereWorker.postMessage({
+    requestId: atmosphereRequestId,
+    sunAltDeg,
+    sunAzDeg,
+    width,
+    height,
+    chunkSize: width * height,
+    quality: {
+      viewSteps: cfg.atmosphereCoarseViewSteps,
+      sunSteps: cfg.atmosphereCoarseSunSteps,
+      aod550: 0.15,
+      elevationM: activeLocation.elevationM,
+    },
+  });
+}
+
+function endTimelapseAtmosphere() {
+  // Invalidate any in-flight time-lapse worker response and restore the stashed normal texture.
+  atmosphereRequestId += 1;
+  atmosphereRequestKind = 'normal';
+  atmospherePending = false;
+  timelapseAtmospherePending = false;
+  timelapseAtmosphereLastSunAlt = null;
+  timelapseAtmosphereLastSunAz = null;
+  if (atmosphereTexture) {
+    skyMaterial.uniforms.uAtmosphereTex.value = atmosphereTexture;
+    skyMaterial.uniforms.uAtmosphereReady.value = 1.0;
+  } else {
+    skyMaterial.uniforms.uAtmosphereReady.value = 0.0;
+  }
+  if (timelapseAtmosphereTexture) {
+    timelapseAtmosphereTexture.dispose();
+    timelapseAtmosphereTexture = null;
+  }
 }
 
 let gaiaBackground = null;
@@ -1981,11 +2115,19 @@ function updateSolarSystemMarkers(when = new Date(), { timelapse = false, timela
     skyMaterial.uniforms.uSunDir.value.copy(sunDir);
     skyMaterial.uniforms.uSunAltDeg.value = sunPos.altitude;
     if (gaiaBackground) gaiaBackground.material.uniforms.uSunAltitude.value = sunPos.altitude;
-    requestAtmosphereTexture(sunPos.altitude, sunPos.azimuth);
+    if (timelapse) {
+      requestTimelapseAtmosphereTexture(sunPos.altitude, sunPos.azimuth);
+    } else {
+      requestAtmosphereTexture(sunPos.altitude, sunPos.azimuth);
+    }
   } else {
     sunLabel.visible = false;
     skyMaterial.uniforms.uSunAltDeg.value = -90.0;
-    requestAtmosphereTexture(-90.0, 0.0);
+    if (timelapse) {
+      requestTimelapseAtmosphereTexture(-90.0, 0.0);
+    } else {
+      requestAtmosphereTexture(-90.0, 0.0);
+    }
   }
 
   if (moonSprite.visible && moonPos && Number.isFinite(moonPos.dist)) {
@@ -2534,6 +2676,7 @@ function startTimelapse(nowMs = performance.now()) {
     startDate: new Date(),
     startPerfMs: nowMs,
   });
+  beginTimelapseAtmosphere();
 
   dsoGroup.visible = false;
   for (const dso of dsoObjects) {
@@ -2578,6 +2721,7 @@ function stopTimelapse() {
   bodyTrailsRenderer.clear();
   if (timelapseHudEl) timelapseHudEl.hidden = true;
   lastTimelapseHudText = '';
+  endTimelapseAtmosphere();
 
   dsoGroup.visible = true;
   asterismRenderer.setVisible(true);

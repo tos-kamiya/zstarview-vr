@@ -1,10 +1,10 @@
 import { renderAtmosphereGrid } from './atmosphere.js';
 
 self.addEventListener('message', (event) => {
-  const { requestId, sunAltDeg, sunAzDeg, width = 128, height = 64, quality } = event.data;
+  const { requestId, sunAltDeg, sunAzDeg, width = 128, height = 64, quality, chunkSize } = event.data;
   try {
     const started = performance.now();
-    const grid = renderAtmosphereGrid({ width, height, sunAltDeg, sunAzDeg, quality });
+    const grid = renderAtmosphereGrid({ width, height, sunAltDeg, sunAzDeg, quality, chunkSize });
     const step = () => {
       try {
         if (!grid.run()) {
