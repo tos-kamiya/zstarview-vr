@@ -1,7 +1,7 @@
 # VR Time-Lapse Preview Plan
 
 Date: 2026-12-15
-Status: Planned (specification agreed; implementation and on-device Quest tuning pending)
+Status: Implemented locally (Phases 1–4 complete; on-device Quest verification and tuning pending)
 
 ## Goal
 

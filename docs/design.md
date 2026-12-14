@@ -45,6 +45,10 @@ This file is the orchestration center of the application.
 
 - [src/sky/gaia-background.js](/home/toshihiro/playground/zstarview-vr/src/sky/gaia-background.js)
   - bundled Gaia texture loading and Galactic-coordinate background material
+- [src/timelapse/session.js](/home/toshihiro/playground/zstarview-vr/src/timelapse/session.js)
+  - pure time-lapse configuration defaults, virtual time progression, solar-system trail ring buffers, HUD formatter, and adaptive budget guard
+- [src/timelapse/trails.js](/home/toshihiro/playground/zstarview-vr/src/timelapse/trails.js)
+  - GPU vertex-shader star-arc trails (`L0–L5`), preallocated spherical ribbon trails for solar-system bodies, and the peripheral VR time-lapse HUD
 - [src/asterisms/catalog.js](/home/toshihiro/playground/zstarview-vr/src/asterisms/catalog.js)
   - static asterism definitions
 - [src/asterisms/runtime.js](/home/toshihiro/playground/zstarview-vr/src/asterisms/runtime.js)
@@ -217,12 +221,13 @@ This separation is important because astronomical calculations operate in sky co
 
 ### Desktop Input
 
-Arrow keys adjust camera yaw and pitch.
+Arrow keys adjust camera yaw and pitch. Holding the unmodified `F` key runs the temporary time-lapse preview.
 
 ### VR Input
 
 Head movement controls the view. Holding a controller trigger makes object
-identification follow the controller's pointing direction.
+identification follow the controller's pointing direction. Holding a controller
+grip (`squeeze`) runs the temporary time-lapse preview.
 
 ### 5.8 Render Loop Responsibilities
 
@@ -422,3 +427,24 @@ This matches the broader intent of making the central sky view cleaner while pre
 - Pointer-driven center targeting improves intentional selection but adds another source of label-state transitions.
 - Very transparent panel styling keeps the panel unobtrusive, but also means the panel shape is intentionally subtle.
 - Keeping asterisms and DSO out of the panel reduced integration risk and kept the current implementation tractable.
+
+## 11. Time-Lapse Preview Design
+
+Time-lapse preview is split between pure session state in `src/timelapse/session.js`, Three.js trail and VR HUD rendering in `src/timelapse/trails.js`, and thin lifecycle/loop integration in `src/main.js`.
+
+### 11.1 Reference-Line Optimization
+
+For a fixed observer, the celestial equator and never-rises boundary are time-invariant in local horizontal coordinates and are now built once at startup. The ecliptic line is built once in equatorial coordinates and rotated with `equatorialRotation`, removing per-update horizon recomputation.
+
+### 11.2 3D Trail Rendering
+
+- **Star trails (`L0–L5`)**: Built once after loading `stars-data-base.bin` as a single `THREE.LineSegments` draw call (16 segments per star) in equatorial coordinates. Its vertex shader advances each star's right ascension by `+progress * uTrailAngleRad` around the celestial pole so the arc traces the star's past path while rotating with `equatorialRotation` at zero per-frame CPU geometry cost.
+- **Solar-system trails**: Built as preallocated spherical ribbon meshes (10 bodies: Sun, Moon, and `planetDefs`) using `tangent × radial` side vectors so ribbons face the viewer in both desktop and stereo XR without per-frame allocations.
+
+### 11.3 Adaptive Coarse Atmosphere
+
+When time-lapse begins, the normal `atmosphereTexture` is preserved without disposal and in-flight normal worker requests are invalidated. Time-lapse requests coarse grids (`32×16`, `viewSteps: 10`, `sunSteps: 6`, single chunk) whenever Sun altitude or azimuth moves past threshold (skipped in deep night `< -18°`). `AdaptiveBudgetGuard` monitors round-trip latency and falls back to `proceduralSky()` (`uAtmosphereReady = 0.0`) after consecutive over-budget updates or worker errors. Exiting time-lapse invalidates pending worker responses, disposes temporary time-lapse textures, and immediately restores the preserved normal texture.
+
+### 11.4 Peripheral VR Mini HUD
+
+In VR, `createVrTimelapseHud()` positions a `CanvasTexture` sprite ~20° below the headset forward gaze at 2.4 m so virtual time and elapsed offset remain readable without blocking the sky. Canvas redraws occur only when the formatted minute text changes.

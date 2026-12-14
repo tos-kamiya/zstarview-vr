@@ -170,7 +170,8 @@ Lake Yamanaka, southeast at 5° altitude at the Sagrada Família, northeast at �
 at the Taipei 101 Observatory, at 140° azimuth, 5° altitude at Manarola, and southwest at 5° altitude at
 Atlanta, and northeast at 5° altitude at Salar de Uyuni. The left and right arrow keys change
 azimuth. The up and down arrow keys change pitch, which is limited to 85°
-above and below the horizon.
+above and below the horizon. Holding the unmodified `F` key runs the temporary
+time-lapse preview while keeping arrow-key camera movement available.
 
 On entering VR, the direction the headset faces takes the current desktop
 azimuth; pitch follows the headset. Recentering the headset applies the
@@ -183,8 +184,9 @@ The application provides a HUD, in American English, with:
 - application title
 - the viewing site and magnitude limit, such as "Current sky over Salar de
   Uyuni · Stars to magnitude 7"
-- a usage hint for the arrow keys
+- a usage hint for the arrow keys and `F`-key time-lapse hold
 - an `Enter VR` / `Exit VR` action button
+- a temporary time-lapse indicator showing virtual date/time, elapsed offset, and scale while active
 - status text
 
 Status text is used for:
@@ -277,3 +279,30 @@ The current implementation does not change:
 - No desktop implementation of the ring panel at this time
 - No guide-line rendering from ring labels back to the sky objects at this time
 - No user-exposed configuration UI for the ring geometry or thresholds at this time
+
+## 14. Time-Lapse Preview
+
+Both Desktop mode and VR (`immersive-vr`) mode support a temporary hold-to-preview time-lapse.
+
+### 14.1 Triggers and Lifecycle
+
+- **Desktop mode**: Hold the unmodified `F` key (`!event.repeat`, no `Ctrl` / `Shift` / `Alt` / `Meta` modifier) to start; release `F` to return immediately to live time. Arrow-key camera movement remains enabled during the hold.
+- **VR mode**: Hold a controller grip button (`squeezestart` / `squeezeend`) on either controller. Holding both grips and releasing one keeps time-lapse active until all grips are released. Head tracking remains active.
+- Time-lapse does not start before mandatory startup assets finish loading or while a VR runtime warning splash is active.
+- Time-lapse ends automatically on desktop window blur or tab hide, on gripping controller disconnect, on XR session start/end, or when a VR runtime warning splash appears.
+
+### 14.2 Time Progression and Trails
+
+- Time advances forward only from the real start timestamp at an initial **500x** scale (provisional pending on-device Quest tuning).
+- Star bodies remain rendered through `Vmag <= 7.0`.
+- Star trails are rendered as 3D equatorial arcs for layers **`L0–L5` (`Vmag <= 5.40`, 2,355 stars)** over a provisional **60-minute** virtual steady-state window (~15°), fading smoothly from head to tail.
+- Sun, Moon, and planet positions, lunar phase, and apparent scale update every frame; their trails are rendered as 3D centerlines over the same virtual window, including below the horizon.
+- Solar-system labels retain the minimal presentation: no always-on world labels are added during time-lapse.
+
+### 14.3 Atmosphere, Layers, and HUD
+
+- During time-lapse, the normal atmosphere texture is preserved in memory while coarse, reduced-step atmosphere grids are requested from the worker on solar movement thresholds. If worker responses exceed budget or fail, the session falls back automatically to the procedural sky shader; releasing the trigger restores the preserved normal atmosphere texture immediately.
+- Gaia diffuse sky, the Earth guide (day/night shading, city lights, and night-side coastlines), and the ecliptic line update continuously with the virtual timestamp.
+- Terrain ridges, water lines, building roofs, horizon ring and ticks, cardinal labels, zenith/nadir, celestial poles, celestial equator, and the never-rises boundary remain visible as a stationary reference frame.
+- Asterisms, deep-sky objects, pointer hover circles, and the VR Center Label Ring Panel are hidden while time-lapse is active and restored on exit.
+- While active, virtual date/time, elapsed offset, and time scale (for example `2026-12-15 21:30  +03h 15m (x500)`) are shown in the desktop HUD and on a lightweight head-following peripheral HUD below the central view in VR.
