@@ -17,10 +17,11 @@ function parseCssColorToRgb01(colorStr) {
 export function createStarTrailsMesh({
   layers,
   maxLayerIndex = 5,
-  segmentsPerStar = 16,
+  segmentsPerStar = 36,
   radius = 446.5,
-  fadeExponent = 1.8,
-  baseOpacity = 0.78,
+  maxTrailAngleRad = Math.PI * 0.5,
+  halfLifeAngleRad = Math.PI * 0.125,
+  baseOpacity = 0.85,
 }) {
   const segCount = Math.max(2, Math.floor(segmentsPerStar));
   const selectedLayers = layers.slice(0, Math.min(layers.length, maxLayerIndex + 1));
@@ -40,7 +41,7 @@ export function createStarTrailsMesh({
     const pos = layer.positions;
     const col = layer.colors;
     const count = Math.floor(pos.length / 3);
-    const layerGain = Math.pow(Math.max(0.05, Number(layer.opacity) || 1), 0.65);
+    const layerGain = Math.pow(Math.max(0.05, Number(layer.opacity) || 1), 0.5);
 
     for (let i = 0; i < count; i += 1) {
       const pOff = i * 3;
@@ -86,9 +87,10 @@ export function createStarTrailsMesh({
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uTrailAngleRad: { value: 0 },
+      uMaxTrailAngleRad: { value: Math.max(1e-6, maxTrailAngleRad) },
+      uHalfLifeAngleRad: { value: Math.max(1e-6, halfLifeAngleRad) },
       uRadius: { value: radius },
       uBaseOpacity: { value: baseOpacity },
-      uFadeExponent: { value: fadeExponent },
     },
     vertexShader: `
       attribute vec3 color;
@@ -96,7 +98,7 @@ export function createStarTrailsMesh({
       uniform float uTrailAngleRad;
       uniform float uRadius;
       varying vec3 vColor;
-      varying float vProgress;
+      varying float vAgeAngleRad;
       void main() {
         float theta = aProgress * uTrailAngleRad;
         float c = cos(theta);
@@ -108,20 +110,26 @@ export function createStarTrailsMesh({
           position.z * c - position.x * s
         );
         vColor = color;
-        vProgress = aProgress;
+        vAgeAngleRad = theta;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(dir * uRadius, 1.0);
       }
     `,
     fragmentShader: `
       uniform float uBaseOpacity;
-      uniform float uFadeExponent;
+      uniform float uMaxTrailAngleRad;
+      uniform float uHalfLifeAngleRad;
       varying vec3 vColor;
-      varying float vProgress;
+      varying float vAgeAngleRad;
       void main() {
-        float tailFade = pow(clamp(1.0 - vProgress, 0.0, 1.0), uFadeExponent);
-        float alpha = uBaseOpacity * tailFade;
+        // Exponential half-life decay based on true elapsed angle (matches afterimage physics),
+        // plus a soft cutoff only near the full-window tail so short holds keep their starting point visible.
+        float decay = exp2(-vAgeAngleRad / uHalfLifeAngleRad);
+        float windowEdge = 1.0 - smoothstep(uMaxTrailAngleRad * 0.88, uMaxTrailAngleRad, vAgeAngleRad);
+        float alpha = uBaseOpacity * decay * windowEdge;
         if (alpha <= 0.004) discard;
         gl_FragColor = vec4(vColor, alpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }
     `,
     transparent: true,
@@ -141,9 +149,10 @@ export function createStarTrailsMesh({
 export function createBodyTrailsRenderer({
   bodyDefs,
   radius = 441.5,
-  maxSamples = 128,
-  baseOpacity = 0.9,
-  fadeExponent = 1.5,
+  maxSamples = 240,
+  windowVirtualSeconds = 6 * 3600,
+  halfLifeVirtualSeconds = 90 * 60,
+  baseOpacity = 0.92,
 }) {
   const group = new THREE.Group();
   group.visible = false;
@@ -184,7 +193,8 @@ export function createBodyTrailsRenderer({
       uniforms: {
         uColor: { value: new THREE.Color(r, g, b) },
         uBaseOpacity: { value: baseOpacity },
-        uFadeExponent: { value: fadeExponent },
+        uWindowSeconds: { value: Math.max(1e-6, windowVirtualSeconds) },
+        uHalfLifeSeconds: { value: Math.max(1e-6, halfLifeVirtualSeconds) },
       },
       vertexShader: `
         attribute float aProgress;
@@ -197,13 +207,18 @@ export function createBodyTrailsRenderer({
       fragmentShader: `
         uniform vec3 uColor;
         uniform float uBaseOpacity;
-        uniform float uFadeExponent;
+        uniform float uWindowSeconds;
+        uniform float uHalfLifeSeconds;
         varying float vProgress;
         void main() {
-          float tailFade = pow(clamp(1.0 - vProgress, 0.0, 1.0), uFadeExponent);
-          float alpha = uBaseOpacity * tailFade;
+          float ageSeconds = clamp(vProgress, 0.0, 1.0) * uWindowSeconds;
+          float decay = exp2(-ageSeconds / uHalfLifeSeconds);
+          float windowEdge = 1.0 - smoothstep(0.88, 1.0, vProgress);
+          float alpha = uBaseOpacity * decay * windowEdge;
           if (alpha <= 0.004) discard;
           gl_FragColor = vec4(uColor, alpha);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
         }
       `,
       side: THREE.DoubleSide,

@@ -9,16 +9,15 @@ export const SECONDS_PER_DAY = 24 * SECONDS_PER_HOUR;
 // Centralized defaults tuned for desktop and VR; adjust after on-device Quest testing.
 export const TIMELAPSE_CONFIG = Object.freeze({
   timeScale: 500,
-  trailWindowVirtualSeconds: 3 * SECONDS_PER_HOUR, // ~45 deg (~50% brightness at ~1h, matching desktop half-life)
-  planetTrailWindowVirtualSeconds: 3 * SECONDS_PER_HOUR,
+  trailWindowVirtualSeconds: 6 * SECONDS_PER_HOUR, // Max ~90 deg arc at steady state
+  planetTrailWindowVirtualSeconds: 6 * SECONDS_PER_HOUR,
+  trailHalfLifeVirtualSeconds: 90 * SECONDS_PER_MINUTE, // ~10.8s real time at 500x (~22.5 deg)
   starTrailMaxLayerIndex: 5, // L0-L5 (Vmag <= 5.40, 2,355 stars)
-  starTrailSegmentsPerStar: 24,
-  starTrailFadeExponent: 1.8,
+  starTrailSegmentsPerStar: 36,
   starTrailBaseOpacity: 0.85,
   planetSampleIntervalVirtualSeconds: 180, // 3 virtual minutes (~0.75 deg)
-  planetTrailMaxSamples: 180,
-  planetTrailFadeExponent: 1.5,
-  planetTrailBaseOpacity: 0.9,
+  planetTrailMaxSamples: 240,
+  planetTrailBaseOpacity: 0.92,
   sunMoonTrailWidthPx: 2.6,
   planetTrailWidthPx: 2.0,
   atmosphereCoarseWidth: 32,
@@ -143,6 +142,14 @@ export class TimelapseSession {
   get starTrailAngleRad() {
     const spanSeconds = Math.min(this.elapsedVirtualSeconds, this.config.trailWindowVirtualSeconds);
     return Math.max(0, spanSeconds) * SIDEREAL_ANGULAR_SPEED_RAD_PER_S;
+  }
+
+  get starTrailMaxAngleRad() {
+    return Math.max(1e-6, this.config.trailWindowVirtualSeconds) * SIDEREAL_ANGULAR_SPEED_RAD_PER_S;
+  }
+
+  get starTrailHalfLifeAngleRad() {
+    return Math.max(1e-6, this.config.trailHalfLifeVirtualSeconds) * SIDEREAL_ANGULAR_SPEED_RAD_PER_S;
   }
 
   recordBodySample(bodyKey, direction) {

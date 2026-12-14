@@ -15,7 +15,11 @@ import {
   loadEarthGuideTextures,
 } from './sky/earth-guide.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
-import { TIMELAPSE_CONFIG, TimelapseSession } from './timelapse/session.js';
+import {
+  SIDEREAL_ANGULAR_SPEED_RAD_PER_S,
+  TIMELAPSE_CONFIG,
+  TimelapseSession,
+} from './timelapse/session.js';
 import {
   createBodyTrailsRenderer,
   createStarTrailsMesh,
@@ -1268,7 +1272,8 @@ function addStarLayers(layers) {
     maxLayerIndex: TIMELAPSE_CONFIG.starTrailMaxLayerIndex,
     segmentsPerStar: TIMELAPSE_CONFIG.starTrailSegmentsPerStar,
     radius: SKY_RADIUS - 3.5,
-    fadeExponent: TIMELAPSE_CONFIG.starTrailFadeExponent,
+    maxTrailAngleRad: TIMELAPSE_CONFIG.trailWindowVirtualSeconds * SIDEREAL_ANGULAR_SPEED_RAD_PER_S,
+    halfLifeAngleRad: TIMELAPSE_CONFIG.trailHalfLifeVirtualSeconds * SIDEREAL_ANGULAR_SPEED_RAD_PER_S,
     baseOpacity: TIMELAPSE_CONFIG.starTrailBaseOpacity,
   });
   scene.add(starTrailsMesh);
@@ -1671,8 +1676,9 @@ const bodyTrailsRenderer = createBodyTrailsRenderer({
   ],
   radius: SYMBOL_RADIUS - 0.4,
   maxSamples: TIMELAPSE_CONFIG.planetTrailMaxSamples,
+  windowVirtualSeconds: TIMELAPSE_CONFIG.planetTrailWindowVirtualSeconds,
+  halfLifeVirtualSeconds: TIMELAPSE_CONFIG.trailHalfLifeVirtualSeconds,
   baseOpacity: TIMELAPSE_CONFIG.planetTrailBaseOpacity,
-  fadeExponent: TIMELAPSE_CONFIG.planetTrailFadeExponent,
 });
 scene.add(bodyTrailsRenderer.group);
 
