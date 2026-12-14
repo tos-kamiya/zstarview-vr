@@ -22,6 +22,7 @@ export function createAsterismRenderer({
   let asterismObjects = [];
   let asterismKeysBySourceId = new Map();
   let activeAsterism = null;
+  let visible = true;
 
   function createAsterismLineGroup(edgeCount, { color, opacity, lineWidthPx, renderOrder }) {
     const group = new THREE.Group();
@@ -121,7 +122,7 @@ export function createAsterismRenderer({
       updateLineGeometry(asterism.ambientLineGroup.children[i], starA, starB);
     }
 
-    asterism.ambientLineGroup.visible = true;
+    asterism.ambientLineGroup.visible = visible;
   }
 
   function refreshAmbientOverlays() {
@@ -130,12 +131,28 @@ export function createAsterismRenderer({
     }
   }
 
+  function setVisible(nextVisible) {
+    visible = Boolean(nextVisible);
+    for (const asterism of asterismObjects) {
+      if (asterism.ambientLineGroup) {
+        asterism.ambientLineGroup.visible = visible;
+      }
+      if (!visible) {
+        if (asterism.lineGroup) asterism.lineGroup.visible = false;
+        if (asterism.label) asterism.label.visible = false;
+      }
+    }
+    if (!visible) {
+      activeAsterism = null;
+    }
+  }
+
   function updateHover(hoveredStar, enableLabelRender) {
     for (const asterism of asterismObjects) {
       asterism.label.visible = false;
       if (asterism.lineGroup) asterism.lineGroup.visible = false;
     }
-    if (!enableLabelRender) {
+    if (!enableLabelRender || !visible) {
       activeAsterism = null;
       return;
     }
@@ -181,6 +198,7 @@ export function createAsterismRenderer({
   return {
     attach,
     refreshAmbientOverlays,
+    setVisible,
     updateHover,
     updateLineMaterialResolutions,
     getActiveAsterism,

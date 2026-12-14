@@ -94,6 +94,19 @@
         color: var(--accent);
       }
 
+      #timelapse-hud {
+        margin-top: 8px;
+        padding: 5px 10px;
+        border: 1px solid rgba(156, 216, 255, 0.55);
+        border-radius: 8px;
+        background: rgba(14, 34, 62, 0.72);
+        color: #eef6ff;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+      }
+
       .data-credit {
         color: var(--muted);
         font-size: 11px;
@@ -107,10 +120,11 @@
       <div id="hud">
         <h1>ZStarView VR</h1>
         <p id="viewing-location">Current sky over Tokyo Station · Stars to magnitude 7</p>
-        <p>Use the arrow keys to look around</p>
+        <p>Use the arrow keys to look around · Hold F for time-lapse</p>
         <div id="actions">
           <button id="enter-vr">Enter VR</button>
         </div>
+        <div id="timelapse-hud" hidden></div>
         <div id="status">Status: Desktop mode</div>
         <a id="osm-credit" class="data-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
         <a id="plateau-credit" class="data-credit" href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a>

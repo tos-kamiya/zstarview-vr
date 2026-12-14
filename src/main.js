@@ -15,6 +15,8 @@ import {
   loadEarthGuideTextures,
 } from './sky/earth-guide.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
+import { TIMELAPSE_CONFIG, TimelapseSession } from './timelapse/session.js';
+import { createBodyTrailsRenderer, createStarTrailsMesh } from './timelapse/trails.js';
 import packageJson from '../package.json';
 
 import { defaultLocation, locationRoutes } from './locations.js';
@@ -112,6 +114,7 @@ let labelBoundsCtx = null;
 const canvas = document.getElementById('scene');
 const statusEl = document.getElementById('status');
 const enterVrButton = document.getElementById('enter-vr');
+const timelapseHudEl = document.getElementById('timelapse-hud');
 
 const STAR_SIZE_BASELINE = 1.42;
 const STAR_SIZE_SCALE = 2.13;
@@ -1088,6 +1091,7 @@ const dsoObjects = [];
 let dsoLoadPromise = null;
 
 const starMeshes = [];
+let starTrailsMesh = null;
 
 function addStarLayers(layers) {
   for (const layer of layers) {
@@ -1096,6 +1100,20 @@ function addStarLayers(layers) {
     scene.add(mesh);
     starMeshes.push(mesh);
   }
+  if (starTrailsMesh) {
+    scene.remove(starTrailsMesh);
+    starTrailsMesh.geometry.dispose();
+    starTrailsMesh.material.dispose();
+  }
+  starTrailsMesh = createStarTrailsMesh({
+    layers,
+    maxLayerIndex: TIMELAPSE_CONFIG.starTrailMaxLayerIndex,
+    segmentsPerStar: TIMELAPSE_CONFIG.starTrailSegmentsPerStar,
+    radius: SKY_RADIUS - 3.5,
+    fadeExponent: TIMELAPSE_CONFIG.starTrailFadeExponent,
+    baseOpacity: TIMELAPSE_CONFIG.starTrailBaseOpacity,
+  });
+  scene.add(starTrailsMesh);
 }
 
 async function loadBaseStars() {
@@ -1483,6 +1501,23 @@ const planetObjects = planetDefs.map((def) => {
   return { ...def, marker, crosshair, label, hudLabel };
 });
 
+const bodyTrailsRenderer = createBodyTrailsRenderer({
+  bodyDefs: [
+    { key: 'Sun', color: 'rgba(255, 214, 120, 0.98)', halfWidthDeg: 0.14 },
+    { key: 'Moon', color: 'rgba(225, 232, 245, 0.98)', halfWidthDeg: 0.14 },
+    ...planetDefs.map((def) => ({
+      key: def.body,
+      color: def.color,
+      halfWidthDeg: 0.1,
+    })),
+  ],
+  radius: SYMBOL_RADIUS - 0.4,
+  maxSamples: TIMELAPSE_CONFIG.planetTrailMaxSamples,
+  baseOpacity: TIMELAPSE_CONFIG.planetTrailBaseOpacity,
+  fadeExponent: TIMELAPSE_CONFIG.planetTrailFadeExponent,
+});
+scene.add(bodyTrailsRenderer.group);
+
 function raDecToUnitVector(raHours, decDeg) {
   const ra = (raHours * Math.PI) / 12.0;
   const dec = THREE.MathUtils.degToRad(decDeg);
@@ -1835,11 +1870,14 @@ function computeEquatorialRotation(when) {
   equatorialRotation.setFromRotationMatrix(equatorialBasisMatrix);
 }
 
-function updateStarfieldOrientation(when) {
+function updateStarfieldOrientation(when, { timelapse = false } = {}) {
   computeEquatorialRotation(when);
 
   for (const mesh of starMeshes) {
     mesh.quaternion.copy(equatorialRotation);
+  }
+  if (starTrailsMesh) {
+    starTrailsMesh.quaternion.copy(equatorialRotation);
   }
   eclipticLine.quaternion.copy(equatorialRotation);
 
@@ -1853,6 +1891,8 @@ function updateStarfieldOrientation(when) {
     const poleWorld = poleEq.applyQuaternion(equatorialRotation).normalize();
     pole.marker.position.copy(poleWorld.multiplyScalar(SYMBOL_RADIUS));
   }
+
+  if (timelapse) return;
 
   for (const star of famousStarObjects) {
     star.worldDirection.copy(star.equatorialDirection).applyQuaternion(equatorialRotation).normalize();
@@ -1922,9 +1962,9 @@ function placeBodySprite({ body, sprite, when, minAlt = -0.8, alwaysVisible = fa
   return { dist: equ.dist, altitude: hor.altitude, azimuth: hor.azimuth, mag };
 }
 
-function updateSolarSystemMarkers(when = new Date()) {
+function updateSolarSystemMarkers(when = new Date(), { timelapse = false, timelapseState = null } = {}) {
   const now = when;
-  updateStarfieldOrientation(now);
+  updateStarfieldOrientation(now, { timelapse });
 
   const sunPos = placeBodySprite({ body: 'Sun', sprite: sunSprite, when: now, alwaysVisible: true });
   const moonPos = placeBodySprite({ body: 'Moon', sprite: moonSprite, when: now, alwaysVisible: true });
@@ -1935,6 +1975,9 @@ function updateSolarSystemMarkers(when = new Date()) {
     sunLabel.visible = false;
     setLabelAnchor(sunLabel, altAzToVector(sunPos.altitude + LABEL_ALT_OFFSET_DEG, sunPos.azimuth, SYMBOL_RADIUS));
     const sunDir = altAzToVector(sunPos.altitude, sunPos.azimuth, 1.0).normalize();
+    if (timelapse && timelapseState) {
+      timelapseState.recordBodySample('Sun', [sunDir.x, sunDir.y, sunDir.z]);
+    }
     skyMaterial.uniforms.uSunDir.value.copy(sunDir);
     skyMaterial.uniforms.uSunAltDeg.value = sunPos.altitude;
     if (gaiaBackground) gaiaBackground.material.uniforms.uSunAltitude.value = sunPos.altitude;
@@ -1950,6 +1993,9 @@ function updateSolarSystemMarkers(when = new Date()) {
     const scale = spriteScaleFromAngularDiameter(deg, SYMBOL_RADIUS);
     moonSprite.scale.set(scale, scale, 1.0);
     const moonDirection = altAzToVector(moonPos.altitude, moonPos.azimuth, 1.0).normalize();
+    if (timelapse && timelapseState) {
+      timelapseState.recordBodySample('Moon', [moonDirection.x, moonDirection.y, moonDirection.z]);
+    }
     const sunDirection = altAzToVector(sunPos.altitude, sunPos.azimuth, 1.0).normalize();
     const north = raDecToUnitVector(0, 90).applyQuaternion(equatorialRotation);
     north.addScaledVector(moonDirection, -north.dot(moonDirection)).normalize();
@@ -1963,15 +2009,19 @@ function updateSolarSystemMarkers(when = new Date()) {
     ).normalize();
     moonLabel.visible = false;
     setLabelAnchor(moonLabel, altAzToVector(moonPos.altitude + LABEL_ALT_OFFSET_DEG, moonPos.azimuth, SYMBOL_RADIUS));
-    zenithMarker.scale.set(scale, scale, 1.0);
-    nadirMarker.scale.set(scale, scale, 1.0);
-    updateHorizonTicksByAngularSize(deg * 2.0);
+    if (!timelapse) {
+      zenithMarker.scale.set(scale, scale, 1.0);
+      nadirMarker.scale.set(scale, scale, 1.0);
+      updateHorizonTicksByAngularSize(deg * 2.0);
+    }
   } else {
     moonLabel.visible = false;
-    const fallbackScale = spriteScaleFromAngularDiameter(0.52, SYMBOL_RADIUS);
-    zenithMarker.scale.set(fallbackScale, fallbackScale, 1.0);
-    nadirMarker.scale.set(fallbackScale, fallbackScale, 1.0);
-    updateHorizonTicksByAngularSize(1.04);
+    if (!timelapse) {
+      const fallbackScale = spriteScaleFromAngularDiameter(0.52, SYMBOL_RADIUS);
+      zenithMarker.scale.set(fallbackScale, fallbackScale, 1.0);
+      nadirMarker.scale.set(fallbackScale, fallbackScale, 1.0);
+      updateHorizonTicksByAngularSize(1.04);
+    }
   }
 
   for (const planet of planetObjects) {
@@ -1980,6 +2030,11 @@ function updateSolarSystemMarkers(when = new Date()) {
       planet.crosshair.visible = false;
       planet.label.visible = false;
       continue;
+    }
+
+    if (timelapse && timelapseState) {
+      const planetDir = altAzToVector(pos.altitude, pos.azimuth, 1.0).normalize();
+      timelapseState.recordBodySample(planet.body, [planetDir.x, planetDir.y, planetDir.z]);
     }
 
         if (pos.mag != null) {
@@ -2322,8 +2377,13 @@ function applyLabelLayout() {
 let lastSolarUpdateMs = 0;
 let vrSplashSprite = null;
 let vrSplashUntilMs = 0;
+let vrSplashWarningActive = false;
 
 let session = null;
+let appReady = false;
+let timelapseSession = null;
+let lastTimelapseHudUpdateMs = 0;
+let lastTimelapseHudText = '';
 
 function setStatus(text) {
   statusEl.textContent = `Status: v${APP_VERSION} | ${text}`;
@@ -2334,10 +2394,12 @@ function clearVrSplash() {
   scene.remove(vrSplashSprite);
   vrSplashSprite = null;
   vrSplashUntilMs = 0;
+  vrSplashWarningActive = false;
 }
 
 function showVrSplash(text, durationMs) {
   clearVrSplash();
+  vrSplashWarningActive = String(text || '').includes('Runtime warning');
   vrSplashSprite = createVrSplashSprite(text);
   scene.add(vrSplashSprite);
   vrSplashUntilMs = Number.isFinite(durationMs) ? performance.now() + durationMs : Number.POSITIVE_INFINITY;
@@ -2446,13 +2508,94 @@ function requestXrHeadingAlignment() {
   xrHeadingAligned = false;
 }
 
+function updateTimelapseHud(nowMs, force = false) {
+  if (!timelapseSession) {
+    if (timelapseHudEl) timelapseHudEl.hidden = true;
+    lastTimelapseHudText = '';
+    return;
+  }
+  if (!force && (nowMs - lastTimelapseHudUpdateMs) < TIMELAPSE_CONFIG.hudMinUpdateIntervalMs) {
+    return;
+  }
+  const text = timelapseSession.formatHudText();
+  if (force || text !== lastTimelapseHudText) {
+    lastTimelapseHudText = text;
+    if (timelapseHudEl) {
+      timelapseHudEl.textContent = text;
+      timelapseHudEl.hidden = false;
+    }
+  }
+  lastTimelapseHudUpdateMs = nowMs;
+}
+
+function startTimelapse(nowMs = performance.now()) {
+  if (timelapseSession || !appReady || vrSplashWarningActive) return;
+  timelapseSession = new TimelapseSession({
+    startDate: new Date(),
+    startPerfMs: nowMs,
+  });
+
+  dsoGroup.visible = false;
+  for (const dso of dsoObjects) {
+    dso.hoverOutline.visible = false;
+    dso.label.visible = false;
+  }
+  for (const star of famousStarObjects) {
+    star.label.visible = false;
+  }
+  hoveredAsterismStar = null;
+  asterismRenderer.setVisible(false);
+  for (const ring of pointerHoverCircles) {
+    ring.visible = false;
+  }
+  vrCenterLabelPanel.visible = false;
+  updateVrCenterTargetRings(null);
+
+  bodyTrailsRenderer.clear();
+  bodyTrailsRenderer.group.visible = true;
+  if (starTrailsMesh) {
+    starTrailsMesh.material.uniforms.uTrailAngleRad.value = 0;
+    starTrailsMesh.visible = true;
+  }
+
+  updateSolarSystemMarkers(timelapseSession.currentDate, {
+    timelapse: true,
+    timelapseState: timelapseSession,
+  });
+  bodyTrailsRenderer.updateFromSession(timelapseSession);
+  updateTimelapseHud(nowMs, true);
+}
+
+function stopTimelapse() {
+  if (!timelapseSession) return;
+  timelapseSession = null;
+
+  if (starTrailsMesh) {
+    starTrailsMesh.visible = false;
+    starTrailsMesh.material.uniforms.uTrailAngleRad.value = 0;
+  }
+  bodyTrailsRenderer.group.visible = false;
+  bodyTrailsRenderer.clear();
+  if (timelapseHudEl) timelapseHudEl.hidden = true;
+  lastTimelapseHudText = '';
+
+  dsoGroup.visible = true;
+  asterismRenderer.setVisible(true);
+
+  updateSolarSystemMarkers(new Date());
+  lastSolarUpdateMs = performance.now();
+  lastLabelLayoutMs = 0;
+}
+
 renderer.xr.addEventListener('sessionstart', () => {
+  stopTimelapse();
   xrBaseReferenceSpace = renderer.xr.getReferenceSpace();
   xrBaseReferenceSpace?.addEventListener('reset', requestXrHeadingAlignment);
   xrHeadingAligned = false;
 });
 
 renderer.xr.addEventListener('sessionend', () => {
+  stopTimelapse();
   xrBaseReferenceSpace?.removeEventListener('reset', requestXrHeadingAlignment);
   xrBaseReferenceSpace = null;
   xrHeadingAligned = false;
@@ -2482,6 +2625,15 @@ function alignXrHeading(xrFrame) {
 window.addEventListener('keydown', (event) => {
   if (renderer.xr.isPresenting) return;
 
+  if ((event.key === 'f' || event.key === 'F')
+    && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
+    event.preventDefault();
+    if (!event.repeat) {
+      startTimelapse(performance.now());
+    }
+    return;
+  }
+
   let handled = true;
   switch (event.key) {
     case 'ArrowLeft':
@@ -2506,11 +2658,40 @@ window.addEventListener('keydown', (event) => {
   applyDesktopLook();
 });
 
+window.addEventListener('keyup', (event) => {
+  if (event.key === 'f' || event.key === 'F') {
+    stopTimelapse();
+  }
+});
+
+window.addEventListener('blur', () => {
+  stopTimelapse();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopTimelapse();
+  }
+});
+
 renderer.setAnimationLoop((_time, xrFrame) => {
   try {
     const nowMs = performance.now();
     let forceLabelRelayout = false;
-    if (nowMs - lastSolarUpdateMs > SOLAR_UPDATE_INTERVAL_MS) {
+    if (timelapseSession) {
+      safeCall('updateTimelapse', () => {
+        const virtualDate = timelapseSession.advanceToPerfMs(nowMs);
+        updateSolarSystemMarkers(virtualDate, {
+          timelapse: true,
+          timelapseState: timelapseSession,
+        });
+        if (starTrailsMesh) {
+          starTrailsMesh.material.uniforms.uTrailAngleRad.value = timelapseSession.starTrailAngleRad;
+        }
+        bodyTrailsRenderer.updateFromSession(timelapseSession);
+        updateTimelapseHud(nowMs);
+      });
+    } else if (nowMs - lastSolarUpdateMs > SOLAR_UPDATE_INTERVAL_MS) {
       safeCall('updateSolarSystemMarkers', () => updateSolarSystemMarkers());
       lastSolarUpdateMs = nowMs;
       // Prevent one-frame snap to anchor when body anchors refresh.
@@ -2527,6 +2708,8 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       for (const mesh of starMeshes) {
         mesh.position.copy(camera.position);
       }
+      if (starTrailsMesh) starTrailsMesh.position.copy(camera.position);
+      bodyTrailsRenderer.group.position.copy(camera.position);
       dsoGroup.position.copy(camera.position);
       solarSystemGroup.position.copy(camera.position);
       skyGuideGroup.position.copy(camera.position);
@@ -2549,12 +2732,16 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       for (const mesh of starMeshes) {
         mesh.position.copy(sky.position);
       }
+      if (starTrailsMesh) starTrailsMesh.position.copy(sky.position);
+      bodyTrailsRenderer.group.position.copy(sky.position);
       dsoGroup.position.copy(sky.position);
       solarSystemGroup.position.copy(sky.position);
       skyGuideGroup.position.copy(sky.position);
       if (gaiaBackground) gaiaBackground.position.copy(sky.position);
 
-      safeCall('updateVrCenterLabelPanelTransform', () => updateVrCenterLabelPanelTransform());
+      if (!timelapseSession) {
+        safeCall('updateVrCenterLabelPanelTransform', () => updateVrCenterLabelPanelTransform());
+      }
 
       if (vrSplashSprite) {
         if (nowMs > vrSplashUntilMs) {
@@ -2572,14 +2759,16 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       updateVrCenterTargetRings(null);
     }
 
-    if (forceLabelRelayout || (nowMs - lastLabelLayoutMs) >= LABEL_LAYOUT_INTERVAL_MS) {
-      safeCall('updateDsoHoverLabels', () => updateDsoHoverLabels(xrFrame));
-      safeCall('updateFamousStarHoverLabels', () => updateFamousStarHoverLabels(xrFrame));
-      safeCall('updateAsterismHoverOverlay', () => updateAsterismHoverOverlay());
-      safeCall('applyLabelLayout', () => applyLabelLayout());
-      lastLabelLayoutMs = nowMs;
+    if (!timelapseSession) {
+      if (forceLabelRelayout || (nowMs - lastLabelLayoutMs) >= LABEL_LAYOUT_INTERVAL_MS) {
+        safeCall('updateDsoHoverLabels', () => updateDsoHoverLabels(xrFrame));
+        safeCall('updateFamousStarHoverLabels', () => updateFamousStarHoverLabels(xrFrame));
+        safeCall('updateAsterismHoverOverlay', () => updateAsterismHoverOverlay());
+        safeCall('applyLabelLayout', () => applyLabelLayout());
+        lastLabelLayoutMs = nowMs;
+      }
+      safeCall('updatePointerHoverCircles', () => updatePointerHoverCircles(xrFrame));
     }
-    safeCall('updatePointerHoverCircles', () => updatePointerHoverCircles(xrFrame));
   } catch (error) {
     reportRuntimeWarning('animationLoop', error);
   }
@@ -2606,6 +2795,7 @@ async function bootstrap() {
     return;
   }
   updateSolarSystemMarkers();
+  appReady = true;
   await prepareVrButton();
   if (gaiaBackgroundFailed) {
     setStatus('Diffuse sky unavailable; continuing with star field');
