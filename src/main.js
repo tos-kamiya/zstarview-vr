@@ -1743,6 +1743,18 @@ const neverRisesBoundary = new THREE.LineLoop(
 skyGuideGroup.add(neverRisesBoundary);
 
 const initialReferenceLineTime = new Date();
+if (Math.abs(activeLocation.lat) < 1e-5) {
+  neverRisesBoundary.visible = false;
+} else {
+  const boundaryDec = activeLocation.lat >= 0 ? activeLocation.lat - 90 : activeLocation.lat + 90;
+  const boundaryPoints = [];
+  for (let ra = 0; ra < 360; ra += 1) {
+    const { alt, az } = raDecToAltAz(ra / 15, boundaryDec, initialReferenceLineTime, observer);
+    boundaryPoints.push(altAzToVector(alt, az, SYMBOL_RADIUS - 0.8));
+  }
+  neverRisesGeometry.setFromPoints(boundaryPoints);
+  neverRisesBoundary.visible = true;
+}
 
 for (let i = 0; i < 2; i += 1) {
   const ring = createCircleOutlineSprite('rgba(255, 255, 255, 0.98)');
@@ -1762,25 +1774,32 @@ for (let i = 0; i < 10; i += 1) {
   vrCenterTargetRings.push(ring);
 }
 
-const eclipticLine = buildLineOnSky(
-  360,
-  (t) => {
-    const lon = t * 360.0;
+// Ecliptic is fixed in equatorial coordinates and rotated with equatorialRotation.
+const eclipticLine = (() => {
+  const points = [];
+  for (let i = 0; i < 360; i += 1) {
+    const lon = (i / 360) * 360.0;
     const { raHours, decDeg } = eclipticLonToRaDec(lon);
-    return raDecToAltAz(raHours, decDeg, initialReferenceLineTime, observer);
-  },
-  SYMBOL_RADIUS - 1,
-  new THREE.LineDashedMaterial({
-    color: 0x806925,
-    dashSize: 3.8,
-    gapSize: 2.6,
-    transparent: true,
-    opacity: 0.9,
-    depthTest: false,
-  })
-);
+    points.push(raDecToUnitVector(raHours, decDeg).multiplyScalar(SYMBOL_RADIUS - 1));
+  }
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  const line = new THREE.LineLoop(
+    geometry,
+    new THREE.LineDashedMaterial({
+      color: 0x806925,
+      dashSize: 3.8,
+      gapSize: 2.6,
+      transparent: true,
+      opacity: 0.9,
+      depthTest: false,
+    }),
+  );
+  line.computeLineDistances();
+  return line;
+})();
 skyGuideGroup.add(eclipticLine);
 
+// Celestial equator is time-invariant in local horizontal coordinates for a fixed observer.
 const celestialEquatorLine = buildLineOnSky(
   240,
   (t) => {
@@ -1798,27 +1817,6 @@ const celestialEquatorLine = buildLineOnSky(
   })
 );
 skyGuideGroup.add(celestialEquatorLine);
-
-function rebuildReferenceLines(now) {
-  const eclPts = [];
-  for (let i = 0; i < 360; i += 1) {
-    const lon = (i / 360) * 360.0;
-    const { raHours, decDeg } = eclipticLonToRaDec(lon);
-    const { alt, az } = raDecToAltAz(raHours, decDeg, now, observer);
-    eclPts.push(altAzToVector(alt, az, SYMBOL_RADIUS - 1));
-  }
-  eclipticLine.geometry.setFromPoints(eclPts);
-  eclipticLine.computeLineDistances();
-
-  const eqPts = [];
-  for (let i = 0; i < 240; i += 1) {
-    const ra = (i / 240) * 24.0;
-    const { alt, az } = raDecToAltAz(ra, 0.0, now, observer);
-    eqPts.push(altAzToVector(alt, az, SYMBOL_RADIUS - 1));
-  }
-  celestialEquatorLine.geometry.setFromPoints(eqPts);
-  celestialEquatorLine.computeLineDistances();
-}
 
 function computeEquatorialRotation(when) {
   const basisXAltAz = raDecToAltAz(0.0, 0.0, when, observer);
@@ -1843,30 +1841,17 @@ function updateStarfieldOrientation(when) {
   for (const mesh of starMeshes) {
     mesh.quaternion.copy(equatorialRotation);
   }
+  eclipticLine.quaternion.copy(equatorialRotation);
 
   worldToEquatorialMatrix3.setFromMatrix4(equatorialBasisMatrix).invert();
   if (gaiaBackground) {
     gaiaBackground.material.uniforms.uWorldToEquatorial.value.copy(worldToEquatorialMatrix3);
   }
 
-  const lat = activeLocation.lat;
-
   for (const pole of celestialPoleMarkers) {
     const poleEq = raDecToUnitVector(0, pole.decDeg);
     const poleWorld = poleEq.applyQuaternion(equatorialRotation).normalize();
     pole.marker.position.copy(poleWorld.multiplyScalar(SYMBOL_RADIUS));
-  }
-  const boundaryDec = lat >= 0 ? lat - 90 : lat + 90;
-  if (Math.abs(lat) < 1e-5) {
-    neverRisesBoundary.visible = false;
-  } else {
-    const boundaryPoints = [];
-    for (let ra = 0; ra < 360; ra += 1) {
-      const { alt, az } = raDecToAltAz(ra / 15, boundaryDec, when, observer);
-      boundaryPoints.push(altAzToVector(alt, az, SYMBOL_RADIUS - 0.8));
-    }
-    neverRisesGeometry.setFromPoints(boundaryPoints);
-    neverRisesBoundary.visible = true;
   }
 
   for (const star of famousStarObjects) {
@@ -1937,10 +1922,9 @@ function placeBodySprite({ body, sprite, when, minAlt = -0.8, alwaysVisible = fa
   return { dist: equ.dist, altitude: hor.altitude, azimuth: hor.azimuth, mag };
 }
 
-function updateSolarSystemMarkers() {
-  const now = new Date();
+function updateSolarSystemMarkers(when = new Date()) {
+  const now = when;
   updateStarfieldOrientation(now);
-  rebuildReferenceLines(now);
 
   const sunPos = placeBodySprite({ body: 'Sun', sprite: sunSprite, when: now, alwaysVisible: true });
   const moonPos = placeBodySprite({ body: 'Moon', sprite: moonSprite, when: now, alwaysVisible: true });
