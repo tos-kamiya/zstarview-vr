@@ -304,3 +304,96 @@ export function createBodyTrailsRenderer({
 
   return { group, updateFromSession, clear };
 }
+
+// Lightweight head-following peripheral HUD for VR time-lapse status.
+export function createVrTimelapseHud({
+  distanceM = 2.4,
+  downwardAngleDeg = 20.0,
+  widthM = 0.76,
+  heightM = 0.1425,
+} = {}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 192;
+  const ctx = canvas.getContext('2d');
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = false;
+
+  const material = new THREE.SpriteMaterial({
+    map: texture,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+  });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(widthM, heightM, 1.0);
+  sprite.renderOrder = 1005;
+  sprite.frustumCulled = false;
+  sprite.visible = false;
+
+  const downRad = THREE.MathUtils.degToRad(downwardAngleDeg);
+  const localDir = new THREE.Vector3(0, -Math.sin(downRad), -Math.cos(downRad)).normalize();
+  const worldHeadPos = new THREE.Vector3();
+  const worldHeadQuat = new THREE.Quaternion();
+  const worldOffsetDir = new THREE.Vector3();
+  let lastText = '';
+
+  function setText(text) {
+    const nextText = String(text || '');
+    if (nextText === lastText) return;
+    lastText = nextText;
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 10;
+    const r = 34;
+    ctx.fillStyle = 'rgba(8, 16, 32, 0.74)';
+    ctx.strokeStyle = 'rgba(156, 216, 255, 0.58)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(pad + r, pad);
+    ctx.lineTo(w - pad - r, pad);
+    ctx.quadraticCurveTo(w - pad, pad, w - pad, pad + r);
+    ctx.lineTo(w - pad, h - pad - r);
+    ctx.quadraticCurveTo(w - pad, h - pad, w - pad - r, h - pad);
+    ctx.lineTo(pad + r, h - pad);
+    ctx.quadraticCurveTo(pad, h - pad, pad, h - pad - r);
+    ctx.lineTo(pad, pad + r);
+    ctx.quadraticCurveTo(pad, pad, pad + r, pad);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = 'bold 54px "Noto Sans", "Noto Sans JP", "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = 'rgba(2, 10, 22, 0.9)';
+    ctx.fillStyle = 'rgba(238, 246, 255, 0.98)';
+    ctx.strokeText(nextText, w / 2, h / 2 + 2);
+    ctx.fillText(nextText, w / 2, h / 2 + 2);
+
+    texture.needsUpdate = true;
+  }
+
+  function updateTransform(xrCamera) {
+    if (!sprite.visible || !xrCamera) return;
+    worldHeadPos.setFromMatrixPosition(xrCamera.matrixWorld);
+    worldHeadQuat.setFromRotationMatrix(xrCamera.matrixWorld);
+    worldOffsetDir.copy(localDir).applyQuaternion(worldHeadQuat).normalize();
+    sprite.position.copy(worldHeadPos).addScaledVector(worldOffsetDir, distanceM);
+    sprite.quaternion.copy(worldHeadQuat);
+  }
+
+  function setVisible(nextVisible) {
+    sprite.visible = Boolean(nextVisible);
+  }
+
+  return { sprite, setText, updateTransform, setVisible };
+}

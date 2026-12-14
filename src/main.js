@@ -16,7 +16,11 @@ import {
 } from './sky/earth-guide.js';
 import { createGaiaBackground, loadGaiaTexture } from './sky/gaia-background.js';
 import { TIMELAPSE_CONFIG, TimelapseSession } from './timelapse/session.js';
-import { createBodyTrailsRenderer, createStarTrailsMesh } from './timelapse/trails.js';
+import {
+  createBodyTrailsRenderer,
+  createStarTrailsMesh,
+  createVrTimelapseHud,
+} from './timelapse/trails.js';
 import packageJson from '../package.json';
 
 import { defaultLocation, locationRoutes } from './locations.js';
@@ -230,6 +234,7 @@ function createControllerPointerLine() {
 }
 
 const vrControllers = [];
+const activeSqueezeControllers = new Set();
 
 for (let i = 0; i < 2; i += 1) {
   const controller = renderer.xr.getController(i);
@@ -241,6 +246,9 @@ for (let i = 0; i < 2; i += 1) {
   controller.addEventListener('disconnected', () => {
     pointerLine.visible = false;
     controller.userData.isSelecting = false;
+    if (activeSqueezeControllers.delete(controller) && activeSqueezeControllers.size === 0 && renderer.xr.isPresenting) {
+      stopTimelapse();
+    }
   });
   controller.addEventListener('selectstart', () => {
     controller.userData.isSelecting = true;
@@ -248,9 +256,25 @@ for (let i = 0; i < 2; i += 1) {
   controller.addEventListener('selectend', () => {
     controller.userData.isSelecting = false;
   });
+  controller.addEventListener('squeezestart', () => {
+    if (!renderer.xr.isPresenting) return;
+    activeSqueezeControllers.add(controller);
+    if (!timelapseSession) {
+      startTimelapse(performance.now());
+    }
+  });
+  controller.addEventListener('squeezeend', () => {
+    activeSqueezeControllers.delete(controller);
+    if (activeSqueezeControllers.size === 0 && renderer.xr.isPresenting) {
+      stopTimelapse();
+    }
+  });
   vrControllers.push(controller);
   scene.add(controller);
 }
+
+const vrTimelapseHud = createVrTimelapseHud();
+scene.add(vrTimelapseHud.sprite);
 
 function createStarfieldFromLayer(layer, radius) {
   const srcPos = layer.positions;
@@ -2554,6 +2578,7 @@ function reportRuntimeWarning(context, error) {
   lastRuntimeWarning = text;
   setStatus(`Runtime warning (${text})`);
   if (renderer.xr.isPresenting) {
+    stopTimelapse();
     showVrSplash(`Runtime warning\n${text}\n(capture this screen)`, Number.POSITIVE_INFINITY);
   }
 }
@@ -2653,9 +2678,12 @@ function requestXrHeadingAlignment() {
 function updateTimelapseHud(nowMs, force = false) {
   if (!timelapseSession) {
     if (timelapseHudEl) timelapseHudEl.hidden = true;
+    vrTimelapseHud.setVisible(false);
     lastTimelapseHudText = '';
     return;
   }
+  const inXr = renderer.xr.isPresenting;
+  vrTimelapseHud.setVisible(inXr);
   if (!force && (nowMs - lastTimelapseHudUpdateMs) < TIMELAPSE_CONFIG.hudMinUpdateIntervalMs) {
     return;
   }
@@ -2666,6 +2694,7 @@ function updateTimelapseHud(nowMs, force = false) {
       timelapseHudEl.textContent = text;
       timelapseHudEl.hidden = false;
     }
+    vrTimelapseHud.setText(text);
   }
   lastTimelapseHudUpdateMs = nowMs;
 }
@@ -2710,7 +2739,11 @@ function startTimelapse(nowMs = performance.now()) {
 }
 
 function stopTimelapse() {
-  if (!timelapseSession) return;
+  activeSqueezeControllers.clear();
+  if (!timelapseSession) {
+    vrTimelapseHud.setVisible(false);
+    return;
+  }
   timelapseSession = null;
 
   if (starTrailsMesh) {
@@ -2720,6 +2753,7 @@ function stopTimelapse() {
   bodyTrailsRenderer.group.visible = false;
   bodyTrailsRenderer.clear();
   if (timelapseHudEl) timelapseHudEl.hidden = true;
+  vrTimelapseHud.setVisible(false);
   lastTimelapseHudText = '';
   endTimelapseAtmosphere();
 
@@ -2885,6 +2919,10 @@ renderer.setAnimationLoop((_time, xrFrame) => {
 
       if (!timelapseSession) {
         safeCall('updateVrCenterLabelPanelTransform', () => updateVrCenterLabelPanelTransform());
+        vrTimelapseHud.setVisible(false);
+      } else {
+        vrTimelapseHud.setVisible(true);
+        safeCall('updateVrTimelapseHudTransform', () => vrTimelapseHud.updateTransform(xrCam));
       }
 
       if (vrSplashSprite) {
@@ -2900,6 +2938,7 @@ renderer.setAnimationLoop((_time, xrFrame) => {
       }
     } else {
       vrCenterLabelPanel.visible = false;
+      vrTimelapseHud.setVisible(false);
       updateVrCenterTargetRings(null);
     }
 
