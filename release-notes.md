@@ -3,6 +3,14 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.33 - 2026-12-15
+
+- Add a 500x forward time-lapse preview with 3D star and solar-system trails,
+  triggered by holding a controller grip button in VR or holding `F` on desktop
+  and returning immediately to live time on release.
+- Add adaptive coarse atmosphere updates with automatic procedural sky fallback
+  and a time-lapse HUD in both VR and desktop modes.
+
 ## 0.10.32 - 2026-12-13
 
 - Switch the bundled Gaia diffuse sky background from EDR3 to Gaia DR4 and
