@@ -1,6 +1,6 @@
 # zstarview-vr
 
-Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
+Experimental WebXR port of the Python sky viewer “zstarview”.
 
 <table>
   <tr>

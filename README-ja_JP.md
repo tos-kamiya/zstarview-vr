@@ -1,7 +1,6 @@
 # zstarview-vr
 
-AI支援により開発された Python 製星空ビューア「zstarview」を
-WebXR へ移植する実験的プロトタイプです。
+Python 製星空ビューア「zstarview」を WebXR へ移植する実験的プロトタイプです。
 
 <table>
   <tr>
