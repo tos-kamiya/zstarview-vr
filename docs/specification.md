@@ -184,7 +184,7 @@ The application provides a HUD, in American English, with:
 - application title
 - the viewing site and magnitude limit, such as "Current sky over Salar de
   Uyuni · Stars to magnitude 7"
-- a usage hint for the arrow keys and `F`-key time-lapse hold
+- a usage hint for the arrow keys, `F`-key time-lapse hold, and VR grip button (middle finger) time-lapse hold
 - an `Enter VR` / `Exit VR` action button
 - a temporary time-lapse indicator showing virtual date/time, elapsed offset, and scale while active
 - status text
@@ -287,7 +287,7 @@ Both Desktop mode and VR (`immersive-vr`) mode support a temporary hold-to-previ
 ### 14.1 Triggers and Lifecycle
 
 - **Desktop mode**: Hold the unmodified `F` key (`!event.repeat`, no `Ctrl` / `Shift` / `Alt` / `Meta` modifier) to start; release `F` to return immediately to live time. Arrow-key camera movement remains enabled during the hold.
-- **VR mode**: Hold a controller grip button (`squeezestart` / `squeezeend`) on either controller. Holding both grips and releasing one keeps time-lapse active until all grips are released. Head tracking remains active.
+- **VR mode**: Hold a controller grip button (middle finger; `squeezestart` / `squeezeend`) on either controller. Holding both grips and releasing one keeps time-lapse active until all grips are released. Head tracking remains active. Entering VR also shows a brief splash hint naming the grip button (middle finger) control.
 - Time-lapse does not start before mandatory startup assets finish loading or while a VR runtime warning splash is active.
 - Time-lapse ends automatically on desktop window blur or tab hide, on gripping controller disconnect, on XR session start/end, or when a VR runtime warning splash appears.
 

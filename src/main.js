@@ -788,11 +788,12 @@ function setLabelAnchor(sprite, position) {
   sprite.position.copy(position);
 }
 
-function createVrSplashSprite(text) {
+function createVrSplashSprite(text, subtitle = '') {
   const isWarning = String(text || '').includes('Runtime warning');
+  const hasSubtitle = !isWarning && Boolean(subtitle);
   const cnv = document.createElement('canvas');
   cnv.width = isWarning ? 1700 : 1280;
-  cnv.height = isWarning ? 860 : 320;
+  cnv.height = isWarning ? 860 : (hasSubtitle ? 380 : 320);
   const ctx = cnv.getContext('2d');
   ctx.clearRect(0, 0, cnv.width, cnv.height);
 
@@ -828,8 +829,23 @@ function createVrSplashSprite(text) {
   ctx.strokeStyle = 'rgba(2, 10, 22, 0.9)';
   ctx.lineWidth = 11;
   if (!isWarning) {
-    ctx.strokeText(text, cnv.width / 2, cnv.height * 0.48);
-    ctx.fillText(text, cnv.width / 2, cnv.height * 0.48);
+    const titleY = hasSubtitle ? cnv.height * 0.36 : cnv.height * 0.48;
+    ctx.strokeText(text, cnv.width / 2, titleY);
+    ctx.fillText(text, cnv.width / 2, titleY);
+    if (hasSubtitle) {
+      let subFontSize = 42;
+      const subMaxWidth = cnv.width * 0.88;
+      while (subFontSize > 26) {
+        ctx.font = `600 ${subFontSize}px "Noto Sans", "Noto Sans JP", sans-serif`;
+        if (ctx.measureText(subtitle).width <= subMaxWidth) break;
+        subFontSize -= 2;
+      }
+      ctx.fillStyle = 'rgba(182, 222, 255, 0.96)';
+      ctx.strokeStyle = 'rgba(2, 10, 22, 0.88)';
+      ctx.lineWidth = 7;
+      ctx.strokeText(subtitle, cnv.width / 2, cnv.height * 0.67);
+      ctx.fillText(subtitle, cnv.width / 2, cnv.height * 0.67);
+    }
   } else {
     const lines = String(text || '').split('\n');
     const lineHeight = Math.floor(fontSize * 1.22);
@@ -855,7 +871,7 @@ function createVrSplashSprite(text) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-  sprite.scale.set(isWarning ? 2.7 : 2.15, isWarning ? 1.25 : 0.58, 1.0);
+  sprite.scale.set(isWarning ? 2.7 : 2.15, isWarning ? 1.25 : (hasSubtitle ? 0.66 : 0.58), 1.0);
   return sprite;
 }
 function altAzToVector(altDeg, azDeg, radius) {
@@ -2569,10 +2585,10 @@ function clearVrSplash() {
   vrSplashWarningActive = false;
 }
 
-function showVrSplash(text, durationMs) {
+function showVrSplash(text, durationMs, subtitle = '') {
   clearVrSplash();
   vrSplashWarningActive = String(text || '').includes('Runtime warning');
-  vrSplashSprite = createVrSplashSprite(text);
+  vrSplashSprite = createVrSplashSprite(text, subtitle);
   scene.add(vrSplashSprite);
   vrSplashUntilMs = Number.isFinite(durationMs) ? performance.now() + durationMs : Number.POSITIVE_INFINITY;
 }
@@ -2632,7 +2648,7 @@ async function prepareVrButton() {
       session = nextSession;
       enterVrButton.textContent = 'Exit VR';
       setStatus('Immersive VR session started');
-      showVrSplash(activeLocation.name, 3000);
+      showVrSplash(activeLocation.name, 4000, 'Hold grip (middle finger) for time-lapse');
 
       nextSession.addEventListener('end', () => {
         session = null;
@@ -2707,6 +2723,7 @@ function updateTimelapseHud(nowMs, force = false) {
 
 function startTimelapse(nowMs = performance.now()) {
   if (timelapseSession || !appReady || vrSplashWarningActive) return;
+  if (vrSplashSprite) clearVrSplash();
   timelapseSession = new TimelapseSession({
     startDate: new Date(),
     startPerfMs: nowMs,

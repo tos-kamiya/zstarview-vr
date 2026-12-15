@@ -3,6 +3,11 @@
 Entries before 0.10.26 were reconstructed from the Git history. Dates are
 the dates of the version bump commits.
 
+## 0.10.34 - 2026-12-15
+
+- Clarify that the VR time-lapse trigger is the controller grip button (middle
+  finger) in the VR entry splash message, the 2D HUD hint, and the READMEs.
+
 ## 0.10.33 - 2026-12-15
 
 - Add a 500x forward time-lapse preview with 3D star and solar-system trails,
