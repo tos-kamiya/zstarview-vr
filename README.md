@@ -2,6 +2,14 @@
 
 Experimental WebXR port of the AI-assisted Python sky viewer “zstarview”.
 
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/screenshot-tokyotower-timelapse.jpg" alt="Time-lapse star trails looking up at Tokyo Tower" width="100%"><br><sub>Time-lapse preview looking up at Tokyo Tower</sub></td>
+    <td align="center" width="33%"><img src="docs/images/screenshot-tokyo-evening.jpg" alt="Evening sky between buildings at Tokyo Station" width="100%"><br><sub>Evening sky between buildings at Tokyo Station</sub></td>
+    <td align="center" width="33%"><img src="docs/images/screenshot-mtfuji-twilight.jpg" alt="Twilight view of Mt. Fuji, Milky Way, and Earth guide from Lake Yamanaka" width="100%"><br><sub>Mt. Fuji, Milky Way, and Earth guide at Lake Yamanaka</sub></td>
+  </tr>
+</table>
+
 ## Viewing locations
 
 <table>

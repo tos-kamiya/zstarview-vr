@@ -3,6 +3,14 @@
 AI支援により開発された Python 製星空ビューア「zstarview」を
 WebXR へ移植する実験的プロトタイプです。
 
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/images/screenshot-tokyotower-timelapse.jpg" alt="東京タワーを見上げながらのタイムラプス表示" width="100%"><br><sub>東京タワーを見上げながらのタイムラプス</sub></td>
+    <td align="center" width="33%"><img src="docs/images/screenshot-tokyo-evening.jpg" alt="東京駅周辺の建物に囲まれた夕方の空" width="100%"><br><sub>東京駅周辺の建物に囲まれた夕方の空</sub></td>
+    <td align="center" width="33%"><img src="docs/images/screenshot-mtfuji-twilight.jpg" alt="山中湖から望む富士山・天の川・地球ガイド" width="100%"><br><sub>山中湖から望む富士山・天の川・地球ガイド</sub></td>
+  </tr>
+</table>
+
 ## 観測地点
 
 <table>
